@@ -1,0 +1,15 @@
+{
+  "name": "grokbot",
+  "url": null,
+  "source": "source.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "duration": 20.288,
+  "frames": 606,
+  "half": [
+    960,
+    540
+  ],
+  "project": "grokbot-video-2"
+}

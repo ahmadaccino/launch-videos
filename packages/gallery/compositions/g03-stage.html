@@ -1,0 +1,138 @@
+<!-- Built from src/scenes/g03-stage.ts; edit the source, not this file. -->
+<template>
+  <style>
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #g03-bg { position: absolute; inset: 0; background: #f4f3f0; }
+    #g03-world { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; }
+    #g03-card { position: absolute; left: 200px; top: 120px; width: 1200px; height: 660px; border-radius: 40px; background: #fff; box-shadow: 0 30px 80px rgba(20, 19, 15, 0.12); font-family: Inter, sans-serif; color: #14130f; }
+    #g03-title { position: absolute; left: 80px; top: 70px; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; }
+    .g03-row { position: absolute; left: 80px; width: 620px; height: 30px; border-radius: 15px; background: #e9e7e1; }
+    #g03-button { position: absolute; left: 1040px; top: 560px; width: 320px; height: 96px; border-radius: 48px; background: #14130f; color: #fff; font-family: Inter, sans-serif; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+    #g03-fill { position: absolute; background: #14130f; display: none; }
+  </style>
+  <div id="root" data-composition-id="g03-stage" data-width="1920" data-height="1080">
+    <div id="g03-bg"></div>
+    <div id="g03-world" data-layout-allow-overflow>
+      <div id="g03-card">
+        <div id="g03-title">Something worth reading</div>
+        <div class="g03-row" style="top:190px"></div>
+        <div class="g03-row" style="top:250px;width:520px"></div>
+        <div class="g03-row" style="top:310px;width:580px"></div>
+      </div>
+      <div id="g03-button">Continue</div>
+    </div>
+    <div id="g03-fill"></div>
+  </div>
+  <script>
+(() => {
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
+    }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
+          });
+    }
+    if (canCache)
+      cache.set(mod, to);
+    return to;
+  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // launch-kit:@launch/kit/build
+  var require_build = __commonJS(function(exports, module) {
+    var text = () => "";
+    var same = (value) => value;
+    module.exports = { css: text, html: text, style: text, splitChars: text, splitWords: text, escapeHtml: same, defineScene: same, defineFilm: same, buildFilm: async () => {} };
+  });
+
+  // src/scenes/g03-stage.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
+
+  // src/scenes/g03-stage.ts
+  var import_build = __toESM(require_build(), 1);
+  var WORLD = { w: 1600, h: 900 };
+  var BUTTON = { x: 1040, y: 560, w: 320, h: 96 };
+  var g03Stage = import_build.defineScene({
+    id: "g03-stage",
+    from: 200,
+    frames: 110,
+    runtime: "src/scenes/g03-stage.runtime.ts",
+    css: import_build.css`
+    #g03-bg { position: absolute; inset: 0; background: #f4f3f0; }
+    #g03-world { position: absolute; left: 0; top: 0; width: ${WORLD.w}px; height: ${WORLD.h}px; }
+    #g03-card { position: absolute; left: 200px; top: 120px; width: 1200px; height: 660px; border-radius: 40px; background: #fff; box-shadow: 0 30px 80px rgba(20, 19, 15, 0.12); font-family: Inter, sans-serif; color: #14130f; }
+    #g03-title { position: absolute; left: 80px; top: 70px; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; }
+    .g03-row { position: absolute; left: 80px; width: 620px; height: 30px; border-radius: 15px; background: #e9e7e1; }
+    #g03-button { position: absolute; left: ${BUTTON.x}px; top: ${BUTTON.y}px; width: ${BUTTON.w}px; height: ${BUTTON.h}px; border-radius: ${BUTTON.h / 2}px; background: #14130f; color: #fff; font-family: Inter, sans-serif; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+    #g03-fill { position: absolute; background: #14130f; display: none; }
+  `,
+    html: import_build.html`
+    <div id="g03-bg"></div>
+    <div id="g03-world" data-layout-allow-overflow>
+      <div id="g03-card">
+        <div id="g03-title">Something worth reading</div>
+        <div class="g03-row" style="top:190px"></div>
+        <div class="g03-row" style="top:250px;width:520px"></div>
+        <div class="g03-row" style="top:310px;width:580px"></div>
+      </div>
+      <div id="g03-button">Continue</div>
+    </div>
+    <div id="g03-fill"></div>
+  `
+  });
+
+  // src/scenes/g03-stage.runtime.ts
+  var S = import_kit.createScene("g03-stage", 30);
+  var fill = S.$("#g03-fill");
+  var cam = import_kit.camera(S, S.$("#g03-world"), { frame: [1920, 1080], x: WORLD.w / 2, y: WORLD.h / 2, zoom: 1.05 });
+  import_kit.pop(S, "#g03-card", { at: 0, dur: 14, from: 0.94, blur: 12 });
+  import_kit.pop(S, "#g03-button", { at: 6, dur: 14, from: 0.9, blur: 10 });
+  cam.to(24, 46, { x: 660, y: 340, zoom: 1.9 }).creep(46, 64, 0.025);
+  cam.to(64, 80, { x: BUTTON.x + BUTTON.w / 2, y: BUTTON.y + BUTTON.h / 2, zoom: 2.3 });
+  import_kit.press(S, "#g03-button", { at: 82, depth: 0.94 });
+  S.at(90, fill, { display: "block" });
+  import_kit.takeover(S, fill, {
+    at: 90,
+    dur: 18,
+    frame: [1920, 1080],
+    box: () => {
+      const p = cam.project(BUTTON.x, BUTTON.y);
+      return { x: p.x, y: p.y, w: BUTTON.w * p.zoom, h: BUTTON.h * p.zoom, r: BUTTON.h / 2 * p.zoom };
+    }
+  });
+  S.done(110);
+})();
+
+  </script>
+</template>

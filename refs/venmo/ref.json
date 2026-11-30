@@ -1,0 +1,15 @@
+{
+  "name": "venmo",
+  "url": null,
+  "source": "source.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "duration": 10.752,
+  "frames": 642,
+  "half": [
+    960,
+    540
+  ],
+  "project": "venmo-video"
+}

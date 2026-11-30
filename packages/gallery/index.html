@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Built from src/film.ts; edit the source, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Launch kit gallery</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/launch-kit.js"></script>
+    <style>
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f4f3f0;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="13.333333"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="g01-type"
+        class="clip"
+        data-composition-id="g01-type"
+        data-composition-src="compositions/g01-type.html"
+        data-start="0"
+        data-duration="3.666667"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="g02-shape"
+        class="clip"
+        data-composition-id="g02-shape"
+        data-composition-src="compositions/g02-shape.html"
+        data-start="3.666667"
+        data-duration="3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="g03-stage"
+        class="clip"
+        data-composition-id="g03-stage"
+        data-composition-src="compositions/g03-stage.html"
+        data-start="6.666667"
+        data-duration="3.666667"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+      <div
+        id="g04-end"
+        class="clip"
+        data-composition-id="g04-end"
+        data-composition-src="compositions/g04-end.html"
+        data-start="10.333333"
+        data-duration="3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

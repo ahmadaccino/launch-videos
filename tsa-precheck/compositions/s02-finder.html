@@ -192,209 +192,47 @@
   </div>
   <script>
 (() => {
-  // ../packages/kit/src/runtime/ease.ts
-  var bezier = (x1, y1, x2, y2) => {
-    if (x1 === y1 && x2 === y2) {
-      return (t) => t;
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
     }
-    const SAMPLES = 11;
-    const STEP = 1 / (SAMPLES - 1);
-    const a = (p1, p2) => 1 - 3 * p2 + 3 * p1;
-    const b = (p1, p2) => 3 * p2 - 6 * p1;
-    const c = (p1) => 3 * p1;
-    const at = (t, p1, p2) => ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t;
-    const slope = (t, p1, p2) => 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1);
-    const table = new Float32Array(SAMPLES);
-    for (let i = 0;i < SAMPLES; i++) {
-      table[i] = at(i * STEP, x1, x2);
-    }
-    const solve = (x) => {
-      let start = 0;
-      let i = 1;
-      for (;i !== SAMPLES - 1 && table[i] <= x; i++) {
-        start += STEP;
-      }
-      i--;
-      const guess = start + (x - table[i]) / (table[i + 1] - table[i]) * STEP;
-      const s = slope(guess, x1, x2);
-      if (s >= 0.001) {
-        let t = guess;
-        for (let n = 0;n < 4; n++) {
-          const d = slope(t, x1, x2);
-          if (d === 0) {
-            return t;
-          }
-          t -= (at(t, x1, x2) - x) / d;
-        }
-        return t;
-      }
-      if (s === 0) {
-        return guess;
-      }
-      let lo = start;
-      let hi = start + STEP;
-      let t = 0;
-      for (let n = 0;n < 10; n++) {
-        t = lo + (hi - lo) / 2;
-        const dx = at(t, x1, x2) - x;
-        if (Math.abs(dx) <= 0.0000001) {
-          break;
-        }
-        if (dx > 0) {
-          hi = t;
-        } else {
-          lo = t;
-        }
-      }
-      return t;
-    };
-    return (x) => x <= 0 ? 0 : x >= 1 ? 1 : at(solve(x), y1, y2);
-  };
-  var ease = {
-    out: bezier(0.16, 1, 0.3, 1),
-    soft: bezier(0.33, 1, 0.68, 1),
-    inOut: bezier(0.65, 0, 0.35, 1),
-    whip: bezier(0.83, 0, 0.17, 1),
-    in: bezier(0.5, 0, 0.9, 0.4),
-    travel: bezier(0.68, 0, 0.2, 1),
-    linear: (t) => t,
-    quadOut: (t) => 1 - (1 - t) * (1 - t),
-    quint: bezier(0.22, 1, 0.36, 1),
-    drawer: bezier(0.32, 0.72, 0, 1)
-  };
-  // ../packages/kit/src/runtime/math.ts
-  var lerp = (a, b, t) => a + (b - a) * t;
-  var clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
-  var span = (v, a, b) => clamp((v - a) / (b - a));
-  // ../packages/kit/src/runtime/scene.ts
-  var createScene = (id, fps = 30) => {
-    const tl = gsap.timeline({ paused: true });
-    const s = (frames) => frames / fps;
-    const seeded = new Set;
-    const renders = [];
-    let building = true;
-    const flush = () => {
-      if (!building) {
-        for (const render of renders) {
-          render();
-        }
-      }
-    };
-    const key = (target, prop) => `${typeof target === "string" ? target : objectId(target)}|${prop}`;
-    const seed = (target, from) => {
-      const fresh = {};
-      for (const prop of Object.keys(from)) {
-        if (!seeded.has(key(target, prop))) {
-          seeded.add(key(target, prop));
-          fresh[prop] = from[prop];
-        }
-      }
-      if (Object.keys(fresh).length) {
-        gsap.set(target, fresh);
-      }
-    };
-    const scene = {
-      id,
-      fps,
-      tl,
-      s,
-      $: (selector) => {
-        const el = document.querySelector(selector);
-        if (!el) {
-          throw new Error(`${id}: no element matches ${selector}`);
-        }
-        return el;
-      },
-      tw(target, props, from, to, easing = ease.out) {
-        const a = {};
-        const b = {};
-        for (const prop of Object.keys(props)) {
-          a[prop] = props[prop][0];
-          b[prop] = props[prop][1];
-        }
-        seed(target, a);
-        tl.fromTo(target, a, { ...b, duration: s(to - from), ease: easing, immediateRender: false }, s(from));
-        return scene;
-      },
-      keys(target, prop, frames, values, easing = ease.linear) {
-        for (let i = 0;i < frames.length - 1; i++) {
-          const e = typeof easing === "function" ? easing : easing[i];
-          scene.tw(target, { [prop]: [values[i], values[i + 1]] }, frames[i], frames[i + 1], e);
-        }
-        return scene;
-      },
-      init(target, vars) {
-        for (const prop of Object.keys(vars)) {
-          seeded.add(key(target, prop));
-        }
-        gsap.set(target, vars);
-        return scene;
-      },
-      at(frame, target, vars) {
-        tl.set(target, vars, s(frame));
-        return scene;
-      },
-      state(initial) {
-        const store = { ...initial };
-        const proxy = {};
-        for (const name of Object.keys(initial)) {
-          Object.defineProperty(proxy, name, {
-            enumerable: true,
-            get: () => store[name],
-            set: (value) => {
-              if (store[name] !== value) {
-                store[name] = value;
-                flush();
-              }
-            }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
           });
-        }
-        return proxy;
-      },
-      render(fn) {
-        renders.push(fn);
-        return scene;
-      },
-      done(frames) {
-        if (tl.duration() < s(frames)) {
-          tl.set({}, {}, s(frames));
-        }
-        building = false;
-        flush();
-        window.__timelines = window.__timelines || {};
-        window.__timelines[id] = tl;
-      }
-    };
-    return scene;
-  };
-  var ids = new WeakMap;
-  var nextId = 0;
-  var objectId = (target) => {
-    let n = ids.get(target);
-    if (n === undefined) {
-      n = ++nextId;
-      ids.set(target, n);
     }
-    return `#${n}`;
+    if (canCache)
+      cache.set(mod, to);
+    return to;
   };
-  // ../packages/kit/src/runtime/motion.ts
-  var pop = (S, el, o) => {
-    const { at, dur = 9, from = 0.86, blur = 14, easing = ease.out } = o;
-    S.tw(el, { opacity: [0, 1], scale: [from, 1], filter: [`blur(${blur}px)`, "blur(0px)"] }, at, at + dur, easing);
-    S.at(at + dur, el, { filter: "none" });
-  };
-  var popOut = (S, el, o) => {
-    const { at, dur = 6, to = 0.86, blur = 10, easing = ease.inOut } = o;
-    S.tw(el, { opacity: [1, 0], scale: [1, to], filter: ["blur(0px)", `blur(${blur}px)`] }, at, at + dur, easing);
-  };
-  var typeOn = (S, els, o) => {
-    const { at, per, fade = 3, cover = false, easing = ease.quadOut } = o;
-    els.forEach((el, i) => S.tw(el, { opacity: cover ? [1, 0] : [0, 1] }, at + i * per, at + i * per + fade, easing));
-  };
-  var rippleRank = (points, origin) => {
-    const order = points.map((p, i) => ({ i, d: Math.hypot(p.x - origin.x, p.y - origin.y) })).sort((a, b) => a.d - b.d).map(({ i }) => i);
-    return points.map((_, i) => order.indexOf(i));
-  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // src/scenes/s02-finder.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
   // assets/composer.json
   var composer_default = {
     clip: {
@@ -594,7 +432,7 @@
   var BOOK_FOCUS = { x: BEZEL.w / 2, y: 800 };
 
   // src/scenes/s02-finder.runtime.ts
-  var S = createScene("s02-finder", 30);
+  var S = import_kit.createScene("s02-finder", 30);
   var clip2 = S.$("#s02-mapclip");
   var world = S.$("#s02-world");
   var ring = S.$("#s02-ring");
@@ -622,20 +460,20 @@
   });
   S.tw(st, { headIn: [0, 1] }, 0, 14);
   S.tw(st, { fieldIn: [0, 1] }, 4, 18);
-  S.tw(st, { grow: [0, 0.02] }, 18, 48, ease.linear);
-  S.keys(st, "dip", [44, 47, 52], [1, 0.97, 1], ease.inOut);
-  S.tw(st, { headOut: [0, 1] }, 46, 58, ease.inOut);
-  S.tw(st, { morph: [0, 1] }, 48, 68, ease.inOut);
-  S.tw(st, { travel: [0, 1] }, 60, 88, ease.inOut);
-  S.tw(st, { pillsOut: [0, 1] }, 150, 160, ease.inOut);
-  typeOn(S, [0, 1, 2, 3, 4].map((i) => `#s02-zr-${i}`), { at: 20, per: 2.6 });
-  typeOn(S, [0, 1, 2, 3, 4].map((i) => `#s02-zm-${i}`), { at: 20, per: 2.6 });
+  S.tw(st, { grow: [0, 0.02] }, 18, 48, import_kit.ease.linear);
+  S.keys(st, "dip", [44, 47, 52], [1, 0.97, 1], import_kit.ease.inOut);
+  S.tw(st, { headOut: [0, 1] }, 46, 58, import_kit.ease.inOut);
+  S.tw(st, { morph: [0, 1] }, 48, 68, import_kit.ease.inOut);
+  S.tw(st, { travel: [0, 1] }, 60, 88, import_kit.ease.inOut);
+  S.tw(st, { pillsOut: [0, 1] }, 150, 160, import_kit.ease.inOut);
+  import_kit.typeOn(S, [0, 1, 2, 3, 4].map((i) => `#s02-zr-${i}`), { at: 20, per: 2.6 });
+  import_kit.typeOn(S, [0, 1, 2, 3, 4].map((i) => `#s02-zm-${i}`), { at: 20, per: 2.6 });
   S.at(60, clip2, { display: "block" });
-  S.tw(st, { cam: [0, 1] }, 60, 156, ease.soft);
-  S.tw(st, { whip: [0, 1] }, 156, 190, ease.inOut);
-  S.tw(st, { tail: [0, 0.14] }, 190, 214, ease.linear);
-  S.tw(st, { blur: [0, 16] }, 198, 212, ease.inOut);
-  var rank = rippleRank(pins_default, ORIGIN);
+  S.tw(st, { cam: [0, 1] }, 60, 156, import_kit.ease.soft);
+  S.tw(st, { whip: [0, 1] }, 156, 190, import_kit.ease.inOut);
+  S.tw(st, { tail: [0, 0.14] }, 190, 214, import_kit.ease.linear);
+  S.tw(st, { blur: [0, 16] }, 198, 212, import_kit.ease.inOut);
+  var rank = import_kit.rippleRank(pins_default, ORIGIN);
   pins_default.forEach((pin, i) => {
     if (underPills(pin)) {
       return;
@@ -643,32 +481,32 @@
     const el = `#s02-pin-${i}`;
     const at = 78 + rank[i] * 1.5;
     S.init(el, { xPercent: -50, yPercent: -50 });
-    S.tw(el, { opacity: [0, 1] }, at, at + 5, ease.linear);
+    S.tw(el, { opacity: [0, 1] }, at, at + 5, import_kit.ease.linear);
     S.tw(el, { scale: [0.6, 1], filter: ["blur(6px)", "blur(0px)"] }, at, at + 9);
     S.at(at + 9, el, { filter: "none" });
   });
   var chosen = `#s02-pin-${CHOSEN}`;
-  S.keys(chosen, "scale", [184, 187, 193], [1, 0.92, 1], ease.inOut);
-  S.tw(chosen, { backgroundColor: ["rgb(0, 38, 100)", "rgb(0, 102, 197)"] }, 185, 191, ease.linear);
+  S.keys(chosen, "scale", [184, 187, 193], [1, 0.92, 1], import_kit.ease.inOut);
+  S.tw(chosen, { backgroundColor: ["rgb(0, 38, 100)", "rgb(0, 102, 197)"] }, 185, 191, import_kit.ease.linear);
   S.at(188, ring, { display: "block" });
   S.at(206, ring, { display: "none" });
   S.tw(st, { ring: [0, 46] }, 188, 206);
-  S.tw(st, { ringFade: [0.7, 0] }, 188, 206, ease.linear);
+  S.tw(st, { ringFade: [0.7, 0] }, 188, 206, import_kit.ease.linear);
   S.init("#s02-hours", { filter: "none" });
-  S.tw("#s02-hours", { opacity: [0, 1] }, 84, 92, ease.linear);
+  S.tw("#s02-hours", { opacity: [0, 1] }, 84, 92, import_kit.ease.linear);
   S.tw("#s02-hours", { x: [-HOURS.w * 0.5, 0] }, 84, 98);
-  S.tw("#s02-hours", { opacity: [1, 0], y: [0, -24], filter: ["blur(0px)", "blur(6px)"] }, 150, 160, ease.inOut);
-  pop(S, "#s02-caption", { at: 102, dur: 11, from: 0.86, blur: 10 });
-  popOut(S, "#s02-caption", { at: 146, dur: 10, to: 0.86, blur: 10 });
-  S.tw("#s02-paper", { opacity: [0, 1] }, 200, 214, ease.inOut);
+  S.tw("#s02-hours", { opacity: [1, 0], y: [0, -24], filter: ["blur(0px)", "blur(6px)"] }, 150, 160, import_kit.ease.inOut);
+  import_kit.pop(S, "#s02-caption", { at: 102, dur: 11, from: 0.86, blur: 10 });
+  import_kit.popOut(S, "#s02-caption", { at: 146, dur: 10, to: 0.86, blur: 10 });
+  S.tw("#s02-paper", { opacity: [0, 1] }, 200, 214, import_kit.ease.inOut);
   S.render(() => {
     const { morph, travel, pillsOut } = st;
     const push = (1 + st.grow * (1 - morph)) * st.dip;
-    const formY = lerp(605, FORM.y, morph);
-    clip2.style.clipPath = `inset(${lerp(formY - PILL.h / 2 + 6, 0, travel)}px ${lerp(FORM.x - PILL.w / 2 + 6, 0, travel)}px ${lerp(1080 - formY - PILL.h / 2 + 6, 0, travel)}px round ${lerp(PILL.r, 0, travel)}px)`;
-    const z = lerp(lerp(1.6, 1.25, st.cam), 2.25, st.whip) + st.tail;
-    const cx = lerp(lerp(905, 850, st.cam), pins_default[CHOSEN].x, st.whip);
-    const cy = lerp(lerp(552, 535, st.cam), pins_default[CHOSEN].y, st.whip);
+    const formY = import_kit.lerp(605, FORM.y, morph);
+    clip2.style.clipPath = `inset(${import_kit.lerp(formY - PILL.h / 2 + 6, 0, travel)}px ${import_kit.lerp(FORM.x - PILL.w / 2 + 6, 0, travel)}px ${import_kit.lerp(1080 - formY - PILL.h / 2 + 6, 0, travel)}px round ${import_kit.lerp(PILL.r, 0, travel)}px)`;
+    const z = import_kit.lerp(import_kit.lerp(1.6, 1.25, st.cam), 2.25, st.whip) + st.tail;
+    const cx = import_kit.lerp(import_kit.lerp(905, 850, st.cam), pins_default[CHOSEN].x, st.whip);
+    const cy = import_kit.lerp(import_kit.lerp(552, 535, st.cam), pins_default[CHOSEN].y, st.whip);
     world.style.translate = `${960 - cx * z}px ${540 - cy * z}px`;
     world.style.scale = String(z);
     world.style.filter = st.blur > 0 ? `blur(${st.blur / z}px)` : "";
@@ -679,29 +517,29 @@
     head.style.translate = `0 ${30 * (1 - st.headIn) - 30 * st.headOut}px`;
     head.style.scale = String(push);
     head.style.filter = st.headIn < 1 || st.headOut > 0 ? `blur(${(1 - st.headIn) * 14 + st.headOut * 10}px)` : "";
-    const w = lerp(FIELD.w, PILL.w, morph);
-    const h = lerp(FIELD.h, PILL.h, morph);
-    const size = lerp(16 * FIELD_ZOOM, 16 * PILL_ZOOM, morph);
-    const focus = 1 - span(morph, 0, 0.5);
-    const cx0 = lerp(FORM.x, REST.x, travel);
-    const cy0 = lerp(formY, REST.y, travel) - 24 * pillsOut;
+    const w = import_kit.lerp(FIELD.w, PILL.w, morph);
+    const h = import_kit.lerp(FIELD.h, PILL.h, morph);
+    const size = import_kit.lerp(16 * FIELD_ZOOM, 16 * PILL_ZOOM, morph);
+    const focus = 1 - import_kit.span(morph, 0, 0.5);
+    const cx0 = import_kit.lerp(FORM.x, REST.x, travel);
+    const cy0 = import_kit.lerp(formY, REST.y, travel) - 24 * pillsOut;
     zip.style.display = pillsOut < 1 ? "block" : "none";
     zip.style.left = `${cx0 - w / 2}px`;
     zip.style.top = `${cy0 - h / 2}px`;
     zip.style.width = `${w}px`;
     zip.style.height = `${h}px`;
-    zip.style.borderRadius = `${lerp(FIELD.r, PILL.r, morph)}px`;
+    zip.style.borderRadius = `${import_kit.lerp(FIELD.r, PILL.r, morph)}px`;
     zip.style.boxShadow = `inset 0 0 0 ${2 * FIELD_ZOOM * focus}px #0c0c0c, 0 ${10 * PILL_ZOOM}px ${40 * PILL_ZOOM}px rgba(1, 14, 36, ${0.08 * morph})`;
     zip.style.opacity = String(st.fieldIn * (1 - pillsOut));
-    zip.style.scale = String(lerp(0.9, 1, st.fieldIn) * push);
+    zip.style.scale = String(import_kit.lerp(0.9, 1, st.fieldIn) * push);
     zip.style.filter = st.fieldIn < 1 || pillsOut > 0 ? `blur(${(1 - st.fieldIn) * 12 + pillsOut * 6}px)` : "";
-    const labelIn = 1 - span(morph, 0, 0.4);
+    const labelIn = 1 - import_kit.span(morph, 0, 0.4);
     label.style.display = labelIn > 0 ? "block" : "none";
     label.style.opacity = String(labelIn);
     label.style.translate = `0 ${-28 * (1 - labelIn)}px`;
     label.style.filter = labelIn < 1 ? `blur(${(1 - labelIn) * 6}px)` : "";
-    const mediumIn = span(morph, 0.3, 0.6);
-    const regularIn = 1 - span(morph, 0.6, 0.7);
+    const mediumIn = import_kit.span(morph, 0.3, 0.6);
+    const regularIn = 1 - import_kit.span(morph, 0.6, 0.7);
     for (const [el, opacity] of [
       [regular, regularIn],
       [medium, mediumIn]
@@ -709,14 +547,14 @@
       el.style.display = opacity > 0 ? "block" : "none";
       el.style.opacity = String(opacity);
       el.style.fontSize = `${size}px`;
-      el.style.left = `${lerp(17 * FIELD_ZOOM, 20.27 * PILL_ZOOM, morph)}px`;
-      el.style.top = `${lerp(36 * FIELD_ZOOM, 22 * PILL_ZOOM, morph) - size * 0.75}px`;
+      el.style.left = `${import_kit.lerp(17 * FIELD_ZOOM, 20.27 * PILL_ZOOM, morph)}px`;
+      el.style.top = `${import_kit.lerp(36 * FIELD_ZOOM, 22 * PILL_ZOOM, morph) - size * 0.75}px`;
     }
-    const chevronIn = span(morph, 0.5, 1);
+    const chevronIn = import_kit.span(morph, 0.5, 1);
     chevron.style.display = chevronIn > 0 ? "block" : "none";
     chevron.style.top = `${(h - 16 * PILL_ZOOM) / 2}px`;
     chevron.style.opacity = String(chevronIn);
-    chevron.style.scale = String(lerp(0.5, 1, ease.out(chevronIn)));
+    chevron.style.scale = String(import_kit.lerp(0.5, 1, import_kit.ease.out(chevronIn)));
   });
   S.done(214);
 })();

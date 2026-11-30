@@ -1,0 +1,125 @@
+<!-- Built from src/scenes/g02-shape.ts; edit the source, not this file. -->
+<template>
+  <style>
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #g02-plate {
+      position: absolute;
+      inset: 0;
+      --gx: 40%;
+      --gy: 45%;
+      --ga: 0deg;
+      background:
+        radial-gradient(60% 70% at var(--gx) var(--gy), #ffd9a8 0%, transparent 70%),
+        conic-gradient(from var(--ga) at 70% 60%, #f2e9ff, #ffe7d6, #e2f1ff, #f2e9ff);
+    }
+    #g02-svg { position: absolute; left: 160px; top: 180px; }
+    #g02-line { position: absolute; left: 160px; top: 760px; font-family: Inter, sans-serif; font-size: 72px; letter-spacing: -0.03em; color: #14130f; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="g02-shape" data-width="1920" data-height="1080">
+    <div id="g02-plate"></div>
+    <svg id="g02-svg" width="1200" height="480" viewBox="0 0 600 240" fill="none">
+      <path id="g02-draw" d="M20 200 C 120 40, 220 40, 300 120 S 480 220, 580 60" stroke="#14130f" stroke-width="4" stroke-linecap="round" pathLength="1" />
+      <path id="g02-morph" d="M60 20 H240 A40 40 0 0 1 240 100 H150 L150 100 L120 100 H60 A40 40 0 0 1 60 20 Z" fill="#d9480f" transform="translate(150 40)" />
+    </svg>
+    <div id="g02-line">Revealed with no visible edge.</div>
+  </div>
+  <script>
+(() => {
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
+    }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
+          });
+    }
+    if (canCache)
+      cache.set(mod, to);
+    return to;
+  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // launch-kit:@launch/kit/build
+  var require_build = __commonJS(function(exports, module) {
+    var text = () => "";
+    var same = (value) => value;
+    module.exports = { css: text, html: text, style: text, splitChars: text, splitWords: text, escapeHtml: same, defineScene: same, defineFilm: same, buildFilm: async () => {} };
+  });
+
+  // src/scenes/g02-shape.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
+
+  // src/scenes/g02-shape.ts
+  var import_build = __toESM(require_build(), 1);
+  var PILL = "M60 20 H240 A40 40 0 0 1 240 100 H150 L150 100 L120 100 H60 A40 40 0 0 1 60 20 Z";
+  var BUBBLE = "M60 10 H240 A50 50 0 0 1 240 110 H150 L110 150 L120 110 H60 A50 50 0 0 1 60 10 Z";
+  var g02Shape = import_build.defineScene({
+    id: "g02-shape",
+    from: 110,
+    frames: 90,
+    runtime: "src/scenes/g02-shape.runtime.ts",
+    css: import_build.css`
+    #g02-plate {
+      position: absolute;
+      inset: 0;
+      --gx: 40%;
+      --gy: 45%;
+      --ga: 0deg;
+      background:
+        radial-gradient(60% 70% at var(--gx) var(--gy), #ffd9a8 0%, transparent 70%),
+        conic-gradient(from var(--ga) at 70% 60%, #f2e9ff, #ffe7d6, #e2f1ff, #f2e9ff);
+    }
+    #g02-svg { position: absolute; left: 160px; top: 180px; }
+    #g02-line { position: absolute; left: 160px; top: 760px; font-family: Inter, sans-serif; font-size: 72px; letter-spacing: -0.03em; color: #14130f; white-space: nowrap; }
+  `,
+    html: import_build.html`
+    <div id="g02-plate"></div>
+    <svg id="g02-svg" width="1200" height="480" viewBox="0 0 600 240" fill="none">
+      <path id="g02-draw" d="M20 200 C 120 40, 220 40, 300 120 S 480 220, 580 60" stroke="#14130f" stroke-width="4" stroke-linecap="round" pathLength="1" />
+      <path id="g02-morph" d="${PILL}" fill="#d9480f" transform="translate(150 40)" />
+    </svg>
+    <div id="g02-line">Revealed with no visible edge.</div>
+  `
+  });
+
+  // src/scenes/g02-shape.runtime.ts
+  var S = import_kit.createScene("g02-shape", 30);
+  import_kit.gradientDrift(S, S.$("#g02-plate"), { from: 0, to: 90, x: [34, 62], y: [40, 58], angle: [0, 40] });
+  import_kit.drawOn(S, "#g02-draw", { at: 6, dur: 20 });
+  import_kit.morphPath(S, S.$("#g02-morph"), [PILL, BUBBLE], [20, 44]);
+  import_kit.softWipe(S, S.$("#g02-line"), { at: 40, dur: 24 });
+  S.done(90);
+})();
+
+  </script>
+</template>

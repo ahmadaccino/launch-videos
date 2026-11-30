@@ -67,8 +67,26 @@ const indent = (text: string, spaces: number) =>
     .map((line) => (line ? ' '.repeat(spaces) + line : line))
     .join('\n');
 
-const bundle = async (entry: string) => {
-  const result = await Bun.build({entrypoints: [entry], target: 'browser', format: 'iife', minify: false, sourcemap: 'none'});
+/**
+ * Scenes share one copy of the kit (assets/vendor/launch-kit.js). A scene script
+ * may also import constants from its own markup file; the build-only helpers it
+ * pulls in with them are replaced by inert stand-ins.
+ */
+const kitFromGlobal: import('bun').BunPlugin = {
+  name: 'launch-kit-global',
+  setup(build) {
+    build.onResolve({filter: /^@launch\/kit(\/build)?$/}, (args) => ({path: args.path, namespace: 'launch-kit'}));
+    build.onLoad({filter: /.*/, namespace: 'launch-kit'}, (args) => ({
+      loader: 'js',
+      contents: args.path.endsWith('/build')
+        ? 'const text = () => ""; const same = (value) => value; module.exports = {css: text, html: text, style: text, splitChars: text, splitWords: text, escapeHtml: same, defineScene: same, defineFilm: same, buildFilm: async () => {}};'
+        : 'module.exports = window.LaunchKit;',
+    }));
+  },
+};
+
+const bundle = async (entry: string, plugins: import('bun').BunPlugin[] = []) => {
+  const result = await Bun.build({entrypoints: [entry], target: 'browser', format: 'iife', minify: false, sourcemap: 'none', plugins});
   if (!result.success) {
     throw new Error(`build failed for ${entry}:\n${result.logs.map((l) => l.message).join('\n')}`);
   }
@@ -87,9 +105,10 @@ export const buildFilm = async (film: FilmSpec, dir: string) => {
   await mkdir(path.join(dir, 'assets', 'vendor'), {recursive: true});
   const gsap = Bun.file(path.join(path.dirname(Bun.resolveSync('gsap/package.json', import.meta.dir)), 'dist', 'gsap.min.js'));
   await Bun.write(path.join(dir, 'assets', 'vendor', 'gsap.min.js'), gsap);
+  await Bun.write(path.join(dir, 'assets', 'vendor', 'launch-kit.js'), await bundle(path.join(import.meta.dir, '..', 'runtime', 'global.ts')));
 
   for (const scene of film.scenes) {
-    const script = await bundle(path.resolve(dir, scene.runtime));
+    const script = await bundle(path.resolve(dir, scene.runtime), [kitFromGlobal]);
     const file = `<!-- Built from ${scene.runtime.replace(/\.runtime\.ts$/, '.ts')}; edit the source, not this file. -->
 <template>
   <style>
@@ -138,6 +157,7 @@ ${script}
     <meta name="viewport" content="width=${film.width}, height=${film.height}" />
     <title>${escapeHtml(film.title)}</title>
     <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/launch-kit.js"></script>
     <style>
 ${indent(film.sharedCss ?? '', 6)}
       * {

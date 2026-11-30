@@ -132,194 +132,47 @@
   </div>
   <script>
 (() => {
-  // ../packages/kit/src/runtime/ease.ts
-  var bezier = (x1, y1, x2, y2) => {
-    if (x1 === y1 && x2 === y2) {
-      return (t) => t;
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
     }
-    const SAMPLES = 11;
-    const STEP = 1 / (SAMPLES - 1);
-    const a = (p1, p2) => 1 - 3 * p2 + 3 * p1;
-    const b = (p1, p2) => 3 * p2 - 6 * p1;
-    const c = (p1) => 3 * p1;
-    const at = (t, p1, p2) => ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t;
-    const slope = (t, p1, p2) => 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1);
-    const table = new Float32Array(SAMPLES);
-    for (let i = 0;i < SAMPLES; i++) {
-      table[i] = at(i * STEP, x1, x2);
-    }
-    const solve = (x) => {
-      let start = 0;
-      let i = 1;
-      for (;i !== SAMPLES - 1 && table[i] <= x; i++) {
-        start += STEP;
-      }
-      i--;
-      const guess = start + (x - table[i]) / (table[i + 1] - table[i]) * STEP;
-      const s = slope(guess, x1, x2);
-      if (s >= 0.001) {
-        let t = guess;
-        for (let n = 0;n < 4; n++) {
-          const d = slope(t, x1, x2);
-          if (d === 0) {
-            return t;
-          }
-          t -= (at(t, x1, x2) - x) / d;
-        }
-        return t;
-      }
-      if (s === 0) {
-        return guess;
-      }
-      let lo = start;
-      let hi = start + STEP;
-      let t = 0;
-      for (let n = 0;n < 10; n++) {
-        t = lo + (hi - lo) / 2;
-        const dx = at(t, x1, x2) - x;
-        if (Math.abs(dx) <= 0.0000001) {
-          break;
-        }
-        if (dx > 0) {
-          hi = t;
-        } else {
-          lo = t;
-        }
-      }
-      return t;
-    };
-    return (x) => x <= 0 ? 0 : x >= 1 ? 1 : at(solve(x), y1, y2);
-  };
-  var ease = {
-    out: bezier(0.16, 1, 0.3, 1),
-    soft: bezier(0.33, 1, 0.68, 1),
-    inOut: bezier(0.65, 0, 0.35, 1),
-    whip: bezier(0.83, 0, 0.17, 1),
-    in: bezier(0.5, 0, 0.9, 0.4),
-    travel: bezier(0.68, 0, 0.2, 1),
-    linear: (t) => t,
-    quadOut: (t) => 1 - (1 - t) * (1 - t),
-    quint: bezier(0.22, 1, 0.36, 1),
-    drawer: bezier(0.32, 0.72, 0, 1)
-  };
-  // ../packages/kit/src/runtime/math.ts
-  var lerp = (a, b, t) => a + (b - a) * t;
-  // ../packages/kit/src/runtime/scene.ts
-  var createScene = (id, fps = 30) => {
-    const tl = gsap.timeline({ paused: true });
-    const s = (frames) => frames / fps;
-    const seeded = new Set;
-    const renders = [];
-    let building = true;
-    const flush = () => {
-      if (!building) {
-        for (const render of renders) {
-          render();
-        }
-      }
-    };
-    const key = (target, prop) => `${typeof target === "string" ? target : objectId(target)}|${prop}`;
-    const seed = (target, from) => {
-      const fresh = {};
-      for (const prop of Object.keys(from)) {
-        if (!seeded.has(key(target, prop))) {
-          seeded.add(key(target, prop));
-          fresh[prop] = from[prop];
-        }
-      }
-      if (Object.keys(fresh).length) {
-        gsap.set(target, fresh);
-      }
-    };
-    const scene = {
-      id,
-      fps,
-      tl,
-      s,
-      $: (selector) => {
-        const el = document.querySelector(selector);
-        if (!el) {
-          throw new Error(`${id}: no element matches ${selector}`);
-        }
-        return el;
-      },
-      tw(target, props, from, to, easing = ease.out) {
-        const a = {};
-        const b = {};
-        for (const prop of Object.keys(props)) {
-          a[prop] = props[prop][0];
-          b[prop] = props[prop][1];
-        }
-        seed(target, a);
-        tl.fromTo(target, a, { ...b, duration: s(to - from), ease: easing, immediateRender: false }, s(from));
-        return scene;
-      },
-      keys(target, prop, frames, values, easing = ease.linear) {
-        for (let i = 0;i < frames.length - 1; i++) {
-          const e = typeof easing === "function" ? easing : easing[i];
-          scene.tw(target, { [prop]: [values[i], values[i + 1]] }, frames[i], frames[i + 1], e);
-        }
-        return scene;
-      },
-      init(target, vars) {
-        for (const prop of Object.keys(vars)) {
-          seeded.add(key(target, prop));
-        }
-        gsap.set(target, vars);
-        return scene;
-      },
-      at(frame, target, vars) {
-        tl.set(target, vars, s(frame));
-        return scene;
-      },
-      state(initial) {
-        const store = { ...initial };
-        const proxy = {};
-        for (const name of Object.keys(initial)) {
-          Object.defineProperty(proxy, name, {
-            enumerable: true,
-            get: () => store[name],
-            set: (value) => {
-              if (store[name] !== value) {
-                store[name] = value;
-                flush();
-              }
-            }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
           });
-        }
-        return proxy;
-      },
-      render(fn) {
-        renders.push(fn);
-        return scene;
-      },
-      done(frames) {
-        if (tl.duration() < s(frames)) {
-          tl.set({}, {}, s(frames));
-        }
-        building = false;
-        flush();
-        window.__timelines = window.__timelines || {};
-        window.__timelines[id] = tl;
-      }
-    };
-    return scene;
-  };
-  var ids = new WeakMap;
-  var nextId = 0;
-  var objectId = (target) => {
-    let n = ids.get(target);
-    if (n === undefined) {
-      n = ++nextId;
-      ids.set(target, n);
     }
-    return `#${n}`;
+    if (canCache)
+      cache.set(mod, to);
+    return to;
   };
-  // ../packages/kit/src/runtime/motion.ts
-  var typeOn = (S, els, o) => {
-    const { at, per, fade = 3, cover = false, easing = ease.quadOut } = o;
-    els.forEach((el, i) => S.tw(el, { opacity: cover ? [1, 0] : [0, 1] }, at + i * per, at + i * per + fade, easing));
-  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // src/scenes/s01-ask.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
   // assets/composer.json
   var composer_default = {
     clip: {
@@ -447,7 +300,7 @@
   var BOOK_FOCUS = { x: BEZEL.w / 2, y: 800 };
 
   // src/scenes/s01-ask.runtime.ts
-  var S = createScene("s01-ask", 30);
+  var S = import_kit.createScene("s01-ask", 30);
   var hello = S.$("#s01-hello");
   var stage = S.$("#s01-stage");
   var mark = S.$("#s01-mark");
@@ -455,26 +308,26 @@
   var box = S.$("#s01-composer");
   var FEATHER = 23;
   var st = S.state({ appear: 0, lift: 0, suffix: 0, send: 0, creep: 1, dip: 1, enter: 0 });
-  S.tw(st, { appear: [0, 1] }, 5, 24, ease.quint);
-  S.tw(st, { lift: [0, 1] }, 44, 100, ease.travel);
-  S.tw(st, { suffix: [0, 1] }, 71, 91, ease.quadOut);
-  S.tw(st, { enter: [0, 1] }, 81, 99, ease.quint);
-  S.tw(st, { send: [0, 1] }, 131, 147, ease.travel);
-  S.tw(st, { creep: [1, 1.03] }, 99, 147, ease.linear);
-  S.keys(st, "dip", [131, 135, 141], [1, 0.985, 1], ease.inOut);
-  S.tw(hello, { opacity: [0, 1], y: [32, 0] }, 5, 24, ease.quint);
-  S.tw(hello, { opacity: [1, 0], y: [0, -20] }, 40, 54, ease.quint);
-  typeOn(S, ADVANCES.slice(0, -1).map((_, i) => `#s01-cover-${i}`), { at: 102, per: 16 / (composer_default.q.length - 1), cover: true });
+  S.tw(st, { appear: [0, 1] }, 5, 24, import_kit.ease.quint);
+  S.tw(st, { lift: [0, 1] }, 44, 100, import_kit.ease.travel);
+  S.tw(st, { suffix: [0, 1] }, 71, 91, import_kit.ease.quadOut);
+  S.tw(st, { enter: [0, 1] }, 81, 99, import_kit.ease.quint);
+  S.tw(st, { send: [0, 1] }, 131, 147, import_kit.ease.travel);
+  S.tw(st, { creep: [1, 1.03] }, 99, 147, import_kit.ease.linear);
+  S.keys(st, "dip", [131, 135, 141], [1, 0.985, 1], import_kit.ease.inOut);
+  S.tw(hello, { opacity: [0, 1], y: [32, 0] }, 5, 24, import_kit.ease.quint);
+  S.tw(hello, { opacity: [1, 0], y: [0, -20] }, 40, 54, import_kit.ease.quint);
+  import_kit.typeOn(S, ADVANCES.slice(0, -1).map((_, i) => `#s01-cover-${i}`), { at: 102, per: 16 / (composer_default.q.length - 1), cover: true });
   S.init("#s01-flood", { xPercent: -50, yPercent: -50 });
-  S.tw("#s01-flood", { scale: [0, 1100] }, 141, 160, ease.travel);
+  S.tw("#s01-flood", { scale: [0, 1100] }, 141, 160, import_kit.ease.travel);
   S.render(() => {
     const rise = 32 * (1 - st.appear);
-    const markW = lerp(1550, 290, st.lift);
+    const markW = import_kit.lerp(1550, 290, st.lift);
     const markH = markW * 48 / 258.669;
-    const markY = lerp(508, 228, st.lift) + rise - 30 * st.send;
-    const shown = lerp(SPLIT, 1, st.suffix);
+    const markY = import_kit.lerp(508, 228, st.lift) + rise - 30 * st.send;
+    const shown = import_kit.lerp(SPLIT, 1, st.suffix);
     const ink = `rgb(${Math.round(177 * (1 - st.lift))}, ${Math.round(4 * (1 - st.lift))}, ${Math.round(16 * (1 - st.lift))})`;
-    const edge = lerp(SPLIT * 100 - FEATHER, 100, st.suffix);
+    const edge = import_kit.lerp(SPLIT * 100 - FEATHER, 100, st.suffix);
     const reveal = `linear-gradient(to right, black ${SPLIT * 100}%, transparent ${SPLIT * 100}%), linear-gradient(to right, black ${edge}%, transparent ${edge + FEATHER}%)`;
     const enter = markY + markH < BOX.y ? st.enter : 0;
     hello.style.color = ink;

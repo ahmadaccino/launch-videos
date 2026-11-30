@@ -1,0 +1,15 @@
+{
+  "name": "firecrawl",
+  "url": null,
+  "source": "source.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 60.0,
+  "duration": 19.307,
+  "frames": 1155,
+  "half": [
+    640,
+    360
+  ],
+  "project": "firecrawl-video"
+}

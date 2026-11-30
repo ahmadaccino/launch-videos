@@ -1,0 +1,15 @@
+{
+  "name": "gemini",
+  "url": null,
+  "source": "source.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 29.97,
+  "duration": 92.245,
+  "frames": 2763,
+  "half": [
+    960,
+    540
+  ],
+  "project": "gemini-video"
+}

@@ -19,3 +19,4 @@ export {
   takeover,
   typeOn,
 } from './motion';
+export {endCard, inlineSwap, wordReveal} from './blocks';

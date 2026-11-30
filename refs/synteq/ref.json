@@ -1,0 +1,15 @@
+{
+  "name": "synteq",
+  "url": null,
+  "source": "source.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "duration": 38.955,
+  "frames": 2334,
+  "half": [
+    960,
+    540
+  ],
+  "project": "synteq-video"
+}

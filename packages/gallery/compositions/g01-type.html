@@ -1,0 +1,126 @@
+<!-- Built from src/scenes/g01-type.ts; edit the source, not this file. -->
+<template>
+  <style>
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #g01-bg { position: absolute; inset: 0; background: #f4f3f0; }
+    .g01-line { position: absolute; left: 160px; font-family: Inter, sans-serif; font-size: 64px; font-weight: 400; letter-spacing: -0.03em; color: #14130f; white-space: nowrap; }
+    .g01-line .word, .g01-line .ch { display: inline-block; }
+    #g01-a { top: 150px; }
+    #g01-b { top: 270px; }
+    #g01-c { top: 390px; }
+    #g01-d { top: 540px; color: #5b584f; }
+    #g01-e { top: 690px; }
+    #g01-chip { display: inline-flex; align-items: center; height: 72px; padding: 0 26px; border-radius: 36px; background: #14130f; color: #f4f3f0; font-size: 34px; letter-spacing: -0.02em; }
+    #g01-n { position: absolute; left: 160px; top: 830px; font-family: Inter, sans-serif; font-size: 120px; font-weight: 700; letter-spacing: -0.05em; color: #d9480f; font-variant-numeric: tabular-nums; }
+  </style>
+  <div id="root" data-composition-id="g01-type" data-width="1920" data-height="1080">
+    <div id="g01-bg"></div>
+    <div id="g01-a" class="g01-line"><span id="g01-a-0" class="word">A</span> <span id="g01-a-1" class="word">line</span> <span id="g01-a-2" class="word">can</span> <span id="g01-a-3" class="word">arrive</span> <span id="g01-a-4" class="word">word</span> <span id="g01-a-5" class="word">by</span> <span id="g01-a-6" class="word">word</span></div>
+    <div id="g01-b" class="g01-line"><span id="g01-b-0" class="word">A</span> <span id="g01-b-1" class="word">line</span> <span id="g01-b-2" class="word">can</span> <span id="g01-b-3" class="word">arrive</span> <span id="g01-b-4" class="word">word</span> <span id="g01-b-5" class="word">by</span> <span id="g01-b-6" class="word">word</span></div>
+    <div id="g01-c" class="g01-line"><span id="g01-c-0" class="word">A</span> <span id="g01-c-1" class="word">line</span> <span id="g01-c-2" class="word">can</span> <span id="g01-c-3" class="word">arrive</span> <span id="g01-c-4" class="word">word</span> <span id="g01-c-5" class="word">by</span> <span id="g01-c-6" class="word">word</span></div>
+    <div id="g01-d" class="g01-line"><span id="g01-d-0" class="ch">o</span><span id="g01-d-1" class="ch">r</span><span id="g01-d-2" class="ch">&nbsp;</span><span id="g01-d-3" class="ch">b</span><span id="g01-d-4" class="ch">e</span><span id="g01-d-5" class="ch">&nbsp;</span><span id="g01-d-6" class="ch">t</span><span id="g01-d-7" class="ch">y</span><span id="g01-d-8" class="ch">p</span><span id="g01-d-9" class="ch">e</span><span id="g01-d-10" class="ch">d</span><span id="g01-d-11" class="ch">,</span><span id="g01-d-12" class="ch">&nbsp;</span><span id="g01-d-13" class="ch">f</span><span id="g01-d-14" class="ch">a</span><span id="g01-d-15" class="ch">s</span><span id="g01-d-16" class="ch">t</span><span id="g01-d-17" class="ch">&nbsp;</span><span id="g01-d-18" class="ch">a</span><span id="g01-d-19" class="ch">n</span><span id="g01-d-20" class="ch">d</span><span id="g01-d-21" class="ch">&nbsp;</span><span id="g01-d-22" class="ch">s</span><span id="g01-d-23" class="ch">m</span><span id="g01-d-24" class="ch">o</span><span id="g01-d-25" class="ch">o</span><span id="g01-d-26" class="ch">t</span><span id="g01-d-27" class="ch">h</span><span id="g01-d-28" class="ch">.</span></div>
+    <div id="g01-e" class="g01-line">A word becomes <span id="g01-slot"><span id="g01-chip">the thing itself</span></span> in place.</div>
+    <div id="g01-n">0</div>
+  </div>
+  <script>
+(() => {
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
+    }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
+          });
+    }
+    if (canCache)
+      cache.set(mod, to);
+    return to;
+  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // launch-kit:@launch/kit/build
+  var require_build = __commonJS(function(exports, module) {
+    var text = () => "";
+    var same = (value) => value;
+    module.exports = { css: text, html: text, style: text, splitChars: text, splitWords: text, escapeHtml: same, defineScene: same, defineFilm: same, buildFilm: async () => {} };
+  });
+
+  // src/scenes/g01-type.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
+
+  // src/scenes/g01-type.ts
+  var import_build = __toESM(require_build(), 1);
+  var LINE = "A line can arrive word by word";
+  var TYPED = "or be typed, fast and smooth.";
+  var g01Type = import_build.defineScene({
+    id: "g01-type",
+    from: 0,
+    frames: 110,
+    runtime: "src/scenes/g01-type.runtime.ts",
+    css: import_build.css`
+    #g01-bg { position: absolute; inset: 0; background: #f4f3f0; }
+    .g01-line { position: absolute; left: 160px; font-family: Inter, sans-serif; font-size: 64px; font-weight: 400; letter-spacing: -0.03em; color: #14130f; white-space: nowrap; }
+    .g01-line .word, .g01-line .ch { display: inline-block; }
+    #g01-a { top: 150px; }
+    #g01-b { top: 270px; }
+    #g01-c { top: 390px; }
+    #g01-d { top: 540px; color: #5b584f; }
+    #g01-e { top: 690px; }
+    #g01-chip { display: inline-flex; align-items: center; height: 72px; padding: 0 26px; border-radius: 36px; background: #14130f; color: #f4f3f0; font-size: 34px; letter-spacing: -0.02em; }
+    #g01-n { position: absolute; left: 160px; top: 830px; font-family: Inter, sans-serif; font-size: 120px; font-weight: 700; letter-spacing: -0.05em; color: #d9480f; font-variant-numeric: tabular-nums; }
+  `,
+    html: import_build.html`
+    <div id="g01-bg"></div>
+    <div id="g01-a" class="g01-line">${import_build.splitWords(LINE, "g01-a")}</div>
+    <div id="g01-b" class="g01-line">${import_build.splitWords(LINE, "g01-b")}</div>
+    <div id="g01-c" class="g01-line">${import_build.splitWords(LINE, "g01-c")}</div>
+    <div id="g01-d" class="g01-line">${import_build.splitChars(TYPED, "g01-d")}</div>
+    <div id="g01-e" class="g01-line">A word becomes <span id="g01-slot"><span id="g01-chip">the thing itself</span></span> in place.</div>
+    <div id="g01-n">0</div>
+  `
+  });
+
+  // src/scenes/g01-type.runtime.ts
+  var S = import_kit.createScene("g01-type", 30);
+  var words = LINE.split(" ").length;
+  import_kit.wordReveal(S, "g01-a", words, { at: 2, style: "blur" });
+  import_kit.wordReveal(S, "g01-b", words, { at: 8, style: "rise" });
+  import_kit.wordReveal(S, "g01-c", words, { at: 14, style: "ink" });
+  import_kit.typeOn(S, [...TYPED].map((_, i) => `#g01-d-${i}`), { at: 36, per: 19 / TYPED.length });
+  import_kit.inlineSwap(S, S.$("#g01-slot"), { at: 60, width: 330 });
+  import_kit.count(S, S.$("#g01-n"), { at: 70, dur: 30, from: 0, to: 30000, format: (n) => `${Math.round(n).toLocaleString("en-US")}+` });
+  S.done(110);
+})();
+
+  </script>
+</template>
