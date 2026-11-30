@@ -1,0 +1,220 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    .s13-t {
+      position: absolute;
+      top: 0;
+      font-family: "Google Sans Flex", "Google Sans", sans-serif;
+      font-size: 151.4px;
+      line-height: 151.4px;
+      white-space: nowrap;
+    }
+    #s13-l1 {
+      left: 583.6px;
+      color: #fff;
+    }
+    #s13-th {
+      left: 340.6px;
+      color: transparent;
+      background-image: linear-gradient(to right, #12e668, #0ce263 50%, #13f15d 82%, #21e654);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    #s13-ov {
+      left: 1022.6px;
+      color: transparent;
+      background-image: linear-gradient(to right, var(--a, #77f033), var(--b, #e8f307) 38%, var(--c, #f0e704) 60%, var(--d, #ebbe0e));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    #s13-band {
+      position: absolute;
+      left: -100px;
+      top: 0;
+      width: 2120px;
+      height: 0;
+    }
+    #s13-band i {
+      position: absolute;
+      left: 0;
+      top: -330px;
+      width: 2120px;
+      height: 660px;
+      display: block;
+      background: linear-gradient(to right, var(--l, #0a4a66), var(--m, #1a7030) 45%, var(--r, #6a6a08));
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 50%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, #000 50%, transparent);
+      filter: blur(30px);
+    }
+    #s13-list {
+      position: absolute;
+      left: 960px;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+    .s13-glow {
+      position: absolute;
+      left: 0;
+      top: 760px;
+      width: 1920px;
+      height: 320px;
+    }
+    #s13-glow-y {
+      background:
+        radial-gradient(700px 150px at 50% 68%, rgba(70, 60, 32, 0.9), transparent 100%),
+        linear-gradient(to top, rgba(60, 48, 6, 0.95), rgba(40, 32, 4, 0.5) 40%, transparent);
+    }
+    #s13-glow-b {
+      background:
+        radial-gradient(700px 150px at 50% 68%, rgba(38, 48, 66, 0.9), transparent 100%),
+        linear-gradient(to top, rgba(6, 26, 56, 0.98), rgba(4, 16, 36, 0.55) 40%, transparent);
+    }
+    .s13-cap {
+      position: absolute;
+      left: 0;
+      top: 921px;
+      width: 1920px;
+      text-align: center;
+      font-size: 43.9px;
+      line-height: 50px;
+      white-space: nowrap;
+    }
+    #s13-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1920" data-height="1080">
+    <div id="s13-stage" class="clip gv-fill" data-start="0" data-duration="8.05" data-track-index="1" data-layout-allow-overflow>
+      <div id="s13-stars" class="gv-fill"></div>
+      <div id="s13-band"><i></i></div>
+      <div id="s13-text" class="gv-fill">
+        <div id="s13-l1" class="s13-t">or pick from</div>
+        <div id="s13-th" class="s13-t">thousands</div>
+        <div id="s13-ov" class="s13-t">of voices</div>
+      </div>
+      <div id="s13-listwrap" class="gv-fill"><div id="s13-list"></div></div>
+      <div id="s13-glow-y" class="s13-glow"></div>
+      <div id="s13-glow-b" class="s13-glow"></div>
+      <div id="s13-cap1" class="s13-cap"></div>
+      <div id="s13-cap2" class="s13-cap"></div>
+      <div id="s13-cursor"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 1684, f = GV.clock(S);
+      const q = (s) => document.querySelector(s);
+      const seq = (from, vals, step) => vals.map((v, i) => [from + i * (step || 1), v]);
+      GV.stars(q("#s13-stars"), 29, 60, "#e6ecff");
+      GV.keys(tl, "#s13-stars", "opacity", [[1684, 0], [1726, 0], [1740, 1]], f);
+
+      /* ── "or pick from / thousands of voices": lines keyed from the top of their ink ── */
+      const K = 108.4 - 127.2; // ink top → top of the line box
+      const L1 = seq(1684, [560, 528, 508, 492, 479, 468, 459, 450, 443, 437, 431, 426, 422, 418, 414, 411, 408, 406, 403, 401, 399, 396.5, 394, 391.5, 389, 386, 383, 379.5, 376, 372, 368, 362.5, 357, 350.5, 344, 336.5, 329, 319.5, 310, 299.5, 289, 276.5, 264, 250, 234, 216]);
+      GV.keys(tl, "#s13-l1", "y", L1.map((k) => [k[0], k[1] + K]), f);
+      GV.keys(tl, "#s13-l1", "filter", [[1684, "blur(14px)"], [1686, "blur(9px)"], [1688, "blur(4px)"], [1690, "blur(1px)"], [1691, "blur(0px)"]], f);
+      GV.keys(tl, "#s13-l1", "opacity", [[1684, 0.25], [1686, 0.6], [1688, 0.85], [1690, 1]], f);
+      const rise = [66, 40, 30, 24, 18, 15, 12, 9, 7, 5, 4, 2, 0];
+      const line2 = (fr) => GV.at(L1, fr) + 191 + K;
+      GV.keys(tl, "#s13-th", "y", L1.filter((k) => k[0] >= 1692).map((k) => [k[0], line2(k[0]) + (rise[k[0] - 1692] || 0)]), f);
+      GV.keys(tl, "#s13-th", "opacity", [[1684, 0], [1691, 0], [1692, 0.8], [1693, 1]], f);
+      GV.keys(tl, "#s13-ov", "y", L1.filter((k) => k[0] >= 1696).map((k) => [k[0], line2(k[0]) + (rise[k[0] - 1696] || 0)]), f);
+      GV.keys(tl, "#s13-ov", "opacity", [[1684, 0], [1695, 0], [1696, 0.85], [1697, 1]], f);
+      [["--a", "#e89a1c", "#77f033"], ["--b", "#e8961a", "#e8f307"], ["--c", "#e89018", "#f0e704"], ["--d", "#e88a16", "#ebbe0e"]].forEach((c) => GV.keys(tl, "#s13-ov", c[0], [[1684, c[1]], [1696, c[1]], [1699, GV.mix(c[1], c[2], 0.5)], [1703, c[2]]], f));
+      GV.keys(tl, "#s13-text", "filter", [[1684, "blur(0px)"], [1721, "blur(0px)"], [1723, "blur(2px)"], [1725, "blur(6px)"], [1727, "blur(11px)"], [1729, "blur(16px)"]], f);
+      GV.keys(tl, "#s13-text", "opacity", [[1684, 1], [1721, 1], [1723, 0.8], [1725, 0.5], [1727, 0.2], [1729, 0]], f);
+
+      // a band of light crosses the frame from the bottom as the words leave
+      GV.keys(tl, "#s13-band", "y", [[1684, 1300], [1714, 1300], [1718, 1050], [1722, 800], [1724, 640], [1726, 440], [1728, 260], [1730, 80], [1733, -300]], f);
+      GV.keys(tl, "#s13-band", "opacity", [[1684, 0], [1714, 0], [1720, 0.75], [1726, 0.8], [1730, 0.5], [1733, 0]], f);
+      [["--l", "#0a3a56", "#064a26"], ["--m", "#1a6a30", "#0a6a2c"], ["--r", "#6a6a08", "#3a5a14"]].forEach((c) => GV.keys(tl, "#s13-band i", c[0], [[1684, c[1]], [1722, c[1]], [1727, c[2]]], f));
+
+      /* ── the list ── */
+      const ROWS = [
+        [-3, "Mateo Ferrari", "Masculine · Adult · Standard Italian"], [-2, "Frieda Neumann", "Feminine · Senior · Standard German"], [-1, "Haruto Tanaka", "Masculine · Adult · Standard Japanese"],
+        [0, "Olivia Bennett", "Feminine · Young adult · <i style='font-style:italic'>/</i>English"], [1, "Antoine Lefevre", "Masculine · Middle aged · Canadian French"], [2, "Isla Whitfield", "Feminine · Adult · Scottish English"],
+        [3, "Nia Robinson", "Feminine · Young adult · American English"], [4, "Rafael Torres", "Masculine · Adult · Latin American Spanish"], [5, "Brandon Jones", "Masculine · Senior · American English"],
+        [6, "Hana Kim", "Feminine · Young adult · Korean"], [7, "Liam O'Reilly", "Masculine · Adult · Irish English"], [8, "Leila Asadi", "Feminine · Adult · Persian"], [9, "Jonas Berg", "Masculine · Adult · Swedish"],
+      ];
+      const list = q("#s13-list");
+      list.innerHTML = ROWS.map((r) => GV.voiceRow("s13-row" + (r[0] + 3), r[1], r[2])).join("");
+      const rows = ROWS.map((r) => ({ i: r[0], el: q("#s13-row" + (r[0] + 3)) }));
+      rows.forEach((r) => { r.play = r.el.querySelector(".gv-row-play"); r.pause = r.el.querySelector(".gv-row-pause"); r.acts = r.el.querySelector(".gv-row-acts"); });
+      // p: which row sits at the centre line; P: distance between rows (it opens up with speed)
+      const Pk = [[1732, -1.64], [1733, -1.42], [1734, -1.23], [1735, -1.06], [1736, -0.91], [1737, -0.79], [1738, -0.677], [1739, -0.577], [1740, -0.495], [1741, -0.423], [1742, -0.36], [1743, -0.315], [1744, -0.273], [1745, -0.241], [1746, -0.209], [1747, -0.181], [1748, -0.155], [1749, -0.142], [1750, -0.12], [1751, -0.108], [1752, -0.096], [1753, -0.073], [1754, -0.058], [1756, -0.027], [1758, -0.003], [1760, 0.018], [1764, 0.046], [1770, 0.092], [1780, 0.211], [1790, 0.34], [1800, 0.476], [1810, 0.6], [1820, 0.714], [1824, 0.771], [1826, 0.823], [1828, 0.899], [1829, 0.948], [1830, 1.0], [1831, 1.063], [1832, 1.135], [1833, 1.224], [1834, 1.325], [1835, 1.43], [1836, 1.62], [1837, 1.793], [1838, 1.953], [1839, 2.16], [1840, 2.426], [1841, 2.62], [1842, 2.89], [1843, 3.145], [1844, 3.37], [1845, 3.49], [1846, 3.72], [1847, 3.915], [1848, 4.06], [1849, 4.19], [1850, 4.306], [1851, 4.4], [1852, 4.461], [1853, 4.547], [1854, 4.62], [1855, 4.68], [1856, 4.73], [1857, 4.783], [1858, 4.82], [1859, 4.854], [1860, 4.888], [1861, 4.91], [1862, 4.928], [1863, 4.952], [1864, 4.97], [1866, 4.988], [1868, 5]];
+      const Gk = [[1732, 215], [1733, 208], [1734, 202], [1735, 198], [1736, 204], [1737, 198], [1738, 192], [1739, 189], [1740, 186], [1741, 182], [1742, 178], [1744, 176], [1746, 172], [1748, 168], [1752, 166], [1754, 164], [1760, 163], [1780, 166], [1820, 168], [1824, 175], [1826, 181], [1828, 188], [1829, 192], [1830, 199], [1831, 207], [1832, 208], [1833, 219], [1834, 234], [1835, 256], [1836, 253], [1837, 300], [1838, 337], [1839, 308], [1840, 310], [1841, 324], [1842, 340], [1843, 290], [1844, 280], [1845, 251], [1846, 235], [1847, 235], [1848, 232], [1849, 217], [1850, 206], [1851, 199], [1852, 193], [1853, 190], [1854, 185], [1855, 181], [1856, 178], [1857, 175], [1858, 173], [1859, 171], [1860, 170], [1861, 168], [1862, 166], [1864, 165], [1868, 162], [1908, 162], [1910, 164], [1912, 168], [1914, 174], [1916, 184], [1918, 200], [1920, 224], [1921, 240], [1922, 260], [1923, 290], [1924, 328], [1926, 420]];
+      const Gb = [[1908, 162], [1910, 170], [1912, 178], [1914, 193], [1916, 214], [1918, 250], [1920, 311], [1921, 363], [1922, 454], [1923, 570], [1924, 700]];
+      // measured brightness of each row's fill (37 = resting grey, 240 = selected white)
+      const LUM = {
+        "-1": [[1732, 37], [1755, 37], [1761, 61], [1826, 61], [1832, 37]],
+        0: [[1739, 42], [1740, 54], [1741, 65], [1742, 79], [1743, 90], [1744, 102], [1745, 113], [1746, 124], [1747, 134], [1748, 143], [1749, 153], [1750, 161], [1751, 169], [1752, 178], [1753, 185], [1756, 215], [1759, 240], [1825, 240], [1826, 214], [1827, 201], [1828, 183], [1829, 159], [1830, 128], [1831, 92], [1832, 55], [1833, 37]],
+        1: [[1756, 37], [1762, 50], [1820, 53], [1822, 57], [1823, 61], [1824, 67], [1825, 74], [1826, 81], [1827, 92], [1828, 106], [1829, 123], [1830, 145], [1831, 168], [1832, 196], [1833, 222], [1834, 237], [1835, 222], [1836, 156], [1837, 57], [1838, 37]],
+        2: [[1835, 37], [1836, 51], [1837, 96], [1838, 175], [1839, 242], [1840, 167], [1841, 50], [1842, 37]],
+        3: [[1840, 37], [1841, 49], [1842, 166], [1843, 237], [1844, 184], [1845, 111], [1846, 62], [1847, 39]],
+        4: [[1844, 37], [1845, 57], [1846, 147], [1847, 213], [1848, 237], [1849, 235], [1850, 214], [1851, 191], [1852, 168], [1853, 147], [1854, 129], [1855, 114], [1856, 101], [1857, 91], [1858, 83], [1859, 76], [1860, 71], [1861, 67], [1862, 64], [1863, 62], [1864, 59], [1908, 58], [1914, 47], [1918, 37]],
+        5: [[1849, 37], [1850, 49], [1851, 78], [1852, 112], [1853, 141], [1854, 167], [1855, 187], [1856, 203], [1857, 213], [1858, 223], [1859, 230], [1860, 232], [1861, 237], [1862, 240], [1864, 241]],
+        6: [[1856, 37], [1864, 47], [1870, 53], [1908, 53], [1914, 40]],
+      };
+      const GROW = [[1896, 1.153], [1900, 1.158], [1904, 1.162], [1908, 1.169], [1910, 1.173], [1912, 1.179], [1914, 1.186], [1916, 1.197], [1918, 1.207], [1920, 1.218], [1922, 1.229], [1924, 1.238]];
+      const OUT = [[1908, 1], [1914, 0.8], [1920, 0.45], [1924, 0.15]];
+      GV.drive(tl, 0, f(1925), (t) => {
+        const fr = f.fr(t), p = GV.at(Pk, fr), gap = GV.at(Gk, fr), gapB = fr > 1908 ? GV.at(Gb, fr) : gap;
+        const out = GV.at(OUT, fr);
+        for (const r of rows) {
+          const d = r.i - p, y = 534 + d * (d > 0 ? gapB : gap);
+          if (y < -140 || y > 1220 || fr < 1731.5) { r.el.style.display = "none"; continue; }
+          r.el.style.display = "";
+          const k = LUM[r.i], h = k ? GV.clamp((GV.at(k, fr) - 37) / 203, 0, 1) : 0;
+          const dist = Math.abs(y - 534), sel = r.i === 5 && fr > 1896 ? GV.at(GROW, fr) / 1.153 : 1;
+          const scale = (1 + 0.153 * h) * sel;
+          r.el.style.transform = "translateY(" + y.toFixed(1) + "px) scale(" + scale.toFixed(4) + ")";
+          GV.rowTone(r.el, h);
+          const dim = GV.clamp(1.12 - dist / 420, 0.1, 1), others = r.i === 5 ? 1 : out;
+          // the list arrives from its middle outward
+          const here = fr < 1760 ? GV.clamp((fr - 1732 - dist / 40) / 5, 0, 1) : 1;
+          r.el.style.opacity = (here * others * (h > 0.5 ? 1 : dim + (1 - dim) * h * 2)).toFixed(3);
+          const blur = GV.clamp((dist - 170) / 70, 0, 5) * (1 - h) + (1 - here) * 7 + (1 - others) * 4;
+          r.el.style.filter = blur > 0.05 ? "blur(" + blur.toFixed(1) + "px)" : "none";
+          r.el.style.zIndex = Math.round(h * 10);
+          // Olivia plays from f1764 until the list moves on; Brandon from his click to f1911
+          const playing = (r.i === 0 && fr >= 1763.5 && fr < 1833) || (r.i === 5 && fr >= 1869.5 && fr < 1911.5);
+          r.play.setAttribute("opacity", playing ? 0 : 1); r.pause.setAttribute("opacity", playing ? 1 : 0);
+          r.acts.style.opacity = r.i === 5 ? GV.at([[1911, 0], [1916, 1]], fr) : 0;
+        }
+      });
+
+      /* ── light under the list while a voice plays, and what it says ── */
+      const gy = q("#s13-glow-y"), gb = q("#s13-glow-b");
+      GV.drive(tl, 0, f(1925), (t) => {
+        const fr = f.fr(t), v = 0.75 + 0.25 * GV.voice(fr);
+        gy.style.opacity = (GV.at([[1756, 0], [1762, 0.5], [1770, 1], [1828, 1], [1836, 0.6], [1846, 0]], fr) * v).toFixed(3);
+        gb.style.opacity = (GV.at([[1868, 0], [1874, 0.5], [1882, 1], [1925, 1]], fr) * v).toFixed(3);
+      });
+      GV.karaoke(tl, q("#s13-cap1"), [["Every", 1762], ["story", 1780], ["starts", 1796], ["somewhere", 1813]], f, { dim: "rgba(255,255,255,0.33)", dur: 0.08 });
+      GV.keys(tl, "#s13-cap1", "opacity", [[1684, 0], [1759, 0], [1762, 1], [1826, 1], [1829, 0.4], [1835, 0]], f);
+      GV.karaoke(tl, q("#s13-cap2"), [["Let's", 1875], ["keep", 1882], ["going.", 1888]], f, { dim: "rgba(255,255,255,0.33)", dur: 0.08 });
+      GV.keys(tl, "#s13-cap2", "opacity", [[1684, 0], [1870, 0], [1873, 0.5], [1875, 1], [1920, 1], [1924, 0]], f);
+
+      /* ── pointer ── */
+      q("#s13-cursor").innerHTML = GV.cursor();
+      GV.keys(tl, "#s13-cursor", "opacity", [[1684, 0], [1730, 0], [1736, 0.4], [1746, 0.7], [1756, 1]], f);
+      GV.cursorKeys(tl, "#s13-cursor", [
+        [1684, 1520, 780, 0.69, 4], [1730, 1516, 770], [1732, 1510, 752], [1736, 1492, 700], [1740, 1476, 660], [1746, 1458, 622], [1752, 1447, 604], [1758, 1442, 596], [1760, 1441, 595], [1762, 1437, 582], [1764, 1441, 592], [1766, 1443, 597], [1768, 1445, 600], [1772, 1444, 599], [1776, 1438, 595], [1780, 1429, 596], [1784, 1413, 599], [1788, 1392, 606], [1792, 1369, 615], [1796, 1350, 621], [1800, 1336, 625], [1804, 1324, 625], [1808, 1315, 624], [1812, 1309, 622], [1816, 1302, 618], [1820, 1296, 625], [1824, 1296, 630], [1828, 1297, 639], [1832, 1300, 650], [1836, 1309, 659], [1840, 1327, 662], [1844, 1356, 652], [1848, 1385, 636], [1852, 1408, 626], [1856, 1420, 620], [1860, 1427, 616], [1864, 1431, 615], [1868, 1430, 609], [1870, 1428, 596], [1872, 1427, 587], [1874, 1432, 598], [1876, 1436, 607], [1880, 1445, 621], [1884, 1455, 632], [1888, 1474, 652], [1890, 1490, 669], [1892, 1512, 692], [1894, 1530, 712], [1896, 1542, 725], [1898, 1550, 733],
+        [1900, 1554, 737, 0.69, 7], [1902, 1557, 739, 0.69, 11], [1904, 1562, 740, 0.69, 19], [1906, 1569, 742, 0.69, 26], [1908, 1579, 744, 0.69, 35], [1910, 1594, 747, 0.69, 50], [1912, 1615, 752, 0.69, 61], [1914, 1649, 761, 0.69, 76], [1916, 1704, 779, 0.69, 86], [1918, 1817, 818, 0.69, 95], [1920, 1990, 880, 0.69, 100], [1924, 2300, 1000],
+      ], f);
+
+      window.__timelines["s13"] = tl;
+    })();
+  </script>
+</template>

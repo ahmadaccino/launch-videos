@@ -1,0 +1,132 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #s10-glow {
+      background:
+        radial-gradient(560px 620px at 0% 0%, rgba(38, 198, 98, 0.55), transparent 100%),
+        linear-gradient(to right, #10c055 0%, #0f9641 4%, #085526 8%, #05321a 12%, #021c0c 17%, rgba(1, 16, 7, 0.9) 25%, transparent 36%),
+        linear-gradient(to left, rgba(107, 83, 5, 0.95) 0%, rgba(66, 52, 6, 0.78) 8%, rgba(32, 24, 2, 0.85) 17%, rgba(16, 12, 1, 0.8) 30%, transparent 44%),
+        radial-gradient(700px 520px at 100% 100%, rgba(137, 119, 46, 0.7), transparent 100%),
+        radial-gradient(900px 300px at 50% 80%, rgba(58, 54, 37, 0.5), transparent 100%);
+    }
+    #s10-wave,
+    #s10-pill {
+      position: absolute;
+      left: 960px;
+      top: 539px;
+      width: 0;
+      height: 0;
+    }
+    #s10-pill i {
+      position: absolute;
+      left: -600px;
+      top: -20.500px;
+      width: 1200px;
+      height: 41px;
+      border-radius: 21px;
+      background: linear-gradient(to right, #b8e000, #f2e400 50%, #f6c800);
+      box-shadow: inset 0 0 0 3px rgba(255, 250, 140, 0.6);
+      display: block;
+    }
+    .s10-edge {
+      position: absolute;
+      top: 180px;
+      height: 720px;
+      width: 420px;
+      -webkit-backdrop-filter: blur(9px);
+      backdrop-filter: blur(9px);
+    }
+    #s10-edge-l {
+      left: 0;
+      -webkit-mask-image: linear-gradient(to right, #000 35%, transparent);
+      mask-image: linear-gradient(to right, #000 35%, transparent);
+    }
+    #s10-edge-r {
+      right: 0;
+      -webkit-mask-image: linear-gradient(to left, #000 35%, transparent);
+      mask-image: linear-gradient(to left, #000 35%, transparent);
+    }
+    #s10-cap {
+      position: absolute;
+      left: 864.5px;
+      top: 763px;
+      font-size: 44px;
+      line-height: 52px;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+    }
+    .s10-tag {
+      position: absolute;
+      height: 64px;
+      line-height: 62px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.16);
+      color: rgba(225, 240, 225, 0.42);
+      font-size: 43px;
+      text-align: center;
+    }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
+    <div id="s10-stage" class="clip gv-fill" data-start="0" data-duration="6.2" data-track-index="1" data-layout-allow-overflow>
+      <div id="s10-glow" class="gv-fill"></div>
+      <div id="s10-stars" class="gv-fill"></div>
+      <div id="s10-move" class="gv-fill">
+        <div id="s10-wave"></div>
+        <div id="s10-pill"><i id="s10-pill-i"></i></div>
+        <div id="s10-edge-l" class="s10-edge"></div>
+        <div id="s10-edge-r" class="s10-edge"></div>
+        <div id="s10-capwrap" class="gv-fill">
+          <div class="s10-tag" style="left: 635px; top: 763px; width: 207px">&lt;relaxed&gt;</div>
+          <div class="s10-tag" style="left: 569px; top: 837px; width: 273px">&lt;composed&gt;</div>
+          <div id="s10-cap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 1112, f = GV.clock(S);
+      const q = (s) => document.querySelector(s);
+      GV.stars(q("#s10-stars"), 41, 60, "#f2ffd8");
+
+      GV.keys(tl, "#s10-stars", "opacity", [[1112, 0], [1124, 0], [1140, 1]], f);
+
+      // the play bar: a capsule that stretches from behind the window as it leaves, then breaks into dots
+      GV.keys(tl, "#s10-pill-i", "scaleX", [[1112, 0.02], [1117, 0.04], [1118, 0.1], [1119, 0.3], [1120, 0.617], [1121, 0.95], [1122, 1.1]], f);
+      GV.keys(tl, "#s10-pill", "opacity", [[1112, 0], [1116, 0], [1117, 1], [1121, 1], [1122, 0]], f);
+
+      const wave = GV.wave(q("#s10-wave"), { n: 45, id: "s10wav", stops: [[0.08, "#1fd058"], [0.5, "#9ad917"], [0.92, "#f0c010"]], rim: [[0, "#8dffa8"], [0.5, "#e8ff70"], [1, "#fff06a"]] });
+      const PITCH = [[1121, 40], [1122, 45.5], [1123, 54], [1124, 61], [1125, 66], [1126, 70.5], [1127, 74], [1128, 77.5], [1129, 80], [1130, 82], [1131, 83], [1132, 84.5], [1133, 85], [1134, 85.8], [1135, 85], [1136, 84.5], [1137, 80.5], [1138, 73.5], [1139, 68.5], [1140, 65.8], [1141, 63.8], [1142, 62], [1143, 60.5], [1144, 60], [1145, 59.2], [1146, 58.2], [1148, 57.8], [1150, 57.5], [1180, 57.8], [1210, 58.3]];
+      const W = [[1121, 42], [1122, 42], [1123, 40], [1124, 39], [1125, 37], [1126, 36], [1127, 35], [1128, 34], [1129, 33], [1130, 32], [1131, 31], [1134, 31], [1136, 30], [1138, 29], [1142, 28.5]];
+      const MAX = [[1121, 290], [1298, 290]];
+      // height of the tallest bars per frame from f1128, measured
+      const LEVEL = [12,14,18,23,26,28,28,29,29,31,33,33,32,32,34,39,40,40,38,35,34,36,39,40,40,39,37,35,33,31,31,34,40,45,47,48,47,46,45,43,40,37,34,31,28,25,23,21,19,18,14,12,10,10,14,23,37,52,63,69,74,77,80,80,80,78,76,74,73,74,73,72,68,63,58,52,45,34,23,17,27,48,72,87,90,88,83,75,69,65,63,64,62,60,57,56,60,67,72,73,72,69,66,62,58,55,50,46,41,39,41,48,57,62,63,61,59,53,49,46,48,57,68,78,86,92,96,99,99,97,94,89,85,80,75,69,62,56,48,38,25,15,10,10,15,24,35,47,58,69,80,90,96,99,99,99,95].map((v, i) => [1128 + i, v / 99]).concat([[1290, 0.6], [1294, 0.5]]);
+      const REACH = [[1128, 0.5], [1130, 3], [1132, 6], [1136, 10], [1142, 14], [1150, 22]];
+      const COUNT = [[1121, 10], [1122, 14], [1123, 18], [1124, 22]];
+      GV.drive(tl, 0, f(1298), (t) => {
+        const fr = f.fr(t);
+        wave.render({ frame: fr, pitch: GV.at(PITCH, fr), w: GV.at(W, fr), max: GV.at(MAX, fr), reach: GV.at(REACH, fr), count: GV.at(COUNT, fr), spread: 0.12, level: (x) => (x < 1128 ? 0 : GV.at(LEVEL, x)) });
+      });
+      GV.keys(tl, "#s10-wave", "opacity", [[1112, 0], [1121, 0], [1122, 1]], f);
+
+      // caption: rises into place, each word lights with the voice
+      GV.karaoke(tl, q("#s10-cap"), [["I", 1125], ["stepped", 1129], ["into", 1135], ["the", 1141], ["living", 1146], ["room.", 1152], ["\n"], ["Sunlight", 1179], ["filled", 1195], ["the", 1205], ["space", 1217], ["with", 1229], ["a", 1247], ["\n"], ["warm,", 1250], ["brilliant", 1271], ["glow.", 1281]], f, { dim: "rgba(255,255,255,0.3)", lit: "#ffffff", dur: 0.1 });
+      GV.keys(tl, "#s10-capwrap", "y", [[1112, 74], [1116, 70], [1120, 62], [1124, 48], [1128, 24], [1132, 10], [1136, 2], [1140, 0]], f);
+      GV.keys(tl, "#s10-capwrap", "opacity", [[1112, 0.5], [1120, 0.7], [1128, 1]], f);
+
+      // out: wave and caption leave upward together, accelerating
+      GV.keys(tl, "#s10-move", "y", [[1112, 0], [1280, 0], [1282, -5], [1283, -12], [1284, -23], [1285, -35], [1286, -49], [1287, -67], [1288, -91], [1289, -121], [1290, -160], [1291, -212], [1292, -282], [1293, -380], [1294, -497], [1295, -625], [1296, -756], [1297, -900], [1298, -1060]], f);
+      // the bars are gone a frame before the caption
+      GV.keys(tl, "#s10-wave", "y", [[1112, 0], [1293, 0], [1294, -40], [1295, -320]], f);
+      GV.keys(tl, "#s10-glow", "opacity", [[1112, 0], [1118, 0.15], [1124, 0.6], [1132, 1], [1288, 1], [1298, 0.35]], f);
+
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

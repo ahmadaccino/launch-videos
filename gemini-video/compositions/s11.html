@@ -1,0 +1,194 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #010102;
+      overflow: hidden;
+      font-family: "Google Sans Flex", "Google Sans", sans-serif;
+      font-optical-sizing: auto;
+    }
+    #s11-bg {
+      background:
+        radial-gradient(900px 420px at 0% 0%, rgba(9, 24, 52, 0.95), transparent 100%),
+        radial-gradient(900px 420px at 100% 0%, rgba(7, 22, 46, 0.95), transparent 100%),
+        radial-gradient(900px 420px at 0% 100%, rgba(9, 22, 50, 0.95), transparent 100%),
+        radial-gradient(900px 420px at 100% 100%, rgba(8, 21, 44, 0.95), transparent 100%),
+        linear-gradient(to bottom, rgba(14, 16, 18, 0.9), transparent 24%, transparent 76%, rgba(14, 14, 18, 0.9));
+    }
+    #s11-prev {
+      background:
+        linear-gradient(to right, rgba(16, 150, 69, 0.5), transparent 22%),
+        linear-gradient(to left, rgba(107, 83, 5, 0.6), transparent 26%);
+    }
+    .s11-w {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+    }
+    #s11-b .s11-w,
+    #s11-c .s11-w {
+      font-weight: 600;
+      color: #faf8f5;
+    }
+    #s11-own {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+    #s11-file {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080">
+    <div id="s11-stage" class="clip gv-fill" data-start="0" data-duration="4.25" data-track-index="1" data-layout-allow-overflow>
+      <div id="s11-bg" class="gv-fill"></div>
+      <div id="s11-prev" class="gv-fill"></div>
+      <div id="s11-stars" class="gv-fill"></div>
+      <div id="s11-a1" class="gv-fill">
+        <div id="s11-you" class="s11-w">you</div>
+        <div id="s11-can" class="s11-w">can</div>
+        <div id="s11-also" class="s11-w">also</div>
+      </div>
+      <div id="s11-a2" class="gv-fill">
+        <div id="s11-create" class="s11-w">create</div>
+        <div id="s11-tail" class="s11-w">als</div>
+        <div id="s11-voice" class="s11-w">voice</div>
+      </div>
+      <div id="s11-b" class="gv-fill">
+        <div id="s11-from" class="s11-w">from</div>
+        <div id="s11-your" class="s11-w">your</div>
+      </div>
+      <div id="s11-c" class="gv-fill">
+        <div id="s11-own-blur" class="gv-fill">
+          <div id="s11-own">
+            <div id="s11-o" class="s11-w">o</div>
+            <div id="s11-wn" class="s11-w">wn</div>
+          </div>
+          <div id="s11-flash" class="gv-fill"></div>
+        </div>
+        <div id="s11-file"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 1298, f = GV.clock(S);
+      const q = (s) => document.querySelector(s);
+      const seq = (from, vals) => vals.map((v, i) => [from + i, v]);
+      GV.stars(q("#s11-stars"), 77, 50, "#cfe0ff");
+      GV.keys(tl, "#s11-prev", "opacity", [[1298, 0.5], [1301, 0.25], [1305, 0]], f);
+
+      // a word is placed by its baseline: left edge of the box at x, baseline at y, scaling about that point
+      const put = (sel, F) => { const el = q(sel); el.style.fontSize = F + "px"; el.style.lineHeight = F + "px"; el.style.top = -0.84 * F + "px"; el.style.transformOrigin = "0px " + 0.84 * F + "px"; return el; };
+      const show = (sel, a, b) => GV.keys(tl, sel, "opacity", [[S, 0], [a - 1, 0], [a, 1], [b - 1, 1], [b, 0]].filter((k, i, all) => i === 0 || k[0] > all[i - 1][0]), f);
+      const setText = (el, marks) => marks.forEach((m) => tl.call(() => { el.textContent = m[1]; }, null, f(m[0])));
+      // tl.call does not run backwards on a seek to an earlier time, so text is also set from the playhead
+      const textAt = (el, marks) => GV.drive(tl, 0, f(1426), (t) => { const fr = f.fr(t) + 0.5; let s = marks[0][1]; for (const m of marks) if (fr >= m[0]) s = m[1]; if (el.textContent !== s) el.textContent = s; });
+
+      /* ── you / can / also (f1298-1333) ── */
+      const F1 = 321;
+      put("#s11-you", F1); put("#s11-can", F1); put("#s11-also", F1);
+      show("#s11-a1", 1298, 1334);
+      const YOU = [[1298, 630, 641, 1.34], [1299, 636, 639, 1.32], [1300, 642, 637, 1.3], [1301, 656, 628, 1.242], [1302, 667, 615, 1.197], [1303, 676, 594, 1.16], [1304, 684, 551, 1.13], [1305, 691, 446, 1.1], [1306, 696, 393, 1.08], [1307, 700, 366, 1.058], [1308, 702, 352, 1.043], [1309, 701, 343, 1.031], [1310, 698, 337.5, 1.02], [1311, 690, 334, 1.012], [1312, 676, 332.3, 1.008], [1313, 653, 332, 1.004], [1314, 609, 332, 1], [1315, 506, 332, 1], [1316, 414, 332, 1], [1317, 372, 332, 1], [1318, 347, 332, 1], [1319, 331, 332, 1], [1320, 320, 332, 1], [1321, 313, 332, 1], [1322, 308, 332, 1], [1323, 305, 332, 1], [1324, 303, 332, 1], [1325, 302, 332, 1]];
+      GV.keys(tl, "#s11-you", "x", YOU.map((k) => [k[0], k[1] + 0.0075 * F1 * k[3]]), f);
+      GV.keys(tl, "#s11-you", "y", YOU.map((k) => [k[0], k[2]]), f);
+      GV.keys(tl, "#s11-you", "scale", YOU.map((k) => [k[0], k[3]]), f);
+      GV.keys(tl, "#s11-you", "filter", [[1298, "blur(9px)"], [1300, "blur(4px)"], [1302, "blur(0px)"]], f);
+      textAt(q("#s11-you"), [[1298, "you"], [1326, "yo"], [1328, "y"], [1330, ""]]);
+
+      const CAN = [1420, 1296, 1194, 1064, 1014, 985, 966, 950, 935, 917, 887, 823, 777, 755, 742, 733, 727, 722, 719, 715, 712, 708, 702, 693, 704, 672, 630, 608, 516, 509, 453, 449];
+      GV.keys(tl, "#s11-can", "x", [[1298, 1420]].concat(seq(1302, CAN)).map((k) => [k[0], k[1] - 0.0225 * F1]), f);
+      tl.set("#s11-can", { y: 621 }, 0);
+      GV.keys(tl, "#s11-can", "opacity", [[1298, 0], [1302, 0], [1303, 0.7], [1304, 1]], f);
+      GV.keys(tl, "#s11-can", "filter", [[1298, "blur(8px)"], [1303, "blur(8px)"], [1305, "blur(2px)"], [1306, "blur(0px)"]], f);
+      textAt(q("#s11-can"), [[1298, "can"], [1326, "crn"], [1328, "cre"], [1330, "crea"], [1332, "creat"]]);
+
+      const ALSO_X = [791, 791, 791, 791, 793, 796, 801, 809, 820, 840, 876, 958, 1018, 1047, 1064, 1076, 1084, 1089, 1093, 1095, 1096, 1097];
+      GV.keys(tl, "#s11-also", "x", seq(1300, ALSO_X).concat([[1331, 1097], [1332, 1110], [1333, 1186]]).map((k) => [k[0], k[1] - 0.0225 * F1]), f);
+      const ALSO_Y = seq(1300, [990, 910, 855, 828, 759, 721, 704, 694, 689, 685, 683, 682]).concat([[1325, 682], [1326, 681], [1327, 679], [1328, 676], [1329, 669], [1330, 659], [1331, 642], [1332, 610], [1333, 531]]);
+      GV.keys(tl, "#s11-also", "y", ALSO_Y.map((k) => [k[0], k[1] + 0.716 * F1]), f);
+      GV.keys(tl, "#s11-also", "opacity", [[1298, 0], [1300, 0], [1302, 0.8], [1303, 1]], f);
+      textAt(q("#s11-also"), [[1298, "also"], [1333, "als"]]);
+
+      const GREY = [[1298, 58], [1299, 76], [1300, 95], [1301, 114], [1302, 134], [1303, 151], [1304, 166], [1305, 180], [1306, 191], [1307, 197], [1308, 208], [1309, 218], [1310, 225], [1311, 230], [1312, 238], [1314, 245], [1316, 250], [1318, 250]];
+      GV.keys(tl, "#s11-a1", "color", GREY.map((k) => [k[0], "rgb(" + k[1] + "," + k[1] + "," + Math.round(k[1] * 0.985) + ")"]), f);
+
+      /* ── create a / voice (f1334-1355): blue, cooling to white, then leaving upward ── */
+      const F2 = 229, F3 = 210;
+      put("#s11-create", F2); put("#s11-tail", F2); put("#s11-voice", F3);
+      show("#s11-a2", 1334, 1356);
+      const D = [[1334, 0], [1340, 0], [1341, -1], [1342, -2], [1343, -3], [1344, -4], [1345, -6], [1346, -9], [1347, -12], [1348, -16], [1349, -22], [1350, -28], [1351, -36], [1352, -46], [1353, -58], [1354, -73], [1355, -93], [1356, -118]];
+      tl.set("#s11-create", { x: 595 - 0.0225 * F2 }, 0);
+      GV.keys(tl, "#s11-create", "y", D.map((k) => [k[0], 500 + k[1]]), f);
+      const HANG = [[1334, 48], [1335, 29], [1336, 17], [1337, 10], [1338, 5], [1339, 2], [1340, 0]];
+      GV.keys(tl, "#s11-tail", "y", D.map((k) => [k[0], 500 + k[1]]).concat(HANG.map((k) => [k[0], 500 + k[1]])).sort((a, b) => a[0] - b[0]).filter((k, i, all) => !(i > 0 && all[i - 1][0] === k[0] && k[1] === 500) && !(i + 1 < all.length && all[i + 1][0] === k[0] && k[1] === 500)), f);
+      GV.keys(tl, "#s11-tail", "x", [[1334, 1172], [1335, 1172], [1336, 1214], [1338, 1214], [1339, 1240]].map((k) => [k[0], k[1] - 0.0225 * F2]), f);
+      textAt(q("#s11-tail"), [[1298, "als"], [1336, "al"], [1339, "a"]]);
+      tl.set("#s11-voice", { x: 727 + 0.0075 * F3 }, 0);
+      GV.keys(tl, "#s11-voice", "y", seq(1334, [668, 644, 633, 626, 620, 615, 611, 608, 605, 602, 599, 596, 592, 588, 583, 577, 570, 562, 552, 540, 525, 506, 482]).map((k) => [k[0], k[1] + 0.526 * F3]), f);
+      const BLUE = [0, 0.03, 0.06, 0.1, 0.17, 0.21, 0.27, 0.34, 0.42, 0.5, 0.57, 0.64, 0.7, 0.77, 0.82, 0.87, 0.9, 0.93, 0.96, 0.97, 0.99, 1];
+      GV.keys(tl, "#s11-a2", "color", seq(1334, BLUE).map((k) => [k[0], GV.mix("#439bf1", "#f2f3f2", k[1])]), f);
+
+      /* ── from your (f1356-1373) ── */
+      const F4 = 334;
+      put("#s11-from", F4); put("#s11-your", F4);
+      show("#s11-b", 1356, 1374);
+      tl.set("#s11-from", { x: 249 - 0.004 * F4 }, 0);
+      tl.set("#s11-your", { x: 1013 + 0.011 * F4 }, 0);
+      const RISE = seq(1356, [518, 483, 466, 454, 444, 436, 429, 423, 418, 413, 408, 402, 395, 386, 374, 358, 337, 305, 262]).map((k) => [k[0], k[1] + 0.724 * F4]);
+      GV.keys(tl, "#s11-from", "y", RISE, f);
+      GV.keys(tl, "#s11-your", "y", RISE, f);
+      GV.keys(tl, "#s11-from", "filter", [[1356, "blur(5px)"], [1357, "blur(1.5px)"], [1358, "blur(0px)"]], f);
+      GV.keys(tl, "#s11-your", "opacity", [[1298, 0], [1358, 0], [1359, 1]], f);
+      GV.keys(tl, "#s11-your", "filter", [[1358, "blur(8px)"], [1359, "blur(4px)"], [1360, "blur(1px)"], [1361, "blur(0px)"]], f);
+
+      /* ── own (f1374-1424): rises, then the camera goes through the o ── */
+      const F5 = 519;
+      const o = put("#s11-o", F5), wn = put("#s11-wn", F5);
+      show("#s11-c", 1374, 1426);
+      // the anchor is the centre of the o's counter: 138 px right of its ink edge, half the x-height above the baseline
+      o.style.left = -(138 + 0.0165 * F5) + "px"; o.style.top = 132 - 0.84 * F5 + "px";
+      wn.style.left = -(138 + 0.0165 * F5) + 0.558 * F5 + "px"; wn.style.top = 132 - 0.84 * F5 + "px";
+      wn.style.transformOrigin = "0px " + (0.84 * F5 - 132) + "px";
+      const HX = seq(1374, new Array(19).fill(622)).concat(seq(1393, [622, 621, 620, 619, 616, 614, 611, 607, 602, 598, 593, 588, 583, 579, 575, 571, 568, 565, 563, 561, 560, 560, 559, 560, 561, 563, 565, 569, 572, 579, 598, 628, 660]));
+      const HY = seq(1374, [692, 666, 649, 636, 626, 617, 609, 602, 596, 590, 586, 581, 577, 574, 571, 568, 565, 563, 561, 559, 557, 555, 554, 552, 551, 549, 548, 547, 546, 545, 544, 543, 543, 542, 542, 541, 541, 540, 540, 540, 539, 539, 538, 538, 537, 535, 533, 523, 507, 488, 465, 440]);
+      const HW = seq(1374, [165, 165, 165, 165, 166, 166, 166, 166, 166, 166, 166, 166, 166, 167, 167, 168, 168, 169, 170, 171, 172, 173, 175, 178, 180, 182, 186, 189, 192, 196, 200, 205, 208, 211, 215, 218, 222, 226, 234, 244, 256, 275, 296, 324, 359, 403, 460, 536, 645, 820, 1400, 2000]);
+      GV.keys(tl, "#s11-own", "x", HX, f);
+      GV.keys(tl, "#s11-own", "y", HY, f);
+      GV.keys(tl, "#s11-own", "scale", HW.map((k) => [k[0], (k[1] / 165) * GV.at([[1415, 1], [1419, 1.25], [1421, 1.35], [1423, 1.4]], k[0])]), f);
+      // the letters after the o swing toward the camera as it closes in
+      tl.set("#s11-wn", { transformPerspective: 900 }, 0);
+      GV.keys(tl, "#s11-wn", "rotationY", [[1374, 0], [1394, 0], [1396, -2], [1398, -5], [1400, -8.5], [1402, -13], [1404, -19], [1406, -27], [1408, -32], [1410, -38], [1412, -43], [1414, -47], [1416, -50], [1420, -55], [1425, -58]], f);
+      // the o is a ring, so turning the whole word about its counter only shows in the letters after it
+      GV.keys(tl, "#s11-own", "rotation", [[1374, 0], [1402, 0], [1404, -1], [1406, -3], [1408, -5], [1410, -7], [1412, -9], [1414, -11], [1416, -12], [1420, -13], [1424, -14]], f);
+      // white floods in around the counter as the camera passes through it
+      const flash = q("#s11-flash");
+      GV.drive(tl, f(1416), f(1426), (t) => {
+        const fr = f.fr(t), r = GV.at(HW, fr) / 2, x = GV.at(HX, fr), y = GV.at(HY, fr);
+        flash.style.background = "radial-gradient(circle at " + x.toFixed(0) + "px " + y.toFixed(0) + "px, transparent " + (r * 1.02).toFixed(0) + "px, #fff " + (r * 1.5).toFixed(0) + "px)";
+        flash.style.opacity = GV.at([[1416, 0], [1420, 0], [1421, 0.45], [1422, 0.95], [1423, 0.9], [1424, 0.75], [1425, 0.5]], fr).toFixed(3);
+      });
+      GV.keys(tl, "#s11-flash", "opacity", [[1298, 0], [1416, 0]], f);
+      GV.keys(tl, "#s11-own-blur", "filter", [[1374, "blur(5px)"], [1376, "blur(2px)"], [1378, "blur(0.6px)"], [1380, "blur(0px)"], [1402, "blur(0px)"], [1404, "blur(1.5px)"], [1406, "blur(3px)"], [1408, "blur(5px)"], [1410, "blur(7px)"], [1412, "blur(9px)"], [1414, "blur(12px)"], [1416, "blur(15px)"], [1418, "blur(19px)"], [1420, "blur(24px)"], [1422, "blur(30px)"], [1424, "blur(36px)"]], f);
+
+      /* ── the file being dragged in from below ── */
+      q("#s11-file").innerHTML = GV.fileIcon("s11-file");
+      const FILE = [[1392, 300, 1190, 1.1, -34], [1394, 330, 1150, 1.15, -34], [1396, 400, 1082, 1.25, -32], [1398, 462, 1040, 1.38, -29], [1400, 503, 1005, 1.48, -26], [1402, 539, 993, 1.56, -24], [1404, 571, 979, 1.65, -22], [1406, 597, 959, 1.66, -20], [1408, 618, 942, 1.67, -19], [1410, 636, 926, 1.68, -18], [1412, 649, 910, 1.68, -16], [1414, 656, 897, 1.64, -14], [1416, 657, 883, 1.58, -12], [1418, 655, 867, 1.51, -10], [1420, 650, 847, 1.39, -8], [1422, 639, 816, 1.24, -5], [1424, 623, 767, 1.08, -3], [1426, 612, 727, 0.95, 0]];
+      GV.keys(tl, "#s11-file", "x", FILE.map((k) => [k[0], k[1]]), f);
+      GV.keys(tl, "#s11-file", "y", FILE.map((k) => [k[0], k[2]]), f);
+      GV.keys(tl, "#s11-file", "scale", FILE.map((k) => [k[0], k[3]]), f);
+      GV.keys(tl, "#s11-file-tile", "rotation", FILE.map((k) => [k[0], k[4]]), f);
+
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

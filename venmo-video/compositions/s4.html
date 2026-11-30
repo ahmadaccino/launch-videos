@@ -1,0 +1,16 @@
+<template id="s4-template">
+  <div data-composition-id="s4" data-width="1920" data-height="1080" data-start="0" data-duration="0.65">
+    <style>
+      [data-composition-id="s4"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="s4"] .badge { position: absolute; left: 0; top: 0; width: 200px; height: 200px; border-radius: 50%; background: #0b91f8;
+        display: flex; align-items: center; justify-content: center; }
+      /* the mark is set as type: swap in your own SVG here if you have the artwork */
+      [data-composition-id="s4"] .badge span { font: italic 800 150px/1 "Inter Tight", sans-serif; color: #fdfdfd; transform: translate(4px, -12px) skewX(-6deg); }
+    </style>
+    <div class="badge"><span>v</span></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s4"] = window.Film.s4();
+    </script>
+  </div>
+</template>

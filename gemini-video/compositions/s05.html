@@ -1,0 +1,326 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #s05-red {
+      background:
+        radial-gradient(1500px 760px at 0% 100%, #f8c00b 0%, #f4830a 34%, rgba(239, 69, 33, 0.9) 60%, rgba(238, 40, 55, 0) 100%),
+        radial-gradient(1300px 520px at 0% 0%, #0e95f8 0%, rgba(38, 141, 250, 0.7) 45%, rgba(82, 111, 230, 0) 100%),
+        linear-gradient(to bottom, #526fe6 0%, #6a64d4 13%, #a452b1 25%, #dd266e 44%, #ef2f4a 62%, #ee2c3c 80%, #ec1b45 100%);
+    }
+    #s05-red-wave {
+      position: absolute;
+      left: -200px;
+      top: 660px;
+      width: 2320px;
+      height: 300px;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, rgba(246, 60, 110, 0.75), rgba(240, 40, 60, 0));
+      filter: blur(40px);
+    }
+    #s05-green {
+      background: linear-gradient(145deg, #6370d4 0%, #3a86f8 11%, #2f8feb 14%, #32a9bf 22%, #2cbd93 28%, #30bd90 33%, #26c66f 36%, #21d641 42%, #30d35c 45%, #32d436 47%, #53d52b 53%, #74d936 56%, #80d81e 61%, #a2da16 64%, #b1da0d 72%, #c7db0a 75%, #d5d60b 78%, #e9c509 86%, #f2c90b 89%, #f8c717 100%);
+    }
+    #s05-black {
+      background:
+        radial-gradient(900px 520px at 0% 100%, rgba(31, 209, 93, 0.95), rgba(14, 138, 56, 0.45) 50%, transparent 100%),
+        radial-gradient(900px 520px at 100% 100%, rgba(31, 187, 92, 0.95), rgba(10, 106, 47, 0.45) 50%, transparent 100%),
+        linear-gradient(to top, rgba(9, 60, 28, 0.9), transparent 34%),
+        linear-gradient(to right, rgba(5, 38, 13, 0.9), transparent 22%, transparent 78%, rgba(10, 36, 5, 0.9)),
+        #010201;
+    }
+    #s05-bg-edge {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 1050px 600px at 28% 82%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.5) 58%, #000 88%);
+    }
+    #s05-rays {
+      position: absolute;
+      left: 960px;
+      top: 541px;
+      width: 0;
+      height: 0;
+    }
+    #s05-rays i {
+      position: absolute;
+      left: -520px;
+      top: -520px;
+      width: 1040px;
+      height: 1040px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from 20deg, rgba(40, 200, 90, 0.85) 0deg 34deg, rgba(0, 0, 0, 0) 52deg 76deg, rgba(60, 170, 200, 0.7) 96deg 118deg, rgba(0, 0, 0, 0) 138deg 180deg);
+      -webkit-mask-image: radial-gradient(closest-side, transparent 24%, #000 46%, transparent 100%);
+      mask-image: radial-gradient(closest-side, transparent 24%, #000 46%, transparent 100%);
+      filter: blur(26px);
+      display: block;
+    }
+    #s05-streak {
+      position: absolute;
+      left: 1080px;
+      top: 500px;
+      width: 720px;
+      height: 80px;
+      border-radius: 40px;
+      background: linear-gradient(to right, rgba(110, 215, 60, 0.95), rgba(160, 190, 20, 0.6) 60%, transparent);
+      filter: blur(22px);
+    }
+    #s05-btn {
+      position: absolute;
+      left: 960px;
+      top: 442px;
+      width: 0;
+      height: 0;
+    }
+    #s05-btn .disc {
+      position: absolute;
+      left: -176px;
+      top: -176px;
+      width: 352px;
+      height: 352px;
+      border-radius: 50%;
+    }
+    #s05-btn-bright {
+      background: linear-gradient(140deg, #3a8cf0 4%, #2cbd93 26%, #22d441 48%, #a4da16 72%, #f2c90b 96%);
+      box-shadow: 0 0 0 5px rgba(120, 255, 170, 0.35);
+    }
+    #s05-btn-dark {
+      background: rgba(6, 24, 0, 0.42);
+    }
+    #s05-btn-white {
+      background: #f4f6f4;
+    }
+    #s05-plus {
+      position: absolute;
+      left: -60px;
+      top: -60px;
+    }
+    #s05-label {
+      position: absolute;
+      left: 542.5px;
+      top: 672px;
+      line-height: 130px;
+      font-size: 104px;
+      word-spacing: 6px;
+      white-space: nowrap;
+      color: #fff;
+    }
+    #s05-label span {
+      display: inline-block;
+      white-space: pre;
+    }
+    #s05-modal {
+      position: absolute;
+      left: 168.5px;
+      top: 222px;
+      width: 1583px;
+      height: 632px;
+      background: #000;
+      font-family: "Inter", sans-serif;
+      clip-path: inset(140px 615.5px 140px 615.5px round 176px);
+    }
+    #s05-modal-plus {
+      position: absolute;
+      left: 731.5px;
+      top: 256px;
+    }
+    #s05-title {
+      position: absolute;
+      left: 45px;
+      top: 43px;
+      font-size: 33px;
+      line-height: 44px;
+      font-weight: 600;
+      color: #f1f1f1;
+    }
+    #s05-close {
+      position: absolute;
+      right: 44px;
+      top: 50px;
+    }
+    .s05-card {
+      position: absolute;
+      top: 147px;
+      width: 738px;
+      height: 447px;
+      border-radius: 20px;
+      border: 2px solid #232323;
+      background: #050505;
+    }
+    #s05-card-l {
+      left: 36px;
+    }
+    #s05-card-r {
+      left: 810px;
+    }
+    #s05-card-hover {
+      position: absolute;
+      inset: -2px;
+      border-radius: 20px;
+      border: 2px solid #5a5a5a;
+      background: #1f1f1f;
+    }
+    .s05-card svg {
+      position: absolute;
+      left: 269px;
+      top: 60px;
+    }
+    .s05-card b {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      top: 250px;
+      text-align: center;
+      font-size: 33px;
+      line-height: 44px;
+      font-weight: 500;
+      color: #ededed;
+    }
+    .s05-card p {
+      position: absolute;
+      left: 40px;
+      width: 654px;
+      top: 307px;
+      text-align: center;
+      font-size: 25px;
+      line-height: 39px;
+      color: #8f8f8f;
+    }
+    #s05-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div id="s05-stage" class="clip gv-fill" data-start="0" data-duration="6.5" data-track-index="1" data-layout-allow-overflow>
+      <div id="s05-bg" class="gv-fill">
+        <div id="s05-red" class="gv-fill"><div id="s05-red-wave"></div></div>
+        <div id="s05-green" class="gv-fill"></div>
+        <div id="s05-black" class="gv-fill"></div>
+        <div id="s05-bg-edge"></div>
+      </div>
+      <div id="s05-streak"></div>
+      <div id="s05-rays"><i id="s05-rays-i"></i></div>
+      <div id="s05-label"><span>Create </span><span>new </span><span>voice</span></div>
+      <div id="s05-btn">
+        <div id="s05-btn-bright" class="disc"></div>
+        <div id="s05-btn-dark" class="disc"></div>
+        <div id="s05-btn-white" class="disc"></div>
+        <svg id="s05-plus" width="120" height="120" viewBox="0 0 120 120"><path id="s05-plus-p" d="M60 2V118M2 60H118" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" /></svg>
+      </div>
+      <div id="s05-zoom" class="gv-fill">
+        <div id="s05-modal">
+          <svg id="s05-modal-plus" width="120" height="120" viewBox="0 0 120 120"><path d="M60 2V118M2 60H118" stroke="#111" stroke-width="9" stroke-linecap="round" fill="none" /></svg>
+          <div id="s05-content" class="gv-fill">
+            <div id="s05-title">Create voice</div>
+            <svg id="s05-close" width="30" height="30" viewBox="0 0 30 30"><path d="M5 5L25 25M25 5L5 25" stroke="#c9c9c9" stroke-width="2.6" stroke-linecap="round" /></svg>
+            <div id="s05-card-l" class="s05-card">
+              <div id="s05-card-hover"></div>
+              <svg id="s05-ico-design" width="200" height="160" viewBox="-100 -80 200 160"></svg>
+              <b>Voice Design</b>
+              <p>Describe the voice you want in words: age, timbre,<br />accent, pacing, and generate it from text.</p>
+            </div>
+            <div id="s05-card-r" class="s05-card">
+              <svg id="s05-ico-repl" width="200" height="160" viewBox="-100 -80 200 160"></svg>
+              <b>Voice Replication</b>
+              <p>Clone a voice from a short recording. Upload or record a<br />sample, then verify it's yours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="s05-cursor"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 281, f = GV.clock(S);
+      const q = (s) => document.querySelector(s);
+      const seq = (from, step, vals) => vals.map((v, i) => [from + i * step, v]);
+
+      q("#s05-ico-design").innerHTML = GV.dotRing(0, 0, 65, 28, 3.6, "#f3f3f3") + GV.dotRing(0, 0, 39, 14, 3.6, "#f3f3f3", 0.5) + '<circle r="7" fill="#f3f3f3"/>';
+      q("#s05-ico-repl").innerHTML =
+        GV.dotRing(46, 0, 65, 28, 3.6, "#6c6c6c") + GV.dotRing(46, 0, 39, 14, 3.6, "#6c6c6c", 0.5) + '<circle cx="46" r="7" fill="#6c6c6c"/>' +
+        GV.dotRing(-46, 0, 65, 28, 3.6, "#f3f3f3") + GV.dotRing(-46, 0, 39, 14, 3.6, "#f3f3f3", 0.5) + '<circle cx="-46" r="7" fill="#f3f3f3"/>';
+      q("#s05-cursor").innerHTML = GV.cursor();
+
+      /* ── backgrounds ── */
+      GV.keys(tl, "#s05-black", "opacity", [[281, 1], [306, 1], [313, 0]], f);
+      GV.keys(tl, "#s05-green", "opacity", [[281, 1], [371, 1], [389, 0]], f, "sine.inOut");
+      GV.keys(tl, "#s05-bg", "y", [[281, 0], [466, 0], [474, -160]], f);
+      GV.keys(tl, "#s05-bg", "opacity", [[281, 1], [470, 1], [472, 0.8], [474, 0.4]], f);
+      // what is left of the gradient is a glow in the lower left
+      GV.keys(tl, "#s05-bg-edge", "opacity", [[281, 0], [468, 0], [469, 0.55], [470, 1]], f);
+
+      /* ── the waveform's remnant bursts into the gradient disc ── */
+      GV.keys(tl, "#s05-streak", "opacity", [[281, 0.9], [285, 0.8], [290, 0.3], [294, 0]], f);
+      GV.keys(tl, "#s05-streak", "scaleX", [[281, 0.5], [286, 1], [292, 1.3]], f);
+      GV.keys(tl, "#s05-rays-i", "scale", [[281, 0.3], [285, 0.6], [288, 1], [291, 1.45], [294, 1.25], [297, 0.9]], f);
+      GV.keys(tl, "#s05-rays-i", "rotation", [[281, 0], [297, 70]], f);
+      GV.keys(tl, "#s05-rays", "opacity", [[281, 0], [284, 0.35], [288, 0.9], [292, 0.9], [295, 0.4], [298, 0]], f);
+
+      const BR = 1.125; // the disc is 396 px across before it becomes the 352 px button
+      GV.keys(tl, "#s05-btn", "scale", [[281, 0.35 * BR], [282, 0.47 * BR], [283, 0.63 * BR], [284, 0.78 * BR], [285, 0.95 * BR], [286, 1.2 * BR], [287, 1.45 * BR], [288, 1.7 * BR], [289, 1.9 * BR], [290, 2.05 * BR], [291, 2.1 * BR], [292, 1.9 * BR], [293, 1.6 * BR], [294, 1.4 * BR], [295, 1.25 * BR], [296, 1.12 * BR], [297, 1.05 * BR], [298, 1.025 * BR], [300, 1.012 * BR], [306, 0.975 * BR], [312, 0.94], [318, 0.95], [320, 0.977], [322, 0.987], [324, 0.994], [328, 1],
+        // press on the hover state, then release into the morph
+        [350, 1], [352, 0.93], [354, 0.9], [358, 0.9], [360, 0.935], [362, 1]], f);
+      GV.keys(tl, "#s05-btn", "y", [[281, 101], [284, 96], [288, 99], [297, 99], [306, 97], [310, 62], [314, 32], [318, 16], [320, 11], [322, 7], [324, 4], [326, 3], [328, 1], [330, 0]], f);
+      GV.keys(tl, "#s05-btn", "filter", [[281, "blur(10px)"], [285, "blur(16px)"], [289, "blur(30px)"], [291, "blur(36px)"], [293, "blur(28px)"], [295, "blur(18px)"], [297, "blur(10px)"], [299, "blur(5px)"], [302, "blur(1.5px)"], [304, "blur(0px)"], [306, "blur(3px)"], [309, "blur(12px)"], [314, "blur(8px)"], [318, "blur(2px)"], [320, "blur(0px)"]], f);
+      GV.keys(tl, "#s05-btn-bright", "opacity", [[281, 1], [309, 1], [315, 0]], f);
+      GV.keys(tl, "#s05-btn-dark", "opacity", [[281, 0], [309, 0], [315, 1]], f);
+      GV.keys(tl, "#s05-plus", "opacity", [[281, 0], [285, 0.5], [290, 1]], f);
+      // hover: the disc turns white and the plus goes dark
+      GV.keys(tl, "#s05-btn-white", "opacity", [[281, 0], [342, 0], [344, 0.55], [346, 0.92], [348, 1]], f);
+      GV.keys(tl, "#s05-plus-p", "stroke", [[281, "#ffffff"], [343, "#ffffff"], [346, "#333333"], [349, "#0a0a0a"]], f);
+      GV.keys(tl, "#s05-btn", "opacity", [[281, 1], [362, 1], [363, 0]], f);
+
+      /* ── label: three words, two frames apart, drifting up to rest ── */
+      Array.from(q("#s05-label").children).forEach((w, i) => {
+        tl.set(w, { opacity: 0 }, 0);
+        tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: GV.frames(4), ease: "power1.out", immediateRender: false }, f(316 + i * 2));
+      });
+      GV.keys(tl, "#s05-label", "y", [[316, 40], [318, 34], [320, 28], [322, 21], [324, 16], [326, 13], [328, 11], [330, 9], [332, 8], [334, 6], [338, 5], [342, 3.5], [346, 2], [350, 1], [352, 0]], f);
+      GV.keys(tl, "#s05-label", "opacity", [[281, 1], [366, 1], [371, 0]], f);
+
+      /* ── the button becomes the modal ── */
+      const BOX = [[362, 352, 352, 176, 442], [363, 400, 362, 150, 444], [364, 466, 378, 112, 447], [365, 545, 392, 100, 455], [366, 628, 410, 92, 463], [367, 713, 434, 84, 471], [368, 883, 472, 76, 484], [369, 1055, 511, 69, 497], [370, 1182, 540, 62, 507], [371, 1271, 560, 56, 514], [372, 1338, 574, 50, 519], [373, 1389, 586, 46, 523], [374, 1429, 596, 42, 526], [375, 1461, 603, 40, 528], [376, 1488, 609, 38, 530], [377, 1509, 615, 37, 532], [378, 1528, 618, 36, 533], [379, 1542, 622, 36, 534], [380, 1554, 624, 36, 536], [381, 1564, 627, 36, 536], [382, 1570, 628, 36, 537], [383, 1576, 629, 36, 537], [384, 1580, 630, 36, 538], [388, 1583, 632, 36, 538]];
+      const pick = (i) => BOX.map((b) => [b[0], b[i]]);
+      const modal = q("#s05-modal");
+      GV.drive(tl, 0, f(474), (t) => {
+        const fr = f.fr(t), w = GV.at(pick(1), fr), h = GV.at(pick(2), fr), r = GV.at(pick(3), fr);
+        modal.style.clipPath = "inset(" + ((632 - h) / 2).toFixed(2) + "px " + ((1583 - w) / 2).toFixed(2) + "px round " + r.toFixed(1) + "px)";
+      });
+      GV.keys(tl, "#s05-modal", "y", pick(4).map((k) => [k[0], k[1] - 538]), f);
+      GV.keys(tl, "#s05-modal", "opacity", [[281, 0], [362, 0], [363, 1]], f);
+      GV.keys(tl, "#s05-modal", "backgroundColor", [[281, "#f4f6f4"], [362, "#f4f6f4"], [363, "#b4b5b4"], [364, "#676867"], [366, "#2a2a2a"], [368, "#101111"], [370, "#000000"]], f);
+      GV.keys(tl, "#s05-modal-plus", "opacity", [[362, 1], [364, 0.8], [366, 0]], f);
+      GV.keys(tl, "#s05-content", "opacity", [[281, 0], [369, 0], [372, 1]], f);
+      // the content rides up into place a little behind the box
+      GV.keys(tl, "#s05-content", "y", [[368, 204], [370, 156], [372, 119], [374, 88], [376, 63], [378, 45], [380, 30], [382, 20], [384, 12], [388, 4], [392, 0]], f);
+
+      /* ── push in on Voice Design, then everything leaves upward ── */
+      const Z = [[388, 1, 0], [392, 1, 0], [396, 1.0063, 8.5], [400, 1.019, 23.5], [404, 1.0427, 52.3], [408, 1.0934, 114.4], [412, 1.1851, 229], [416, 1.2769, 343.7], [420, 1.3339, 417.8], [424, 1.3718, 465.8], [428, 1.3972, 496.9], [432, 1.4098, 513.9], [436, 1.4161, 522.9], [440, 1.4193, 526.4]];
+      GV.keys(tl, "#s05-zoom", "scale", Z.map((k) => [k[0], k[1]]), f);
+      GV.keys(tl, "#s05-zoom", "x", Z.map((k) => [k[0], k[2]]), f);
+      GV.keys(tl, "#s05-zoom", "y", [[281, 0], [448, 0], [452, -7], [456, -37], [460, -104], [464, -241], [468, -467], [469, -600], [470, -748], [471, -900], [472, -1060], [474, -1300]], f);
+      GV.keys(tl, "#s05-card-hover", "opacity", [[281, 0], [422, 0], [428, 1]], f);
+
+      /* ── cursor (measured centroid, size and heading) ── */
+      GV.cursorKeys(tl, "#s05-cursor", [
+        [281, 1640, 1220, 1, -30], [320, 1620, 1190], [322, 1592, 1108, 1, -30], [324, 1569, 1031, 1, -28], [326, 1553, 977, 1, -13], [328, 1544, 941, 1, -8], [330, 1534, 915, 1, -5], [332, 1521, 892, 1, -4], [334, 1496, 865, 1, -6], [336, 1450, 829, 1, -11], [338, 1358, 767, 1, -29], [340, 1241, 679, 1, -31], [342, 1171, 619, 1, -14], [344, 1135, 587, 1, -7], [346, 1114, 569, 1, -3], [348, 1103, 560, 1, -1], [350, 1099, 555, 1, 0],
+        [352, 1097, 551, 0.84], [354, 1096, 549, 0.78], [356, 1096, 549, 0.76], [358, 1097, 550, 0.76], [360, 1101, 553, 0.81], [362, 1113, 560, 0.9], [364, 1137, 572, 0.95], [366, 1162, 584, 0.98], [368, 1178, 591, 1],
+        [370, 1186, 595], [372, 1191, 599], [374, 1193, 602], [376, 1192, 606], [378, 1187, 611], [380, 1177, 622], [382, 1160, 639], [384, 1134, 661], [386, 1113, 679], [388, 1097, 693], [390, 1086, 702], [392, 1076, 708], [394, 1067, 714], [396, 1059, 717], [398, 1051, 721], [400, 1043, 722, 1],
+        [402, 1034, 722, 1.03], [404, 1030, 722, 1.05], [406, 1032, 720, 1.085], [408, 1046, 716, 1.14], [410, 1070, 708, 1.215], [412, 1097, 701, 1.32], [414, 1122, 694, 1.425], [416, 1141, 688, 1.49], [418, 1157, 681, 1.52], [420, 1172, 679, 1.58], [422, 1184, 675, 1.62], [424, 1195, 672, 1.66], [426, 1203, 668, 1.675],
+        [428, 1211, 667, 1.58], [430, 1215, 669, 1.27], [432, 1220, 670, 1.165], [434, 1225, 669, 1.125], [436, 1228, 668, 1.14], [438, 1231, 667, 1.18], [440, 1233, 665, 1.215], [442, 1235, 663, 1.36], [444, 1235, 662, 1.57], [446, 1228, 664, 1.71], [448, 1211, 667, 1.74, 0],
+        [450, 1188, 676, 1.79, -2], [452, 1150, 689, 1.8, -3], [454, 1093, 708, 1.8, -6], [456, 1010, 736, 1.8, -9], [458, 880, 780, 1.8, -16], [460, 660, 855, 1.8, -29], [462, 306, 975, 1.8, -49], [464, -90, 1100, 1.8, -60], [466, -500, 1240, 1.8, -60],
+      ], f);
+
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

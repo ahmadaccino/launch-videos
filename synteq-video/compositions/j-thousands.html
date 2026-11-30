@@ -1,0 +1,228 @@
+<!-- 19.667s - 29.800s (frames 1180-1788)  the dark panel: it wipes in over the picker carrying a ring of language marks, then runs the type sequence
+     ("Thousands of languages / frameworks / runtimes." -> Compute -> You need. GPUs, Storage and dedicated infrastructure -> all working together on -> one synteq).
+     From frame 1404 the reference only changes on a 16 fps grid, so everything after that is played back stepped. -->
+<template id="j-thousands-template">
+  <div data-composition-id="j-thousands" data-width="1920" data-height="1080">
+    <div class="scene dark">
+      <div class="abs ring"></div>
+      <div class="abs line1"><span class="w">Thousands of </span><span class="swap"><b>languages</b><b>frameworks</b><b>runtimes.</b></span></div>
+      <div class="abs states"></div>
+    </div>
+
+    <style>
+      [data-composition-id="j-thousands"] .dark { background: #1d1d1d; color: #fff; font-weight: 300; }
+      [data-composition-id="j-thousands"] .ring, [data-composition-id="j-thousands"] .states { width: 1920px; height: 1080px; }
+      [data-composition-id="j-thousands"] .ring svg { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; }
+      [data-composition-id="j-thousands"] .line1 { left: 0; top: 530px; white-space: pre; font-size: 88px; line-height: 1; font-weight: 400; word-spacing: 22px; transform-origin: 0 50%; opacity: 0; }
+      [data-composition-id="j-thousands"] .line1 .swap { position: relative; display: inline-block; color: #f4583a; }
+      [data-composition-id="j-thousands"] .line1 .swap b { font-weight: 400; display: inline-block; }
+      [data-composition-id="j-thousands"] .line1 .swap b + b { position: absolute; left: 0; top: 0; opacity: 0; }
+      [data-composition-id="j-thousands"] .state { position: absolute; inset: 0; visibility: hidden; transform-origin: 700px 560px; }
+      [data-composition-id="j-thousands"] .t { position: absolute; white-space: pre; line-height: 1; letter-spacing: -0.035em; }
+      [data-composition-id="j-thousands"] .o { color: #fd511d; }
+      [data-composition-id="j-thousands"] .g { color: #8f8f8f; }
+      [data-composition-id="j-thousands"] .od { color: #9c3f29; }
+      [data-composition-id="j-thousands"] .d { color: #575757; }
+      [data-composition-id="j-thousands"] .arrow { position: absolute; left: 0; top: 0; overflow: visible; }
+      [data-composition-id="j-thousands"] .box { position: absolute; left: 258px; top: 458px; width: 598px; height: 140px; background: #3a3a3a; }
+      [data-composition-id="j-thousands"] .logo { position: absolute; }
+      [data-composition-id="j-thousands"] .logo svg { display: block; width: 100%; }
+    </style>
+
+    <script>
+      (() => {
+        const { F, track, sample } = Kit;
+        const F0 = 1180, END = 1788, STEPPED = 1404, GRID = 3.75;
+        const root = document.querySelector('[data-composition-id="j-thousands"]');
+        const $ = (s) => root.querySelector(s);
+        const at = (f) => F(f - F0);
+
+        Promise.all([document.fonts.load('300 146px "Inter"', "You need. GPUs Storage & dedicated infrastructure all working together on one Compute"), document.fonts.load('400 88px "Inter"', "Thousands of languages frameworks runtimes.")]).then(() => {
+          const tl = gsap.timeline({ paused: true });
+          const anim = gsap.timeline({ paused: true }); // everything below is authored smooth; `tl` plays it back (stepped after STEPPED)
+          const t = (el, prop, samples) => track(anim, el, prop, samples, F0);
+
+          /* ---------- the panel edge and the ring of marks ---------- */
+          const scene = $(".scene"), ring = $(".ring");
+          const EDGE = [[1179, 1920], [1182, 1898], [1185, 1877], [1188, 1850], [1191, 1812], [1194, 1758], [1197, 1671], [1200, 1506], [1203, 1311], [1206, 1209], [1209, 1148], [1212, 1104], [1215, 1069], [1218, 1037], [1221, 1006], [1224, 973], [1227, 936], [1230, 889], [1233, 827], [1236, 737], [1239, 591], [1242, 365], [1245, 170], [1248, 47], [1250, 0]];
+          const marks = window.Logos.map((l) => {
+            const el = document.createElement("div");
+            el.style.cssText = "position:absolute;left:0;top:0";
+            el.innerHTML = `<svg viewBox="0 0 24 24"><path fill="${l.color}" d="${l.d}"/></svg>`;
+            ring.appendChild(el);
+            return el;
+          });
+          const RCX = [[1190, 2400], [1206, 1780], [1230, 1520], [1250, 1320], [1270, 900], [1292, 300]];
+          const RCY = [[1190, 620], [1250, 600], [1270, 900], [1292, 1700]];
+          const RAD = [[1190, 330], [1230, 390], [1250, 520], [1270, 950], [1292, 1900]];
+          const SIZE = [[1190, 1.5], [1240, 1.7], [1260, 2.2], [1292, 3.2]];
+          const FADE = [[1192, 0], [1200, 1], [1280, 1], [1292, 0]];
+          Kit.perFrame(tl, F0, 1296, (f) => {
+            scene.style.clipPath = f < 1250 ? `inset(0 0 0 ${sample(EDGE, f).toFixed(1)}px)` : "none";
+            const cx = sample(RCX, f), cy = sample(RCY, f), r = sample(RAD, f), s = sample(SIZE, f), spin = (f - 1190) * 0.042;
+            ring.style.opacity = sample(FADE, f).toFixed(3);
+            marks.forEach((el, i) => {
+              const a = spin + (i / marks.length) * Math.PI * 2;
+              el.style.transform = `translate(${(cx + Math.cos(a) * r).toFixed(1)}px, ${(cy + Math.sin(a) * r * 0.82).toFixed(1)}px) scale(${s.toFixed(3)})`;
+            });
+          });
+
+          /* ---------- "Thousands of ___" ---------- */
+          const line1 = $(".line1"), words = line1.querySelectorAll(".swap b");
+          gsap.set(line1, { yPercent: -50 });
+          t(line1, "opacity", [[1230, 0], [1234, 1]]);
+          t(line1, "filter", [[1232, "blur(10px)"], [1244, "blur(8px)"], [1252, "blur(2px)"], [1256, "blur(0px)"]]);
+          t(line1, "x", [[1232, 1580], [1235, 1476], [1238, 1340], [1241, 1125], [1244, 960], [1247, 800], [1250, 660], [1253, 591], [1256, 539], [1259, 499], [1262, 467], [1265, 442], [1268, 422], [1271, 407], [1274, 396], [1277, 389], [1280, 385], [1283, 387], [1286, 400], [1289, 424], [1292, 443], [1295, 454], [1298, 462], [1301, 469], [1304, 474], [1310, 483], [1340, 510], [1380, 520]]);
+          t(line1, "scale", [[1250, 1.53], [1256, 1.46], [1262, 1.41], [1268, 1.37], [1274, 1.335], [1280, 1.29], [1283, 1.265], [1289, 1.15], [1292, 1.1], [1295, 1.07], [1298, 1.05], [1301, 1.034], [1310, 1], [1340, 0.95], [1380, 0.93]]);
+          anim.fromTo(words[0], { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: F(14), ease: "expo.out" }, at(1249));
+          [[1322, 0, 1], [1356, 1, 2]].forEach(([f, a, b]) => {
+            anim.to(words[a], { y: -44, opacity: 0, duration: F(5), ease: "power2.in" }, at(f - 3));
+            anim.fromTo(words[b], { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: F(7), ease: "power3.out" }, at(f));
+          });
+          t(line1, "opacity", [[1403, 1], [1406, 0.5], [1409, 0]]);
+          t(line1, "filter", [[1403, "blur(0px)"], [1409, "blur(8px)"]]);
+
+          /* ---------- builders for the stacked-type states ---------- */
+          const states = $(".states");
+          const state = (from, to) => {
+            const el = document.createElement("div");
+            el.className = "state";
+            states.appendChild(el);
+            anim.set(el, { visibility: "visible" }, at(from));
+            anim.set(el, { visibility: "hidden" }, at(to));
+            return el;
+          };
+          // text placed by the ink-left of its first glyph and its baseline, as measured in the reference
+          const text = (parent, str, x, base, size, cls = "") => {
+            const el = document.createElement("div");
+            el.className = "t " + cls;
+            el.textContent = str;
+            el.style.fontSize = size + "px";
+            parent.appendChild(el);
+            Kit.at(el, x, base);
+            return el;
+          };
+          const arrow = (parent, x, y, w = 91, h = 67, color = "#fff") => {
+            const el = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            el.setAttribute("class", "arrow"); el.setAttribute("width", w); el.setAttribute("height", h); el.setAttribute("viewBox", `0 0 ${w} ${h}`);
+            el.innerHTML = `<path d="M3 ${h / 2} H${w - 5} M${w - 5 - h * 0.46} ${4} L${w - 5} ${h / 2} L${w - 5 - h * 0.46} ${h - 4}" fill="none" stroke="${color}" stroke-width="${(h * 0.105).toFixed(1)}" stroke-linecap="square" stroke-linejoin="miter"/>`;
+            parent.appendChild(el);
+            gsap.set(el, { x, y });
+            return el;
+          };
+          const enter = (el, f, dy = 46, dx = 0) => anim.fromTo(el, { y: `+=${dy}`, x: `+=${dx}`, opacity: 0 }, { y: `-=${dy}`, x: `-=${dx}`, opacity: 1, duration: F(7), ease: "power3.out" }, at(f));
+
+          /* Compute: a reel of the word behind a highlighted slot, then "you need." */
+          {
+            const s = state(1410, 1440);
+            const reel = document.createElement("div"); reel.style.cssText = "position:absolute;inset:0"; s.appendChild(reel);
+            const box = document.createElement("div"); box.className = "box"; s.appendChild(box);
+            const dim = text(s, "Compute", 290, 583, 146, "d");
+            const a = arrow(s, 115, 499, 91, 67, "#fd511d");
+            t(a, "x", [[1410, -60], [1414, 10], [1418, 50], [1422, 78], [1426, 92], [1430, 104], [1434, 115]]);
+            anim.fromTo([box, dim], { opacity: 0 }, { opacity: 1, duration: F(3), ease: "none" }, at(1413));
+            [-3, -2, -1, 1, 2, 3].forEach((n) => {
+              const row = text(reel, "Compute", 64, 589 + n * 151, 150);
+              anim.fromTo(row, { opacity: 0, y: n * -30 }, { opacity: 1, y: 0, duration: F(4), ease: "power3.out" }, at(1415 + Math.abs(n) * 1.5));
+            });
+            t(reel, "x", [[1418, 34], [1424, 22], [1430, 6], [1434, 0]]);
+            t(reel, "skewX", [[1418, -4], [1434, 0]]);
+            const you = text(s, "you need.", 896, 583, 146, "g");
+            enter(you, 1427, 0, 60);
+          }
+
+          /* -> You need. */
+          {
+            const s = state(1440, 1452);
+            enter(arrow(s, 512, 501), 1440, 0, -24);
+            enter(text(s, "You need.", 728, 578, 146, "o"), 1440, 0, 40);
+          }
+          /* You need. / -> GPUs */
+          {
+            const s = state(1452, 1486);
+            enter(text(s, "You need.", 699, 393, 132), 1452, 60);
+            enter(text(s, "GPUs", 612, 539, 146, "o"), 1452, 60);
+            enter(arrow(s, 478, 503), 1452, 40);
+          }
+          /* You need. / GPUs / -> Storage */
+          {
+            const s = state(1486, 1534);
+            enter(text(s, "You need.", 699, 379, 132, "g"), 1486, 14);
+            enter(text(s, "GPUs", 613, 528, 146), 1486, 12);
+            enter(text(s, "Storage", 803, 677, 146, "o"), 1486, 60);
+            enter(arrow(s, 659, 602), 1486, 60);
+          }
+          /* GPUs / -> Storage and / dedicated */
+          {
+            const s = state(1534, 1570);
+            const move = (el, dx, dy) => anim.to(el, { x: `+=${dx}`, y: `+=${dy}`, duration: F(11), ease: "power3.out" }, at(1556));
+            const gpus = text(s, "GPUs", 541, 432, 146, "g"), sto = text(s, "Storage", 731, 580, 146, "o"), and = text(s, "and", 1269, 581, 146), ded = text(s, "dedicated", 698, 732, 146, "o"), a = arrow(s, 564, 541);
+            enter(gpus, 1534, 90); enter(sto, 1534, 90); enter(a, 1534, 90); enter(and, 1538, 0, 50); enter(ded, 1545, 60);
+            move(gpus, -3, -27); move(sto, -2, -26); move(and, -33, -26); move(ded, -73, -18); move(a, -122, 94);
+          }
+          /* Storage & / -> dedicated / infrastructure */
+          {
+            const s = state(1570, 1618);
+            enter(text(s, "Storage", 729, 383, 146, "od"), 1570, 150);
+            enter(text(s, "&", 1235, 383, 146), 1570, 150);
+            const ded = text(s, "dedicated", 604, 542, 146, "o");
+            enter(ded, 1570, 150);
+            anim.set(ded, { color: "#fff" }, at(1583));
+            enter(arrow(s, 459, 464), 1570, 150);
+            enter(text(s, "infrastructure", 717, 693, 146, "o"), 1582, 60);
+          }
+          /* -> all working / together on, then the whip into "one" */
+          {
+            const s = state(1618, 1708);
+            const row = () => { const r = document.createElement("div"); r.style.cssText = "position:absolute;inset:0"; s.appendChild(r); return r; };
+            const top = row(), bottom = row();
+            const a = arrow(top, 282, 438, 105, 75);
+            enter(a, 1618, 0, -30);
+            enter(text(top, "all", 456, 526, 152), 1618, 0, 40);
+            enter(text(top, "working", 632, 526, 152), 1634, 0, 50);
+            enter(text(bottom, "together", 720, 697, 152, "o"), 1656, 50);
+            enter(text(bottom, "on", 1322, 700, 152, "o"), 1670, 0, 50);
+            anim.to(a, { x: "+=14", duration: F(20), ease: "none" }, at(1630));
+            // slow drift, then both rows whip left at different speeds
+            t(s, "y", [[1670, 0], [1690, -19]]);
+            t(top, "x", [[1640, 0], [1660, -7], [1681, -40], [1690, -50], [1695, -380], [1698.75, -660], [1702.5, -720], [1707, -760]]);
+            t(bottom, "x", [[1640, 0], [1660, -7], [1681, -40], [1690, -50], [1695, -150], [1698.75, -270], [1702.5, -350], [1707, -390]]);
+            t(s, "scale", [[1690, 1], [1698.75, 1.12], [1707, 1.18]]);
+          }
+          /* one [synteq] */
+          {
+            const s = state(1708, 1746);
+            const one = text(s, "one", 370, 585, 180, "o");
+            enter(one, 1708, 0, 60);
+            anim.to(one, { x: "-=82", duration: F(7), ease: "power3.out" }, at(1720));
+            const logo = document.createElement("div"); logo.className = "logo"; logo.innerHTML = Kit.logoSvg("#fff");
+            logo.style.cssText = "left:660.7px;top:435.7px;width:625.6px"; s.appendChild(logo);
+            enter(logo, 1720, 0, 70);
+          }
+          /* synteq, alone: white, then orange */
+          {
+            const s = state(1746, END);
+            const logo = document.createElement("div"); logo.className = "logo"; logo.innerHTML = Kit.logoSvg("#fff");
+            logo.style.cssText = "left:663px;top:459px;width:600px"; s.appendChild(logo);
+            anim.fromTo(logo, { x: 5, scale: 1.04 }, { x: 0, scale: 1, duration: F(10), ease: "power3.out" }, at(1746));
+            anim.set(logo.querySelector("path"), { attr: { fill: "#ff5c3b" } }, at(1756));
+            [[633, 398], [1320, 398], [633, 690], [1320, 690]].forEach(([x, y]) => {
+              const dot = document.createElement("i");
+              dot.style.cssText = `position:absolute;left:${x - 4}px;top:${y - 4}px;width:8px;height:8px;border-radius:50%;background:#5a5a5a`;
+              s.appendChild(dot);
+            });
+          }
+
+          /* ---------- playback: smooth until the reference drops to a 16 fps grid ---------- */
+          Kit.perFrame(tl, F0, END, (f) => {
+            const q = f < STEPPED ? f : Math.floor((f + 0.02) / GRID) * GRID;
+            anim.time(Math.max(0, F(q - F0)), false);
+          });
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["j-thousands"] = tl;
+        });
+      })();
+    </script>
+  </div>
+</template>

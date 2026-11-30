@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+      font-family: "Google Sans Flex", "Google Sans", sans-serif;
+    }
+    #s18-bg {
+      background:
+        radial-gradient(ellipse 900px 620px at 0% 0%, rgba(104, 207, 159, 0.95), rgba(20, 120, 62, 0.5) 50%, transparent 100%),
+        radial-gradient(ellipse 900px 620px at 100% 0%, rgba(105, 230, 172, 0.95), rgba(20, 130, 66, 0.5) 50%, transparent 100%),
+        radial-gradient(ellipse 420px 900px at 0% 50%, rgba(8, 103, 48, 0.9), transparent 100%),
+        radial-gradient(ellipse 420px 900px at 100% 50%, rgba(17, 114, 61, 0.9), transparent 100%),
+        linear-gradient(to bottom, rgba(5, 73, 32, 0.9), transparent 42%);
+    }
+    #s18-head {
+      position: absolute;
+      left: 0;
+      top: 357.5px;
+      width: 1920px;
+      text-align: center;
+      font-size: 165px;
+      font-weight: 500;
+      line-height: 186px;
+      color: #e8e8e8;
+      white-space: nowrap;
+      transform-origin: 960px 184px;
+    }
+    #s18-head div {
+      position: relative;
+    }
+    #s18-url {
+      position: absolute;
+      left: 371px;
+      top: 491.1px;
+      width: 1200px;
+      text-align: center;
+      font-size: 83px;
+      font-weight: 400;
+      line-height: 100px;
+      color: #c4c4c4;
+      white-space: nowrap;
+      transform-origin: 600px 48.9px;
+    }
+  </style>
+  <div id="root" data-composition-id="s18" data-width="1920" data-height="1080">
+    <div id="s18-a" class="clip gv-fill" data-start="0" data-duration="1.9" data-track-index="1" data-layout-allow-overflow>
+      <div id="s18-bg" class="gv-fill"></div>
+      <div id="s18-head"><div id="s18-l1">Find your voice today</div><div id="s18-l2">in AI Studio</div></div>
+    </div>
+    <div id="s18-b" class="clip gv-fill" data-start="1.85" data-duration="3.7" data-track-index="2" data-layout-allow-overflow>
+      <div id="s18-url">ai.studio</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 2598, f = GV.clock(S);
+
+      // the last of the green drains out of the corners
+      GV.keys(tl, "#s18-bg", "opacity", [[2598, 1], [2604, 1], [2608, 0.42], [2612, 0.2], [2616, 0.1], [2620, 0.035], [2624, 0]], f);
+
+      // the line: comes out of the light, then a slow push in until the cut
+      GV.keys(tl, "#s18-head", "scale", [[2598, 0.84], [2602, 0.86], [2604, 0.875], [2606, 0.89], [2608, 0.903], [2610, 0.915], [2612, 0.925], [2614, 0.934], [2616, 0.942], [2618, 0.95], [2620, 0.957], [2624, 0.969], [2628, 0.978], [2632, 0.986], [2636, 0.993], [2640, 1], [2644, 1.005], [2648, 1.0095], [2652, 1.013], [2655, 1.015]], f);
+      GV.keys(tl, "#s18-head", "filter", [[2598, "blur(24px)"], [2600, "blur(20px)"], [2602, "blur(14px)"], [2604, "blur(9px)"], [2606, "blur(6px)"], [2608, "blur(4px)"], [2610, "blur(2.5px)"], [2612, "blur(1.5px)"], [2614, "blur(0.7px)"], [2616, "blur(0px)"]], f);
+      GV.keys(tl, "#s18-l2", "opacity", [[2598, 0], [2599, 0.1], [2600, 0.4], [2602, 0.75], [2604, 0.92], [2606, 1]], f);
+      GV.keys(tl, "#s18-l1", "opacity", [[2598, 0], [2600, 0.08], [2602, 0.5], [2604, 0.85], [2606, 1]], f);
+      GV.keys(tl, "#s18-head", "color", [[2598, "#b6d8c4"], [2606, "#c8dccf"], [2612, "#dcdfdd"], [2618, "#e8e8e8"]], f);
+      GV.keys(tl, "#s18-a", "opacity", [[2598, 1], [2654, 1], [2655, 0]], f);
+
+      // ai.studio: lands large on the cut and settles for two seconds; black for the last four frames
+      GV.keys(tl, "#s18-url", "scale", [[2655, 1.44], [2656, 1.33], [2657, 1.293], [2658, 1.268], [2659, 1.244], [2660, 1.226], [2661, 1.208], [2664, 1.17], [2670, 1.124], [2676, 1.088], [2682, 1.064], [2688, 1.046], [2694, 1.032], [2700, 1.025], [2706, 1.018], [2712, 1.011], [2718, 1.007], [2724, 1.0035], [2736, 1]], f);
+      GV.keys(tl, "#s18-url", "filter", [[2655, "blur(3px)"], [2656, "blur(1px)"], [2657, "blur(0px)"]], f);
+      GV.keys(tl, "#s18-url", "opacity", [[2598, 0], [2654, 0], [2655, 1], [2758, 1], [2759, 0]], f);
+
+      window.__timelines["s18"] = tl;
+    })();
+  </script>
+</template>

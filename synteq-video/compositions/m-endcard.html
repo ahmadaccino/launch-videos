@@ -1,0 +1,29 @@
+<!-- 36.417s - 38.900s (frames 2185-2334)  end card: the wordmark in brand red on paper -->
+<template id="m-endcard-template">
+  <div data-composition-id="m-endcard" data-width="1920" data-height="1080">
+    <div class="scene paper">
+      <canvas class="speckle" width="1920" height="1080"></canvas>
+      <div class="abs logo"></div>
+    </div>
+
+    <style>
+      [data-composition-id="m-endcard"] .logo { left: 716.6px; top: 473.3px; width: 488.6px; transform-origin: 50% 50%; }
+      [data-composition-id="m-endcard"] .logo svg { display: block; width: 100%; }
+    </style>
+
+    <script>
+      (() => {
+        const { F } = Kit;
+        const F0 = 2185, END = 2334;
+        const root = document.querySelector('[data-composition-id="m-endcard"]');
+        const tl = gsap.timeline({ paused: true });
+        Kit.speckle(tl, root.querySelector(".speckle"), { duration: F(END - F0), seed: 79 });
+        const logo = root.querySelector(".logo");
+        logo.innerHTML = Kit.logoSvg("#d44f34");
+        Kit.track(tl, logo, "scale", [[2185, 1.052], [2186, 1.048], [2190, 1.029], [2200, 1.013], [2230, 1.002], [2330, 0.996]], F0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["m-endcard"] = tl;
+      })();
+    </script>
+  </div>
+</template>

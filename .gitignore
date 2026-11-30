@@ -14,3 +14,18 @@ __pycache__/
 # Extracted reference frames and caches: rebuild with `python3 tools/ref.py frames --ref NAME`.
 refs/*/frames/
 refs/*/diffs.npy
+
+# HyperFrames caches.
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+
+# Reference study inside a film: the videos are kept, what is derived from them is not.
+*/ref/frames/
+*/ref/sheets/
+*/ref/crops/
+*/reference/frames/
+*/reference/sheets/
+*/reference/mine/
+*/reference/s/
+**/renders/_*

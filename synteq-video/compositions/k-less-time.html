@@ -1,0 +1,109 @@
+<!-- 29.800s - 34.017s (frames 1788-2041)  "So you can spend less time" -> "Managing ..... Infrastructure" (the dots fold into a spinner) -> "More (spinner) Building." -->
+<template id="k-less-time-template">
+  <div data-composition-id="k-less-time" data-width="1920" data-height="1080">
+    <div class="scene paper">
+      <canvas class="speckle" width="1920" height="1080"></canvas>
+      <div class="abs p1"><span class="abs lhs"></span><span class="abs rhs"></span></div>
+      <div class="abs p2"><div class="txt managing">Managing</div><div class="txt infra">Infrastructure</div></div>
+      <div class="abs p3"><div class="txt more">More</div><div class="txt building">Building.</div></div>
+      <div class="abs dots"></div>
+    </div>
+
+    <style>
+      [data-composition-id="k-less-time"] .txt { font-size: 61px; font-weight: 500; letter-spacing: -0.02em; color: #1e1e1e; }
+      [data-composition-id="k-less-time"] .p1, [data-composition-id="k-less-time"] .p2, [data-composition-id="k-less-time"] .p3, [data-composition-id="k-less-time"] .dots, [data-composition-id="k-less-time"] .lhs, [data-composition-id="k-less-time"] .rhs { width: 1920px; height: 1080px; }
+      [data-composition-id="k-less-time"] .p2, [data-composition-id="k-less-time"] .p3 { visibility: hidden; }
+      [data-composition-id="k-less-time"] .dots i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #1e1e1e; visibility: hidden; }
+    </style>
+
+    <script>
+      (() => {
+        const { F, track, sample } = Kit;
+        const F0 = 1788, END = 2041;
+        const root = document.querySelector('[data-composition-id="k-less-time"]');
+        const $ = (s) => root.querySelector(s);
+        const at = (f) => F(f - F0);
+
+        document.fonts.load('500 61px "Inter"', "So you can spend less time Managing Infrastructure More Building.").then(() => {
+          const tl = gsap.timeline({ paused: true });
+          const t = (el, prop, samples) => track(tl, el, prop, samples, F0);
+          Kit.speckle(tl, $(".speckle"), { duration: at(END), seed: 67 });
+          const BASE = 555;
+
+          /* ---------- "So you can | spend less time": words arrive one by one, then the line parts in the middle ---------- */
+          const lhs = $(".lhs"), rhs = $(".rhs");
+          [["So", 578, 1788, -42, lhs], ["you", 666, 1794, -38, lhs], ["can", 786, 1804, -30, lhs], ["spend", 913, 1810, -30, rhs], ["less", 1106, 1818, 34, rhs], ["time", 1238, 1828, 30, rhs]].forEach(([word, x, f, from, side]) => {
+            const el = document.createElement("div");
+            el.className = "txt"; el.textContent = word; side.appendChild(el);
+            Kit.at(el, x, BASE);
+            gsap.set(el, { opacity: 0 });
+            t(el, "x", [[f, from], [f + 2, from * 0.55], [f + 4, from * 0.34], [f + 8, from * 0.16], [f + 14, from * 0.06], [f + 22, 0]]);
+            t(el, "opacity", [[f, 0.5], [f + 2, 1]]);
+            t(el, "filter", [[f, "blur(6px)"], [f + 2, "blur(2px)"], [f + 4, "blur(0px)"]]);
+          });
+          t(lhs, "x", [[1838, 0], [1850, -5], [1866, -19], [1871, -36]]);
+          t(rhs, "x", [[1838, 0], [1850, 8], [1866, 29], [1871, 40]]);
+          tl.set($(".p1"), { visibility: "hidden" }, at(1872));
+
+          /* ---------- Managing ..... Infrastructure ---------- */
+          const p2 = $(".p2"), managing = $(".managing"), infra = $(".infra");
+          Kit.at(managing, 533, BASE); Kit.at(infra, 1015, BASE);
+          tl.set(p2, { visibility: "visible" }, at(1872));
+          tl.set(p2, { visibility: "hidden" }, at(1986));
+          t(managing, "x", [[1872, 20], [1874, 18], [1880, 7], [1890, 0], [1902, 3], [1914, 7], [1932, 6], [1938, 9], [1944, 22], [1950, 37], [1956, 45], [1962, 47], [1968, 53], [1974, 59], [1980, 64]]);
+          t(infra, "x", [[1872, -18], [1874, -16], [1880, -7], [1890, -1], [1902, 3], [1908, 4], [1914, -3], [1932, -1], [1938, -13], [1944, 0], [1950, 15], [1956, 23], [1962, 18], [1968, 24], [1974, 30], [1980, 35]]);
+
+          /* the dots: measured centres at each held pose (the reference holds every pose for several frames) */
+          const POSES = [
+            [1868, [[947.5, 536], [972, 536]]],
+            [1870, [[898, 536], [923, 536], [947.5, 536], [972, 536]]],
+            [1874, [[873, 536], [898, 536], [923, 536], [947.5, 536], [972, 536]]],
+            [1880, [[848, 536], [873, 536], [898, 536], [923, 536], [947.5, 536], [972, 536]]],
+            [1890, [[823, 536], [848, 536], [873, 536], [898, 536], [923, 536], [947.5, 536], [972, 536]]],
+            [1896, [[823, 557], [848, 557], [873, 535.5], [898, 535.5], [923, 535.5], [947.5, 512], [972, 512]]],
+            [1908, [[835, 557], [860, 557], [873, 535.5], [898, 535.5], [923, 535.5], [936, 512], [961, 512]]],
+            [1920, [[848, 557], [873, 557], [873, 535.5], [898, 535.5], [923, 535.5], [922, 512], [947, 512]]],
+            [1926, [[859, 557], [884, 557], [873, 535.5], [898, 535.5], [923, 535.5], [912, 512], [943, 510]]],
+            [1932, [[880, 562], [905, 554.5], [874, 542], [898, 534], [922, 527], [891, 511], [933, 496]]],
+            [1938, [[898, 569], [919, 557], [881.5, 547], [902, 533], [923, 519], [881.5, 510], [902.5, 491]]],
+            [1944, [[917, 568], [935, 553], [897, 549], [915, 532], [933, 515], [891, 513.5], [908, 490.5]]],
+            [1950, [[939, 572], [957.5, 562], [911, 549], [929, 532], [947, 515], [893, 512], [916, 493], [882, 544], [963, 537.5]]],
+            [1956, [[947, 572], [965.5, 562], [919, 549], [937, 532], [955, 515], [901, 512], [924, 493], [890, 544], [971, 537.5]]],
+            [1962, [[958, 568], [973, 553], [942, 544], [924, 534], [952, 510], [899, 520], [916.5, 496], [895, 554], [973, 528]]],
+            [1968, [[964, 568], [979, 553], [947.5, 544], [930, 534], [958, 510], [904, 520], [922, 496], [901, 554], [979, 528]]],
+            [1974, [[971, 568], [988, 549], [954, 544], [937, 534], [945, 575], [911, 520], [929, 496], [916, 553]]],
+            [1980, [[963.5, 573.5], [986, 559], [996, 535], [937.5, 571], [918, 553], [913, 528], [922, 504]]],
+          ];
+          const layer = $(".dots");
+          const dots = Array.from({ length: 10 }, () => { const d = document.createElement("i"); layer.appendChild(d); return d; });
+          const RING = { cx: 955, cy: 537 };
+          Kit.perFrame(tl, F0, END, (f) => {
+            let pts = [];
+            if (f >= 1986 - 0.02) {
+              // spinner: the arc closes from 8 to 10 dots while the ring slowly grows and turns
+              const n = f < 2008 ? 8 : f < 2016 ? 9 : 10, r = sample([[1986, 42], [2000, 43], [2020, 46], [2038, 49.5]], f), turn = (f - 1986) * 0.012;
+              for (let i = 0; i < n; i++) { const a = -2.18 + turn - i * (Math.PI * 2) / 10; pts.push([RING.cx + Math.cos(a) * r - (f - 1986) * 0.04, RING.cy + Math.sin(a) * r - (f - 1986) * 0.08]); }
+            } else {
+              for (const [k, p] of POSES) if (f >= k - 0.02) pts = p;
+            }
+            dots.forEach((d, i) => {
+              const p = pts[i];
+              d.style.visibility = p ? "visible" : "hidden";
+              if (p) d.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px)`;
+            });
+          });
+
+          /* ---------- More (spinner) Building. ---------- */
+          const p3 = $(".p3"), more = $(".more"), building = $(".building");
+          Kit.at(more, 732, BASE); Kit.at(building, 1042, BASE);
+          tl.set(p3, { visibility: "visible" }, at(1986));
+          t(more, "x", [[1986, 0], [2000, 0], [2020, -4], [2038, -18], [2041, -22]]);
+          t(building, "x", [[1986, 0], [2000, 0], [2020, 5], [2038, 24], [2041, 28]]);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["k-less-time"] = tl;
+        });
+      })();
+    </script>
+  </div>
+</template>

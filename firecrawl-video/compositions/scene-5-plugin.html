@@ -1,0 +1,292 @@
+<template>
+  <style>
+
+
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-450.woff2") format("woff2");
+  font-weight: 450;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "GeistMono";
+  src: url("assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "SuisseIntl", "Inter", sans-serif;
+}
+
+    #s5-bg {
+      position: absolute;
+      inset: 0;
+      background: #ec501c;
+    }
+    #s5-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s5-type {
+      position: absolute;
+      left: 36px;
+      top: 12px;
+      font-family: "SuisseIntl", "Inter", sans-serif;
+      font-size: 170px;
+      font-weight: 500;
+      letter-spacing: -0.050em;
+      line-height: 0.99;
+      color: #ffffff;
+    }
+    #s5-row-1 {
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+    #s5-row-2 {
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+    .s5-word {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+    #s5-w-now { margin-right: 30px; }
+    #s5-w-in { margin-right: 30px; opacity: 0; }
+    #s5-w-the { opacity: 0; }
+    #s5-w-firecrawl { margin-right: 34px; opacity: 0; }
+    #s5-w-plugin { opacity: 0; }
+
+    #s5-morph-svg {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      pointer-events: none;
+      z-index: 20;
+    }
+  
+  </style>
+  <div id="root" data-composition-id="scene-5-plugin" data-width="1280" data-height="720">
+
+    <div id="s5-bg" data-layout-ignore></div>
+    <div id="s5-stage" class="clip" data-start="0" data-duration="2.4" data-track-index="0" data-layout-allow-overflow>
+      <div id="s5-type" data-layout-allow-overflow>
+        <div id="s5-row-1">
+          <span class="s5-word" id="s5-w-now">Now</span>
+          <span class="s5-word" id="s5-w-in">in</span>
+          <span class="s5-word" id="s5-w-the">the</span>
+        </div>
+        <div id="s5-row-2">
+          <span class="s5-word" id="s5-w-firecrawl" data-var-text="brandName">Firecrawl</span>
+          <span class="s5-word" id="s5-w-plugin">plugin</span>
+        </div>
+      </div>
+
+      <!-- Independent vector period square that pops in and expands to wipe the full 1280x720 frame to white -->
+      <svg id="s5-morph-svg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" data-layout-ignore>
+        <rect id="s5-period-rect" x="1164" y="300" width="0" height="0" fill="#ffffff" />
+      </svg>
+    </div>
+  
+  </div>
+  <script>
+(() => {
+  // src/lib/easings.ts
+  var FPS = 60;
+  function frameToSec(frame) {
+    return frame / FPS;
+  }
+  function clamp01(t) {
+    return t <= 0 ? 0 : t >= 1 ? 1 : t;
+  }
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+  function cubicBezier(x1, y1, x2, y2) {
+    const ax = 3 * x1 - 3 * x2 + 1;
+    const bx = 3 * x2 - 6 * x1;
+    const cx = 3 * x1;
+    const ay = 3 * y1 - 3 * y2 + 1;
+    const by = 3 * y2 - 6 * y1;
+    const cy = 3 * y1;
+    const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+    const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+    const sampleDerivX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0)
+        return 0;
+      if (t >= 1)
+        return 1;
+      let u = t;
+      for (let i = 0;i < 6; i++) {
+        const dx = sampleX(u) - t;
+        if (Math.abs(dx) < 0.0000001)
+          break;
+        const d = sampleDerivX(u);
+        if (Math.abs(d) < 0.000001)
+          break;
+        u -= dx / d;
+      }
+      if (u < 0 || u > 1 || Math.abs(sampleX(u) - t) > 0.00001) {
+        let lo = 0;
+        let hi = 1;
+        u = t;
+        for (let i = 0;i < 20; i++) {
+          const x = sampleX(u);
+          if (Math.abs(x - t) < 0.0000001)
+            break;
+          if (t > x)
+            lo = u;
+          else
+            hi = u;
+          u = 0.5 * (lo + hi);
+        }
+      }
+      return sampleY(u);
+    };
+  }
+  var EASE = {
+    linear: (t) => clamp01(t),
+    expoOut: (t) => t >= 1 ? 1 : t <= 0 ? 0 : 1 - Math.pow(2, -10 * t),
+    expoIn: (t) => t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, 10 * (t - 1)),
+    power2Out: (t) => 1 - Math.pow(1 - clamp01(t), 2),
+    power3Out: (t) => 1 - Math.pow(1 - clamp01(t), 3),
+    power4Out: (t) => 1 - Math.pow(1 - clamp01(t), 4),
+    power3In: (t) => Math.pow(clamp01(t), 3),
+    power4In: (t) => Math.pow(clamp01(t), 4),
+    power3InOut: (t) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    },
+    snappyOut: cubicBezier(0.16, 1, 0.3, 1),
+    quintOut: cubicBezier(0.22, 1, 0.36, 1),
+    sharpOut: cubicBezier(0.19, 1, 0.22, 1),
+    scrollInOut: cubicBezier(0.68, 0, 0.22, 1),
+    power2InOut: (t) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    },
+    exitWhipIn: cubicBezier(0.7, 0, 0.84, 0),
+    iconPop: cubicBezier(0.22, 1.08, 0.36, 1)
+  };
+
+  // src/scenes/scene5.runtime.ts
+  var DOT_X = 1164;
+  var DOT_Y = 300;
+  var DOT_SIZE = 26;
+  var DOT_CX = DOT_X + DOT_SIZE / 2;
+  var DOT_CY = DOT_Y + DOT_SIZE / 2;
+  function initScene5() {
+    const rect = document.getElementById("s5-period-rect");
+    const updateVectorPeriod = (t) => {
+      if (t < frameToSec(44)) {
+        rect.setAttribute("width", "0");
+        rect.setAttribute("height", "0");
+        return;
+      }
+      if (t < frameToSec(124)) {
+        const popP = EASE.snappyOut(clamp01((t - frameToSec(44)) / frameToSec(9)));
+        const size = lerp(10, DOT_SIZE, popP);
+        const x = DOT_CX - size / 2;
+        const y = DOT_CY - size / 2;
+        rect.setAttribute("x", x.toFixed(2));
+        rect.setAttribute("y", y.toFixed(2));
+        rect.setAttribute("width", size.toFixed(2));
+        rect.setAttribute("height", size.toFixed(2));
+        return;
+      }
+      const u = clamp01((t - frameToSec(124)) / frameToSec(18));
+      const uWarp = Math.pow(u, 1.175);
+      const logP = 0.25 * uWarp + 0.75 * EASE.power2InOut(uWarp);
+      const size = DOT_SIZE * Math.pow(95, logP);
+      const cx = lerp(DOT_CX, 1185, clamp01(u * 1.6));
+      const cy = lerp(DOT_CY, 276, clamp01(u * 1.5));
+      const x = cx - size / 2;
+      const y = cy - size / 2;
+      rect.setAttribute("x", x.toFixed(2));
+      rect.setAttribute("y", y.toFixed(2));
+      rect.setAttribute("width", size.toFixed(2));
+      rect.setAttribute("height", size.toFixed(2));
+    };
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#s5-row-1", { y: 75, opacity: 1 }, 0);
+    tl.set("#s5-row-2", { y: 35 }, 0);
+    tl.fromTo("#s5-w-now", { x: 24, opacity: 1 }, { x: 0, opacity: 1, duration: frameToSec(28), ease: EASE.sharpOut }, 0);
+    tl.set("#s5-w-in", { opacity: 0 }, 0);
+    tl.set("#s5-w-in", { opacity: 1 }, frameToSec(8.5));
+    tl.fromTo("#s5-w-in", { x: 22 }, { x: 0, duration: frameToSec(24), ease: EASE.sharpOut }, frameToSec(9));
+    tl.set("#s5-w-the", { opacity: 0 }, 0);
+    tl.set("#s5-w-the", { opacity: 1 }, frameToSec(18.5));
+    tl.fromTo("#s5-w-the", { x: 22 }, { x: 0, duration: frameToSec(22), ease: EASE.sharpOut }, frameToSec(19));
+    tl.fromTo("#s5-row-1", { y: 75 }, { y: 0, duration: frameToSec(34), ease: EASE.quintOut }, frameToSec(30));
+    tl.fromTo("#s5-row-1", { opacity: 1 }, { opacity: 0.48, duration: frameToSec(4), ease: EASE.power2Out }, frameToSec(32));
+    tl.fromTo("#s5-row-2", { y: 35 }, { y: 0, duration: frameToSec(31), ease: EASE.quintOut }, frameToSec(33));
+    tl.set("#s5-w-firecrawl", { opacity: 0 }, 0);
+    tl.set("#s5-w-firecrawl", { opacity: 1 }, frameToSec(32.5));
+    tl.fromTo("#s5-w-firecrawl", { x: 44 }, { x: 0, duration: frameToSec(36), ease: EASE.power3Out }, frameToSec(33));
+    tl.set("#s5-w-plugin", { opacity: 0 }, 0);
+    tl.set("#s5-w-plugin", { opacity: 1 }, frameToSec(44.5));
+    tl.fromTo("#s5-w-plugin", { x: 38 }, { x: 0, duration: frameToSec(22), ease: EASE.quintOut }, frameToSec(45));
+    tl.fromTo("#s5-type", { y: 0 }, { y: -24, duration: frameToSec(18), ease: EASE.power2InOut }, frameToSec(124));
+    const proxy = { t: 0 };
+    tl.fromTo(proxy, { t: 0 }, {
+      t: 2.4,
+      duration: 2.4,
+      ease: "none",
+      onUpdate: () => updateVectorPeriod(proxy.t)
+    }, 0);
+    updateVectorPeriod(0);
+    window.__timelines["scene-5-plugin"] = tl;
+    tl.seek(0);
+  }
+  initScene5();
+})();
+
+  </script>
+</template>

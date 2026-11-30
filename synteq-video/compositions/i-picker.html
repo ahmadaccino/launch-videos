@@ -1,0 +1,101 @@
+<!-- 16.667s - 20.833s (frames 1000-1250)  the "we handle the ___" picker: three snapped scroll steps, then the centre label flips through services
+     while the list is pushed left by the dark panel (the panel itself is the next composition, layered above this one) -->
+<template id="i-picker-template">
+  <div data-composition-id="i-picker" data-width="1920" data-height="1080">
+    <div class="scene paper">
+      <canvas class="speckle" width="1920" height="1080"></canvas>
+      <div class="abs list">
+        <div class="abs row far r0"></div>
+        <div class="abs row r1"></div>
+        <div class="abs row sel r2"></div>
+        <div class="abs row r3"></div>
+        <div class="abs row far r4"></div>
+      </div>
+      <svg class="abs chev left" width="45" height="83" viewBox="0 0 45 83"><path d="M40 4 L5 41.5 L40 79" fill="none" stroke="#ec5b48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="abs chev right" width="45" height="83" viewBox="0 0 45 83"><path d="M5 4 L40 41.5 L5 79" fill="none" stroke="#ec5b48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <style>
+      [data-composition-id="i-picker"] .list { width: 1920px; height: 1080px; }
+      [data-composition-id="i-picker"] .row { left: 0; width: 1920px; height: 0; white-space: nowrap; color: #101010; transform-origin: 960px 0; }
+      [data-composition-id="i-picker"] .row svg { position: absolute; left: 781px; top: -40px; width: 80px; height: 80px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      [data-composition-id="i-picker"] .row span { position: absolute; left: 912px; top: -30px; font-size: 49px; line-height: 60px; font-weight: 500; letter-spacing: -0.02em; }
+      [data-composition-id="i-picker"] .row.far { color: #8d8d8d; }
+      [data-composition-id="i-picker"] .row.sel { color: var(--sel, #e02d50); }
+      [data-composition-id="i-picker"] .row.sel svg { left: 692px; top: -88px; width: 176px; height: 176px; stroke-width: 1.5; }
+      [data-composition-id="i-picker"] .row.sel span { left: 933px; top: -56px; font-size: 91px; line-height: 112px; letter-spacing: -0.025em; }
+      /* the quick flips are set a size down from the snapped steps */
+      [data-composition-id="i-picker"] .row.sel.flip svg { left: 756px; top: -60px; width: 120px; height: 120px; stroke-width: 1.6; }
+      [data-composition-id="i-picker"] .row.sel.flip span { left: 925px; top: -50px; font-size: 80px; line-height: 100px; }
+      [data-composition-id="i-picker"] .chev { top: 496px; }
+    </style>
+
+    <script>
+      (() => {
+        const { F, sample } = Kit;
+        const F0 = 1000, END = 1250;
+        const root = document.querySelector('[data-composition-id="i-picker"]');
+        const $ = (s) => root.querySelector(s);
+
+        const ICON = {
+          Cloud: "M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.2 4.5 4.5 0 0 0 7 18z",
+          Services: "M12 3l9 4.5-9 4.5-9-4.5z M3 12l9 4.5 9-4.5 M3 16.5L12 21l9-4.5",
+          Health: "M12 20.5S3.5 15.5 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.3-8.5 11.3-8.5 11.3z M7.6 12h1.9l1.2-2.2 1.8 4.4 1.2-2.2h2.7",
+          Runtime: "M12 2.8l8 4.5v9.4l-8 4.5-8-4.5V7.3z M4 7.3l8 4.6 8-4.6 M12 11.9v9.3",
+          Network: "M12 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z M8.5 8.5a5 5 0 0 0 0 7 M15.5 8.5a5 5 0 0 1 0 7 M5.6 5.6a9 9 0 0 0 0 12.8 M18.4 5.6a9 9 0 0 1 0 12.8",
+          Monitoring: "M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M8 20c2.5-1 5.5-1 8 0",
+          Hardware: "M12 3l4 2.3v4.6L12 12.2 8 9.9V5.3z M7 12.5l4 2.3v4.6L7 21.7 3 19.4v-4.6z M17 12.5l4 2.3v4.6l-4 2.3-4-2.3v-4.6z",
+          Transit: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3a13 13 0 0 1 0 18 M12 3a13 13 0 0 0 0 18",
+          Functions: "M13 2L5 13.5h6L10 22l8-11.5h-6z",
+          "GPU Cloud": "M3 8h18v8H3z M7 16v3 M11 16v3 M15 16v3 M7 11.5h3v1H7z M14 11.5h3v1h-3z",
+          Storage: "M4 6.5C4 4.6 7.6 3 12 3s8 1.6 8 3.5S16.4 10 12 10 4 8.4 4 6.5z M4 6.5V12c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5V6.5 M4 12v5.5C4 19.4 7.6 21 12 21s8-1.6 8-3.5V12",
+          CPU: "M6 6h12v12H6z M9.5 9.5h5v5h-5z",
+        };
+        const html = (name) => `<svg viewBox="0 0 24 24"><path d="${ICON[name]}"/></svg><span>${name}</span>`;
+
+        /* three snapped steps, then centre-only flips. `c` is the first frame of each state. */
+        const STEPS = [
+          { c: 1000, rows: ["Cloud", "Services", "Health", "Runtime", "Network"], snap: true },
+          { c: 1038, rows: ["Services", "Health", "Runtime", "Network", "Monitoring"], snap: true },
+          { c: 1084, rows: ["Health", "Runtime", "Network", "Monitoring", "Hardware"], snap: true },
+          ...[[1132, "Transit"], [1154, "Functions"], [1176, "GPU Cloud"], [1192, "Storage"], [1207, "Hardware"], [1218, "CPU"], [1228, "Storage"], [1238, "GPU Cloud"]].map(([c, n]) => ({ c, rows: ["Health", "Runtime", n, "Monitoring", "Hardware"], snap: false })),
+        ];
+        const SNAP_END = 1132;
+        const Y = [235, 368, 535, 705, 845]; // row centres when a step has come to rest
+        // measured offsets: frames since the cut -> px, and frames before the next cut -> px
+        const SETTLE = [[0, 48], [1, 35], [2, 28], [3, 24], [4, 21], [5, 18], [6, 16], [7, 14], [8, 13], [9, 11], [10, 10], [11, 9], [25, 0]];
+        const LEAVE = [[1, -48], [2, -35], [3, -27], [4, -21], [5, -16], [6, -13], [8, -9], [14, -3], [20, 0]];
+        const CHEV = [[0, -54], [1, -45], [2, -38], [3, -32], [4, -28], [5, -24], [6, -22], [7, -20], [8, -18], [9, -16], [10, -15], [11, -13], [32, -2], [36, 0]];
+        // the list sliding left as the dark panel arrives
+        const LX = [[1131, 0], [1152, -7], [1164, -17], [1173, -30], [1179, -44], [1185, -62], [1191, -93], [1194, -116], [1197, -151], [1200, -216], [1203, -302], [1206, -353], [1209, -387], [1212, -413], [1215, -435], [1218, -456], [1221, -476], [1224, -497], [1227, -519], [1230, -545], [1233, -577], [1236, -623], [1239, -706], [1242, -800], [1245, -900], [1248, -1000]];
+        const mix = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(",")})`;
+
+        const rows = [0, 1, 2, 3, 4].map((i) => $(".r" + i));
+        const list = $(".list"), left = $(".chev.left"), right = $(".chev.right");
+        let shown = -1;
+        const tl = gsap.timeline({ paused: true });
+        Kit.speckle(tl, $(".speckle"), { duration: F(END - F0), seed: 53 });
+        Kit.perFrame(tl, F0, END, (f) => {
+          let i = 0;
+          while (i + 1 < STEPS.length && f >= STEPS[i + 1].c - 0.02) i++;
+          const step = STEPS[i];
+          if (i !== shown) { step.rows.forEach((n, r) => (rows[r].innerHTML = html(n))); shown = i; }
+          const k = f - step.c, toNext = (step.snap ? (STEPS[i + 1].c) : 1e9) - f;
+          const dy = step.snap ? sample(SETTLE, k) + (toNext <= 20 ? sample(LEAVE, toNext) : 0) : 0;
+          rows.forEach((el, r) => (el.style.transform = `translateY(${(Y[r] + dy).toFixed(2)}px)`));
+          rows[2].classList.toggle("flip", !step.snap);
+          const lx = sample(LX, f), cx = step.snap ? sample(CHEV, k) : 0;
+          list.style.transform = `translateX(${lx.toFixed(2)}px)`;
+          left.style.transform = `translateX(${(438 - cx + lx).toFixed(2)}px)`;
+          right.style.transform = `translateX(${(1442 + cx + lx).toFixed(2)}px)`;
+          // the centre label lands orange and settles to crimson on the snapped steps; the quick flips stay orange
+          const sel = step.snap ? mix([240, 112, 74], [224, 45, 80], Math.min(1, Math.max(0, (k - 4) / 14))) : "rgb(238,74,46)";
+          rows[2].style.setProperty("--sel", sel);
+        });
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["i-picker"] = tl;
+      })();
+    </script>
+  </div>
+</template>

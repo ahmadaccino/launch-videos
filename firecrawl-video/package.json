@@ -1,0 +1,19 @@
+{
+  "name": "firecrawl-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run src/build.ts",
+    "typecheck": "bunx tsc --noEmit",
+    "check": "bun run build && node .agents/skills/hyperframes/scripts/plugin-cli.mjs check --json",
+    "preview": "bun run build && node .agents/skills/hyperframes/scripts/plugin-cli.mjs preview",
+    "render": "bun run build && node .agents/skills/hyperframes/scripts/plugin-cli.mjs render --fps 60 -o out/firecrawl-launch.mp4",
+    "diff": "bun run build && node .agents/skills/hyperframes/scripts/plugin-cli.mjs diff ref/source.mp4 . --json"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "gsap": "3.14.2",
+    "typescript": "^7.0.2"
+  }
+}

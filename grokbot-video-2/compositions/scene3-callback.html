@@ -1,0 +1,956 @@
+<template>
+  <style>
+    @font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/InterVariable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F7F9FD;
+      font-family: "Inter", sans-serif;
+    }
+    #scene3-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="scene3-callback"
+    data-width="1920"
+    data-height="1080"
+    data-layout-allow-overflow
+  >
+    <div
+      id="scene3-callback-stage"
+      class="clip"
+      data-start="0"
+      data-duration="3"
+      data-track-index="0"
+      data-layout-allow-overflow
+    >
+      <svg
+        id="scene3-svg"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1920 1080"
+        width="1920"
+        height="1080"
+      ></svg>
+    </div>
+  </div>
+  <script>
+(() => {
+  // src/lib/colors.ts
+  var COLORS = {
+    bgLight: "#F7F9FD",
+    bgWhite: "#FFFFFF",
+    green: "#0CA063",
+    greenDark: "#0B3B2B",
+    greenWallpaperTop: "#099259",
+    greenWallpaperBot: "#077F4D",
+    waveGreen: "#8CF07A",
+    black: "#000000",
+    ink: "#050608",
+    botEyeWhite: "#F4F6F4",
+    white: "#FFFFFF",
+    callRed: "#E83834",
+    callAcceptGreen: "#4CD964",
+    callSubtleGray: "#8E8E93",
+    avatarGray: "#989AA0",
+    macSidebarBg: "#FBFBFB",
+    macDivider: "#EBEBEB",
+    macSelectedRow: "#E5E5E5",
+    macSearchBg: "#F1F1F1",
+    macBubbleGray: "#EFEFEF",
+    macMutedText: "#8E8E93",
+    macDotRed: "#FF5F57",
+    macDotYellow: "#FEBC2E",
+    macDotGreen: "#28C840",
+    assistantBlue: "#26A4F3",
+    assistantGreen: "#16CF75",
+    quoteDarkLeft: "#0B192B",
+    quoteDarkRight: "#0B6644",
+    quoteAmountInk: "#171A24",
+    quoteSubtleLink: "#B6ECD2",
+    alloYellowTop: "#FFF78A",
+    alloYellowMid: "#FAE021",
+    alloYellowBot: "#F3CE15",
+    endDarkBase: "#03120B",
+    endGlowBright: "#2A7054",
+    endGlowMid: "#1B4E3B"
+  };
+
+  // src/lib/easings.ts
+  var FPS = 30;
+  var clamp = (v, min, max) => v < min ? min : v > max ? max : v;
+  var lerp = (a, b, t) => a + (b - a) * t;
+  var linear = (t) => t;
+  function cubicBezier(x1, y1, x2, y2) {
+    const cx = 3 * x1;
+    const bx = 3 * (x2 - x1) - cx;
+    const ax = 1 - cx - bx;
+    const cy = 3 * y1;
+    const by = 3 * (y2 - y1) - cy;
+    const ay = 1 - cy - by;
+    const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+    const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+    const sampleDerivX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0)
+        return 0;
+      if (t >= 1)
+        return 1;
+      let u = t;
+      for (let i = 0;i < 6; i++) {
+        const xErr = sampleX(u) - t;
+        if (Math.abs(xErr) < 0.000001)
+          break;
+        const d = sampleDerivX(u);
+        if (Math.abs(d) < 0.000001)
+          break;
+        u -= xErr / d;
+      }
+      if (u < 0 || u > 1) {
+        let lo = 0;
+        let hi = 1;
+        u = t;
+        for (let i = 0;i < 14; i++) {
+          const x = sampleX(u);
+          if (Math.abs(x - t) < 0.000001)
+            break;
+          if (x < t)
+            lo = u;
+          else
+            hi = u;
+          u = 0.5 * (lo + hi);
+        }
+      }
+      return sampleY(u);
+    };
+  }
+  var ease = {
+    linear,
+    outQuad: cubicBezier(0.25, 0.46, 0.45, 0.94),
+    outCubic: cubicBezier(0.22, 1, 0.36, 1),
+    outQuart: cubicBezier(0.165, 0.84, 0.44, 1),
+    outQuint: cubicBezier(0.23, 1, 0.32, 1),
+    outExpo: cubicBezier(0.16, 1, 0.3, 1),
+    inQuad: cubicBezier(0.55, 0.085, 0.68, 0.53),
+    inCubic: cubicBezier(0.55, 0.055, 0.675, 0.19),
+    inQuart: cubicBezier(0.895, 0.03, 0.685, 0.22),
+    inExpo: cubicBezier(0.7, 0, 0.84, 0),
+    inOutQuad: cubicBezier(0.455, 0.03, 0.515, 0.955),
+    inOutCubic: cubicBezier(0.65, 0, 0.35, 1),
+    inOutQuart: cubicBezier(0.76, 0, 0.24, 1),
+    inOutQuint: cubicBezier(0.83, 0, 0.17, 1),
+    inOutExpo: cubicBezier(0.87, 0, 0.13, 1),
+    whip: cubicBezier(0.78, 0, 0.16, 1),
+    outBack: cubicBezier(0.34, 1.38, 0.64, 1),
+    outBackSoft: cubicBezier(0.34, 1.18, 0.64, 1),
+    pillExpand: cubicBezier(0.18, 0.98, 0.24, 1),
+    smooth: (t) => t * t * (3 - 2 * t)
+  };
+  function seg(frame, f0, f1, v0, v1, easeFn = linear) {
+    if (frame <= f0)
+      return v0;
+    if (frame >= f1)
+      return v1;
+    return v0 + (v1 - v0) * easeFn((frame - f0) / (f1 - f0));
+  }
+
+  // src/lib/svg.ts
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs, children) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs)
+      setAttrs(el, attrs);
+    if (children) {
+      for (const c of children) {
+        if (typeof c === "string")
+          el.appendChild(document.createTextNode(c));
+        else
+          el.appendChild(c);
+      }
+    }
+    return el;
+  }
+  function setAttrs(el, attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, String(v));
+    }
+  }
+  function fmt(n) {
+    if (Math.abs(n) < 0.000001)
+      return "0";
+    return Number(n.toFixed(5)).toString();
+  }
+  function roundedRectPath(x, y, w, h, tl, tr, br, bl) {
+    const maxR = Math.min(w, h) / 2;
+    const rTL = Math.min(tl, maxR);
+    const rTR = Math.min(tr, maxR);
+    const rBR = Math.min(br, maxR);
+    const rBL = Math.min(bl, maxR);
+    return [
+      `M ${fmt(x + rTL)} ${fmt(y)}`,
+      `L ${fmt(x + w - rTR)} ${fmt(y)}`,
+      rTR > 0 ? `A ${fmt(rTR)} ${fmt(rTR)} 0 0 1 ${fmt(x + w)} ${fmt(y + rTR)}` : "",
+      `L ${fmt(x + w)} ${fmt(y + h - rBR)}`,
+      rBR > 0 ? `A ${fmt(rBR)} ${fmt(rBR)} 0 0 1 ${fmt(x + w - rBR)} ${fmt(y + h)}` : "",
+      `L ${fmt(x + rBL)} ${fmt(y + h)}`,
+      rBL > 0 ? `A ${fmt(rBL)} ${fmt(rBL)} 0 0 1 ${fmt(x)} ${fmt(y + h - rBL)}` : "",
+      `L ${fmt(x)} ${fmt(y + rTL)}`,
+      rTL > 0 ? `A ${fmt(rTL)} ${fmt(rTL)} 0 0 1 ${fmt(x + rTL)} ${fmt(y)}` : "",
+      "Z"
+    ].filter(Boolean).join(" ");
+  }
+  function bindSceneTimeline(compositionId, durationSec, fps, renderAtFrame) {
+    const tl = gsap.timeline({ paused: true });
+    const proxy = { t: 0 };
+    tl.to(proxy, {
+      t: durationSec,
+      duration: durationSec,
+      ease: "none",
+      onUpdate: () => {
+        renderAtFrame(proxy.t * fps, proxy.t);
+      }
+    }, 0);
+    const win = window;
+    win.__timelines = win.__timelines || {};
+    win.__timelines[compositionId] = tl;
+    renderAtFrame(0, 0);
+    return tl;
+  }
+
+  // src/lib/vectors/grokbot.ts
+  function pillPath(cx, cy, w, h, r) {
+    const hw = w / 2;
+    const hh = h / 2;
+    const cr = Math.min(r, hw, hh);
+    const x0 = cx - hw;
+    const y0 = cy - hh;
+    return [
+      `M ${fmt(x0 + cr)} ${fmt(y0)}`,
+      `L ${fmt(x0 + w - cr)} ${fmt(y0)}`,
+      `A ${fmt(cr)} ${fmt(cr)} 0 0 1 ${fmt(x0 + w)} ${fmt(y0 + cr)}`,
+      `L ${fmt(x0 + w)} ${fmt(y0 + h - cr)}`,
+      `A ${fmt(cr)} ${fmt(cr)} 0 0 1 ${fmt(x0 + w - cr)} ${fmt(y0 + h)}`,
+      `L ${fmt(x0 + cr)} ${fmt(y0 + h)}`,
+      `A ${fmt(cr)} ${fmt(cr)} 0 0 1 ${fmt(x0)} ${fmt(y0 + h - cr)}`,
+      `L ${fmt(x0)} ${fmt(y0 + cr)}`,
+      `A ${fmt(cr)} ${fmt(cr)} 0 0 1 ${fmt(x0 + cr)} ${fmt(y0)}`,
+      "Z"
+    ].join(" ");
+  }
+
+  class GrokBotRig {
+    root;
+    headTransform;
+    backPhones;
+    headbandBack;
+    farCup;
+    headCircle;
+    eyesGroup;
+    eyeLeft;
+    eyeRight;
+    frontPhones;
+    headbandFront;
+    nearCup;
+    micStem;
+    micCapsule;
+    detachedPhones;
+    detBand;
+    detLeftCup;
+    detRightCup;
+    detMicStem;
+    detMicCapsule;
+    constructor(parent, idPrefix = "bot") {
+      this.root = svgEl("g", { id: `${idPrefix}-root` });
+      this.headTransform = svgEl("g", { id: `${idPrefix}-head-xform` });
+      this.backPhones = svgEl("g", { id: `${idPrefix}-hp-back` });
+      this.headbandBack = svgEl("path", {
+        fill: "none",
+        stroke: COLORS.green,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round"
+      });
+      this.farCup = svgEl("ellipse", { fill: COLORS.green });
+      this.backPhones.append(this.farCup, this.headbandBack);
+      this.headCircle = svgEl("circle", { cx: 0, cy: 0, r: 100, fill: COLORS.black });
+      this.eyesGroup = svgEl("g", { id: `${idPrefix}-eyes` });
+      this.eyeLeft = svgEl("path", { fill: COLORS.botEyeWhite });
+      this.eyeRight = svgEl("path", { fill: COLORS.botEyeWhite });
+      this.eyesGroup.append(this.eyeLeft, this.eyeRight);
+      this.frontPhones = svgEl("g", { id: `${idPrefix}-hp-front` });
+      this.headbandFront = svgEl("path", {
+        fill: "none",
+        stroke: COLORS.green,
+        "stroke-linecap": "round"
+      });
+      this.nearCup = svgEl("path", { fill: COLORS.green });
+      this.micStem = svgEl("path", {
+        fill: "none",
+        stroke: COLORS.green,
+        "stroke-linecap": "round"
+      });
+      this.micCapsule = svgEl("ellipse", { fill: COLORS.green });
+      this.frontPhones.append(this.headbandFront, this.micStem, this.nearCup, this.micCapsule);
+      this.headTransform.append(this.backPhones, this.headCircle, this.eyesGroup, this.frontPhones);
+      this.detachedPhones = svgEl("g", { id: `${idPrefix}-hp-detached`, opacity: 0 });
+      this.detBand = svgEl("path", {
+        fill: "none",
+        stroke: COLORS.green,
+        "stroke-width": 17,
+        "stroke-linecap": "round"
+      });
+      this.detRightCup = svgEl("ellipse", {
+        fill: COLORS.green,
+        cx: 101,
+        cy: 6,
+        rx: 25,
+        ry: 42,
+        transform: "rotate(-6 101 6)"
+      });
+      this.detLeftCup = svgEl("path", { fill: COLORS.green });
+      this.detMicStem = svgEl("path", {
+        fill: "none",
+        stroke: COLORS.green,
+        "stroke-width": 8.5,
+        "stroke-linecap": "round"
+      });
+      this.detMicCapsule = svgEl("ellipse", { fill: COLORS.green });
+      this.detachedPhones.append(this.detRightCup, this.detBand, this.detMicStem, this.detLeftCup, this.detMicCapsule);
+      this.buildDetachedGeometry();
+      this.root.append(this.headTransform, this.detachedPhones);
+      parent.appendChild(this.root);
+    }
+    buildDetachedGeometry() {
+      this.detBand.setAttribute("d", "M -88 12 C -90 -106, 90 -106, 88 12");
+      this.detBand.setAttribute("stroke-width", "19");
+      this.detLeftCup.setAttribute("d", this.earcupPath(-88, 22, 24, 42, -8));
+      setAttrs(this.detRightCup, {
+        cx: 87,
+        cy: 16,
+        rx: 22,
+        ry: 38,
+        transform: "rotate(6 87 16)"
+      });
+      this.detMicStem.setAttribute("d", "M -72 32 Q -54 58 -24 54");
+      setAttrs(this.detMicCapsule, {
+        cx: -16,
+        cy: 52,
+        rx: 18,
+        ry: 11.5,
+        transform: "rotate(6 -16 52)"
+      });
+    }
+    earcupPath(cx, cy, rx, ry, tiltDeg) {
+      const rad = tiltDeg * Math.PI / 180;
+      const c = Math.cos(rad);
+      const s = Math.sin(rad);
+      const pt = (lx, ly) => `${fmt(cx + lx * c - ly * s)} ${fmt(cy + lx * s + ly * c)}`;
+      const k = 0.58;
+      const kInner = 0.52;
+      return [
+        `M ${pt(0, -ry)}`,
+        `C ${pt(rx * kInner, -ry)}, ${pt(rx, -ry * kInner)}, ${pt(rx, 0)}`,
+        `C ${pt(rx, ry * kInner)}, ${pt(rx * kInner, ry)}, ${pt(0, ry)}`,
+        `C ${pt(-rx * k, ry)}, ${pt(-rx * 1.06, ry * k)}, ${pt(-rx * 1.06, 0)}`,
+        `C ${pt(-rx * 1.06, -ry * k)}, ${pt(-rx * k, -ry)}, ${pt(0, -ry)}`,
+        "Z"
+      ].join(" ");
+    }
+    update(state) {
+      const opacity = state.opacity ?? 1;
+      this.root.setAttribute("opacity", fmt(opacity));
+      if (opacity <= 0.001)
+        return;
+      const s = state.radius / 100;
+      const sx = s * (state.scaleX ?? 1);
+      const sy = s * (state.scaleY ?? 1);
+      const rot = state.rotation ?? 0;
+      this.headTransform.setAttribute("transform", `translate(${fmt(state.x)} ${fmt(state.y)}) rotate(${fmt(rot)}) scale(${fmt(sx)} ${fmt(sy)})`);
+      const headFill = state.inverted ? COLORS.white : COLORS.black;
+      const eyeFill = state.inverted ? COLORS.black : COLORS.botEyeWhite;
+      this.headCircle.setAttribute("fill", headFill);
+      this.eyeLeft.setAttribute("fill", eyeFill);
+      this.eyeRight.setAttribute("fill", eyeFill);
+      const eyesVis = state.eyesVisible ?? true;
+      const eyeOpen = clamp(state.eyeOpen ?? 1, 0.06, 1.3);
+      const eyeHScale = state.eyeHeightScale ?? 1;
+      const eyeRoll = state.eyeRollDeg ?? 0;
+      const yaw = state.yaw;
+      const pitch = state.pitch;
+      if (!eyesVis) {
+        this.eyesGroup.setAttribute("opacity", "0");
+      } else {
+        this.eyesGroup.setAttribute("opacity", "1");
+        this.eyesGroup.setAttribute("transform", eyeRoll ? `rotate(${fmt(eyeRoll)})` : "");
+        const halfSep = 0.285;
+        const baseW = 26;
+        const baseH = 44 * eyeHScale * eyeOpen;
+        const baseCornerR = Math.min(12.2, baseW * 0.46, baseH * 0.46);
+        const renderEye = (el, offsetAngle) => {
+          const theta = yaw + offsetAngle;
+          const cosT = Math.cos(theta);
+          const sinT = Math.sin(theta);
+          const cosP = Math.cos(pitch);
+          const sinP = Math.sin(pitch);
+          if (cosT < 0.08) {
+            el.setAttribute("opacity", "0");
+            return;
+          }
+          const edgeFade = clamp((cosT - 0.08) / 0.18, 0, 1);
+          el.setAttribute("opacity", fmt(edgeFade));
+          const faceR = 86;
+          const ex = faceR * sinT * cosP;
+          const ey = faceR * sinP - 4;
+          const foreshortenX = Math.max(0.28, Math.pow(cosT, 0.55));
+          const foreshortenY = Math.max(0.55, Math.pow(cosP, 0.4));
+          const w = baseW * foreshortenX;
+          const h = Math.max(4.5, baseH * foreshortenY);
+          const cr = Math.min(baseCornerR * foreshortenX, w * 0.48, h * 0.48);
+          const tilt = -yaw * 17 + sinT * sinP * 14;
+          el.setAttribute("d", pillPath(0, 0, w, h, cr));
+          el.setAttribute("transform", `translate(${fmt(ex)} ${fmt(ey)}) rotate(${fmt(tilt)})`);
+        };
+        renderEye(this.eyeLeft, -halfSep);
+        renderEye(this.eyeRight, halfSep);
+      }
+      const hp = state.headphones;
+      if (!hp.visible) {
+        this.backPhones.setAttribute("opacity", "0");
+        this.frontPhones.setAttribute("opacity", "0");
+        this.detachedPhones.setAttribute("opacity", "0");
+        return;
+      }
+      const hpOp = hp.opacity ?? 1;
+      if (!hp.attached) {
+        this.backPhones.setAttribute("opacity", "0");
+        this.frontPhones.setAttribute("opacity", "0");
+        this.detachedPhones.setAttribute("opacity", fmt(hpOp));
+        const wx = hp.worldX ?? state.x;
+        const wy = hp.worldY ?? state.y - 200;
+        const ws = hp.worldScale ?? s;
+        const wr = hp.worldRot ?? 0;
+        this.detachedPhones.setAttribute("transform", `translate(${fmt(wx)} ${fmt(wy)}) rotate(${fmt(wr)}) scale(${fmt(ws)})`);
+        return;
+      }
+      this.detachedPhones.setAttribute("opacity", "0");
+      this.backPhones.setAttribute("opacity", fmt(hpOp));
+      this.frontPhones.setAttribute("opacity", fmt(hpOp));
+      const wrap = clamp(hp.wrapProgress ?? 1, 0, 1);
+      const dropY = hp.dropOffsetY ?? 0;
+      const hpTilt = hp.tiltDeg ?? 0;
+      const phiL = yaw - Math.PI / 2;
+      const phiR = yaw + Math.PI / 2;
+      const earR = 97;
+      const pitchShiftY = -pitch * 20;
+      const xL = earR * Math.sin(phiL);
+      const zL = Math.cos(phiL);
+      const xR = earR * Math.sin(phiR);
+      const zR = Math.cos(phiR);
+      const yL = 16 + zL * 16 + pitchShiftY + dropY;
+      const yR = 6 + zR * 14 + pitchShiftY + dropY;
+      const crownX = lerp(xL, xR, 0.5) * 0.3;
+      const crownY = -112 - Math.abs(Math.sin(yaw)) * 4 + pitchShiftY * 0.4 + dropY;
+      const bandWidth = lerp(16, 21.5, wrap);
+      const archSpan = Math.max(6, Math.abs(xR - xL));
+      const ctrlSpread = Math.max(0.08, archSpan / 196);
+      const bandD = `M ${fmt(xL)} ${fmt(yL - 10)} ` + `C ${fmt(xL - 7 * ctrlSpread)} ${fmt(crownY + 12)}, ${fmt(crownX - 64 * ctrlSpread)} ${fmt(crownY)}, ${fmt(crownX)} ${fmt(crownY)} ` + `C ${fmt(crownX + 64 * ctrlSpread)} ${fmt(crownY)}, ${fmt(xR + 7 * ctrlSpread)} ${fmt(crownY + 12)}, ${fmt(xR)} ${fmt(yR - 10)}`;
+      const hpXform = hpTilt ? `rotate(${fmt(hpTilt)})` : "";
+      this.backPhones.setAttribute("transform", hpXform);
+      this.frontPhones.setAttribute("transform", hpXform);
+      const cupScale = wrap < 1 ? lerp(0.15, 1, wrap) : 1;
+      setAttrs(this.headbandBack, {
+        d: bandD,
+        "stroke-width": fmt(bandWidth * cupScale),
+        opacity: wrap > 0.05 ? "1" : "0"
+      });
+      if (zL > 0.68) {
+        const frontBandD = `M ${fmt(xL)} ${fmt(yL - 14)} C ${fmt(xL)} ${fmt(crownY + 26)}, ${fmt(crownX)} ${fmt(crownY + 4)}, ${fmt(crownX)} ${fmt(crownY)}`;
+        setAttrs(this.headbandFront, {
+          d: frontBandD,
+          "stroke-width": fmt(bandWidth * 0.65 * cupScale),
+          opacity: fmt(clamp((zL - 0.68) / 0.22, 0, 1))
+        });
+      } else {
+        this.headbandFront.setAttribute("opacity", "0");
+      }
+      const farVis = zR < 0.15 && Math.abs(xR) > 36;
+      if (farVis) {
+        const rxFar = lerp(18, 29, clamp(Math.abs(xR) / 97, 0, 1)) * cupScale;
+        const ryFar = 45 * cupScale;
+        setAttrs(this.farCup, {
+          cx: fmt(xR * 0.99),
+          cy: fmt(yR),
+          rx: fmt(rxFar),
+          ry: fmt(ryFar),
+          transform: `rotate(${fmt(-6 - yaw * 8)} ${fmt(xR * 0.99)} ${fmt(yR)})`,
+          opacity: fmt(clamp((Math.abs(xR) - 36) / 24, 0, 1))
+        });
+      } else {
+        this.farCup.setAttribute("opacity", "0");
+      }
+      const profileFactor = clamp((Math.abs(yaw) - 1) / 0.55, 0, 1);
+      const nearRx = lerp(lerp(29, 34, clamp(Math.max(0, zL), 0, 1)), 22, profileFactor) * cupScale;
+      const nearRy = lerp(lerp(48, 52, clamp(Math.max(0, zL), 0, 1)), 40, profileFactor) * cupScale;
+      const nearTilt = -6 + zL * 5;
+      this.nearCup.setAttribute("d", this.earcupPath(xL, yL, nearRx, nearRy, nearTilt));
+      this.nearCup.setAttribute("opacity", wrap > 0.05 ? "1" : "0");
+      const micVis = wrap > 0.35 && zL > -0.35 && Math.abs(yaw) < 1.15;
+      if (micVis) {
+        const profileFade = clamp((1.15 - Math.abs(yaw)) / 0.3, 0, 1);
+        const micFade = clamp((wrap - 0.35) / 0.45, 0, 1) * clamp((zL + 0.35) / 0.3, 0, 1) * profileFade;
+        const mouthAngle = yaw - 0.16;
+        const micX = 82 * Math.sin(mouthAngle);
+        const micY = 48 + Math.max(0, pitch * 26) + Math.min(0, pitchShiftY * 0.45) + dropY;
+        const startX = xL + nearRx * 0.48;
+        const startY = yL + nearRy * 0.36;
+        const ctrlX = lerp(startX, micX, 0.45);
+        const ctrlY = Math.max(startY, micY) + 12;
+        setAttrs(this.micStem, {
+          d: `M ${fmt(startX)} ${fmt(startY)} Q ${fmt(ctrlX)} ${fmt(ctrlY)} ${fmt(micX)} ${fmt(micY)}`,
+          "stroke-width": fmt(8.5 * cupScale),
+          opacity: fmt(micFade)
+        });
+        const capRx = lerp(18, 23, clamp(Math.cos(mouthAngle), 0.3, 1)) * cupScale;
+        const capRy = 14 * cupScale;
+        const capAngle = 4 - yaw * 10;
+        setAttrs(this.micCapsule, {
+          cx: fmt(micX),
+          cy: fmt(micY),
+          rx: fmt(capRx),
+          ry: fmt(capRy),
+          transform: `rotate(${fmt(capAngle)} ${fmt(micX)} ${fmt(micY)})`,
+          opacity: fmt(micFade)
+        });
+      } else {
+        this.micStem.setAttribute("opacity", "0");
+        this.micCapsule.setAttribute("opacity", "0");
+      }
+    }
+  }
+
+  // src/lib/vectors/macos.ts
+  function createBlueTeardropSvg(size = 64) {
+    const svg = svgEl("svg", {
+      width: size,
+      height: size,
+      viewBox: "0 0 100 100"
+    });
+    const body = svgEl("path", {
+      fill: COLORS.assistantBlue,
+      d: "M 32 10 C 48 14, 80 30, 84 56 C 88 80, 68 94, 46 92 C 24 90, 12 72, 14 50 C 16 32, 22 14, 32 10 Z"
+    });
+    const eyeL = svgEl("rect", {
+      x: 45,
+      y: 34,
+      width: 7.5,
+      height: 15,
+      rx: 3.75,
+      fill: COLORS.white,
+      transform: "rotate(-12 49 41)"
+    });
+    const eyeR = svgEl("rect", {
+      x: 61,
+      y: 30,
+      width: 7.5,
+      height: 15,
+      rx: 3.75,
+      fill: COLORS.white,
+      transform: "rotate(-12 65 37)"
+    });
+    svg.append(body, eyeL, eyeR);
+    return svg;
+  }
+  function createGreenCloverSvg(size = 64) {
+    const svg = svgEl("svg", {
+      width: size,
+      height: size,
+      viewBox: "0 0 100 100"
+    });
+    const body = svgEl("path", {
+      fill: COLORS.assistantGreen,
+      d: "M 50 16 C 68 14, 82 22, 85 38 C 92 48, 90 66, 77 76 C 68 84, 54 88, 38 89 C 20 90, 11 77, 14 60 C 10 42, 20 22, 36 18 C 41 16, 46 16, 50 16 Z"
+    });
+    const eyeL = svgEl("rect", {
+      x: 48,
+      y: 32,
+      width: 7.5,
+      height: 14,
+      rx: 3.75,
+      fill: COLORS.white,
+      transform: "rotate(-10 52 39)"
+    });
+    const eyeR = svgEl("rect", {
+      x: 63,
+      y: 29,
+      width: 7.5,
+      height: 14,
+      rx: 3.75,
+      fill: COLORS.white,
+      transform: "rotate(-10 67 36)"
+    });
+    svg.append(body, eyeL, eyeR);
+    return svg;
+  }
+  function createSearchIconSvg(size = 26) {
+    return svgEl("svg", { width: size, height: size, viewBox: "0 0 28 28", fill: "none" }, [
+      svgEl("circle", { cx: 12, cy: 12, r: 7.5, stroke: "#8E8E93", "stroke-width": 2.4 }),
+      svgEl("line", {
+        x1: fmt(17.5),
+        y1: fmt(17.5),
+        x2: fmt(23.5),
+        y2: fmt(23.5),
+        stroke: "#8E8E93",
+        "stroke-width": 2.4,
+        "stroke-linecap": "round"
+      })
+    ]);
+  }
+
+  // src/scenes/scene3-callback.ts
+  var START_GLOBAL = 385;
+  var DURATION_FRAMES = 90;
+  var DURATION_SEC = DURATION_FRAMES / FPS;
+  function appendSvgChildren(target, sourceSvg) {
+    while (sourceSvg.firstChild) {
+      target.appendChild(sourceSvg.firstChild);
+    }
+  }
+  function initScene3() {
+    const stage = document.getElementById("scene3-svg");
+    if (!stage)
+      return;
+    const defs = svgEl("defs");
+    const winShadow = svgEl("filter", { id: "s3-win-shadow", x: "-8%", y: "-8%", width: "116%", height: "120%" }, [
+      svgEl("feDropShadow", {
+        dx: "0",
+        dy: "14",
+        stdDeviation: "28",
+        "flood-color": "#0F172A",
+        "flood-opacity": "0.10"
+      })
+    ]);
+    const pillShadow = svgEl("filter", { id: "s3-pill-shadow", x: "-20%", y: "-30%", width: "140%", height: "180%" }, [
+      svgEl("feDropShadow", {
+        dx: "0",
+        dy: "8",
+        stdDeviation: "14",
+        "flood-color": "#0F172A",
+        "flood-opacity": "0.11"
+      })
+    ]);
+    const winClip = svgEl("clipPath", { id: "s3-win-clip" }, [
+      svgEl("rect", { x: 0, y: 0, width: 1626, height: 1100, rx: 30 })
+    ]);
+    const replyClipRect = svgEl("rect", { x: 0, y: 0, width: 400, height: 72, rx: 36 });
+    const replyClip = svgEl("clipPath", { id: "s3-reply-clip" }, [replyClipRect]);
+    defs.append(winShadow, pillShadow, winClip, replyClip);
+    stage.appendChild(defs);
+    const bgRect = svgEl("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: COLORS.bgLight });
+    stage.appendChild(bgRect);
+    const cameraGroup = svgEl("g", { id: "s3-camera" });
+    const titleGroup = svgEl("g", { id: "s3-title" });
+    const makeSpan = (text) => {
+      const sp = svgEl("tspan", { opacity: 0 });
+      sp.textContent = text;
+      return sp;
+    };
+    const titleLine = svgEl("text", {
+      x: 379,
+      y: 306,
+      fill: COLORS.black,
+      "font-family": "Inter, sans-serif",
+      "font-size": 98,
+      "font-weight": 560,
+      "letter-spacing": "-0.028em",
+      "text-anchor": "start"
+    });
+    const tPrep = makeSpan("Prepares your");
+    const tCall = makeSpan(" call");
+    const tBack = makeSpan("-back");
+    const tList = makeSpan(" list");
+    titleLine.append(tPrep, tCall, tBack, tList);
+    titleGroup.append(titleLine);
+    cameraGroup.appendChild(titleGroup);
+    const macWindow = svgEl("g", { id: "s3-macos-window", transform: "translate(145 482)" });
+    const winShadowRect = svgEl("rect", {
+      x: 0,
+      y: 0,
+      width: 1626,
+      height: 1100,
+      rx: 30,
+      fill: COLORS.white,
+      filter: "url(#s3-win-shadow)"
+    });
+    macWindow.appendChild(winShadowRect);
+    const winContent = svgEl("g", { "clip-path": "url(#s3-win-clip)" });
+    winContent.appendChild(svgEl("rect", { x: -400, y: -400, width: 2400, height: 1900, fill: COLORS.white }));
+    const sidebarGroup = svgEl("g", { id: "s3-sidebar" });
+    sidebarGroup.append(svgEl("rect", { x: 0, y: 0, width: 604, height: 1100, fill: COLORS.macSidebarBg }), svgEl("line", { x1: 604, y1: 0, x2: 604, y2: 1100, stroke: COLORS.macDivider, "stroke-width": 2 }));
+    sidebarGroup.append(svgEl("circle", { cx: 42.5, cy: 45.5, r: 14, fill: COLORS.macDotRed }), svgEl("circle", { cx: 92.5, cy: 45.5, r: 14, fill: COLORS.macDotYellow }), svgEl("circle", { cx: 142.5, cy: 45.5, r: 14, fill: COLORS.macDotGreen }));
+    sidebarGroup.append(svgEl("line", { x1: 554, y1: 33, x2: 554, y2: 59, stroke: "#6B7280", "stroke-width": 2.8, "stroke-linecap": "round" }), svgEl("line", { x1: 541, y1: 46, x2: 567, y2: 46, stroke: "#6B7280", "stroke-width": 2.8, "stroke-linecap": "round" }));
+    sidebarGroup.appendChild(svgEl("rect", { x: 25, y: 98, width: 556, height: 68, rx: 14, fill: COLORS.macSearchBg }));
+    const searchIconWrap = svgEl("g", { transform: "translate(44 118)" });
+    appendSvgChildren(searchIconWrap, createSearchIconSvg(28));
+    const searchPlaceholder = svgEl("text", {
+      x: 88,
+      y: 143,
+      fill: COLORS.macMutedText,
+      "font-family": "Inter, sans-serif",
+      "font-size": 29,
+      "font-weight": 430
+    });
+    searchPlaceholder.textContent = "Search";
+    sidebarGroup.append(searchIconWrap, searchPlaceholder);
+    sidebarGroup.appendChild(svgEl("rect", { x: 25, y: 184, width: 556, height: 118, rx: 20, fill: COLORS.macSelectedRow }));
+    const sideBot = new GrokBotRig(sidebarGroup, "s3-side-bot");
+    sideBot.update({
+      x: 86,
+      y: 244,
+      radius: 34,
+      yaw: 0.28,
+      pitch: 0.05,
+      eyeHeightScale: 0.92,
+      headphones: { visible: true, attached: true, wrapProgress: 1 }
+    });
+    const blueDropWrap = svgEl("g", { transform: "translate(46 323) scale(0.76)" });
+    appendSvgChildren(blueDropWrap, createBlueTeardropSvg(100));
+    sidebarGroup.appendChild(blueDropWrap);
+    const greenCloverWrap = svgEl("g", { transform: "translate(46 432) scale(0.76)" });
+    appendSvgChildren(greenCloverWrap, createGreenCloverSvg(100));
+    sidebarGroup.appendChild(greenCloverWrap);
+    const addSidebarRowText = (yTop, title, time, preview) => {
+      const tName = svgEl("text", {
+        x: 138,
+        y: yTop,
+        fill: COLORS.black,
+        "font-family": "Inter, sans-serif",
+        "font-size": 29,
+        "font-weight": 480,
+        "letter-spacing": "-0.02em"
+      });
+      tName.textContent = title;
+      const tTime = svgEl("text", {
+        x: 564,
+        y: yTop - 1,
+        fill: COLORS.macMutedText,
+        "font-family": "Inter, sans-serif",
+        "font-size": 24,
+        "font-weight": 430,
+        "text-anchor": "end"
+      });
+      tTime.textContent = time;
+      const tPrev = svgEl("text", {
+        x: 138,
+        y: yTop + 38,
+        fill: "#7D7F85",
+        "font-family": "Inter, sans-serif",
+        "font-size": 26,
+        "font-weight": 420,
+        "letter-spacing": "-0.015em"
+      });
+      tPrev.textContent = preview;
+      sidebarGroup.append(tName, tTime, tPrev);
+    };
+    addSidebarRowText(236, "Front Desk", "6:42 PM", "Marie called back about Thu...");
+    addSidebarRowText(355, "Personal Assistant", "6:15 PM", "Your car's due for its service n...");
+    addSidebarRowText(460, "Executive Assistant", "4:31 PM", "The accountant needs the Q3...");
+    winContent.appendChild(sidebarGroup);
+    const headerPill = svgEl("g", { id: "s3-header-pill", transform: "translate(984 22)" });
+    headerPill.appendChild(svgEl("rect", {
+      x: 0,
+      y: 0,
+      width: 256,
+      height: 82,
+      rx: 41,
+      fill: COLORS.white,
+      filter: "url(#s3-pill-shadow)"
+    }));
+    const pillBot = new GrokBotRig(headerPill, "s3-pill-bot");
+    pillBot.update({
+      x: 48,
+      y: 42,
+      radius: 22,
+      yaw: 0.3,
+      pitch: 0.05,
+      eyeHeightScale: 0.92,
+      headphones: { visible: true, attached: true, wrapProgress: 1 }
+    });
+    const pillTitle = svgEl("text", {
+      x: 88,
+      y: 51,
+      fill: COLORS.black,
+      "font-family": "Inter, sans-serif",
+      "font-size": 29,
+      "font-weight": 480,
+      "letter-spacing": "-0.02em"
+    });
+    pillTitle.textContent = "Front Desk";
+    headerPill.appendChild(pillTitle);
+    const timeHeader = svgEl("text", {
+      x: 1112,
+      y: 156,
+      fill: COLORS.macMutedText,
+      "font-family": "Inter, sans-serif",
+      "font-size": 25,
+      "font-weight": 440,
+      "text-anchor": "middle"
+    });
+    timeHeader.textContent = "9:41 AM";
+    winContent.append(headerPill, timeHeader);
+    const chatScrollGroup = svgEl("g", { id: "s3-chat-scroll" });
+    const makeGreyBubble = (id, y, w, h, lines) => {
+      const g = svgEl("g", { id, transform: `translate(631 ${y})` });
+      g.appendChild(svgEl("rect", { x: 0, y: 0, width: w, height: h, rx: 34, fill: COLORS.macBubbleGray }));
+      lines.forEach((line, idx) => {
+        const t = svgEl("text", {
+          x: 32,
+          y: 50 + idx * 41,
+          fill: COLORS.ink,
+          "font-family": "Inter, sans-serif",
+          "font-size": 30,
+          "font-weight": 440,
+          "letter-spacing": "-0.02em"
+        });
+        t.textContent = line;
+        g.appendChild(t);
+      });
+      return g;
+    };
+    const bub1 = makeGreyBubble("s3-bub1", 197, 660, 119, [
+      "14 missed calls today. Your callback list is",
+      "ready."
+    ]);
+    const bub2 = makeGreyBubble("s3-bub2", 331, 660, 78, [
+      "Want to start calling them back?"
+    ]);
+    const bub3 = makeGreyBubble("s3-bub3", 424, 642, 117, [
+      "Your Power Dialer session is ready. Want",
+      "to start calling?"
+    ]);
+    const bub4 = makeGreyBubble("s3-bub4", 674, 607, 110, [
+      "Open Allo and hit Start. I'll text the ones",
+      "you miss."
+    ]);
+    bub2.setAttribute("opacity", "0");
+    bub3.setAttribute("opacity", "0");
+    bub4.setAttribute("opacity", "0");
+    const replyRightX = 1523;
+    const replyYLocal = 563;
+    const replyGroup = svgEl("g", { id: "s3-black-reply", transform: `translate(0 ${replyYLocal})`, opacity: 0 });
+    const replyBg = svgEl("path", { fill: COLORS.black });
+    const replyTextWrap = svgEl("g", { "clip-path": "url(#s3-reply-clip)" });
+    const replyTxt = svgEl("text", {
+      x: replyRightX - 32,
+      y: 46,
+      fill: COLORS.white,
+      "font-family": "Inter, sans-serif",
+      "font-size": 29,
+      "font-weight": 440,
+      "letter-spacing": "-0.02em",
+      "text-anchor": "end"
+    });
+    replyTxt.textContent = "Let's go, I'll call them now.";
+    replyTextWrap.appendChild(replyTxt);
+    replyGroup.append(replyBg, replyTextWrap);
+    chatScrollGroup.append(bub1, bub2, bub3, replyGroup, bub4);
+    winContent.appendChild(chatScrollGroup);
+    macWindow.appendChild(winContent);
+    cameraGroup.appendChild(macWindow);
+    stage.appendChild(cameraGroup);
+    const easeWinGlide = cubicBezier(0.18, 0.88, 0.25, 1);
+    const easeZoomScale = cubicBezier(0.56, 0, 0.1, 1);
+    const easeZoomX = cubicBezier(0.56, 0, 0.08, 1);
+    const easeZoomY = cubicBezier(0.5, 0, 0.12, 1);
+    const easeReplyGrow = cubicBezier(0.16, 0.92, 0.24, 1);
+    const easeChatScroll = cubicBezier(0.36, 0, 0.2, 1);
+    const easeEndPush = cubicBezier(0.55, 0, 0.88, 0.45);
+    function renderFrame(localF) {
+      const f = START_GLOBAL + localF;
+      tPrep.setAttribute("opacity", f >= 385 ? "1" : "0");
+      tCall.setAttribute("opacity", f >= 387 ? "1" : "0");
+      tBack.setAttribute("opacity", f >= 389 ? "1" : "0");
+      tList.setAttribute("opacity", f >= 391 ? "1" : "0");
+      const titleDy = seg(f, 385, 416, 92, 0, easeWinGlide);
+      titleGroup.setAttribute("transform", `translate(0 ${fmt(titleDy)})`);
+      const winTopY = seg(f, 385, 416, 622, 482, easeWinGlide);
+      macWindow.setAttribute("transform", `translate(145 ${fmt(winTopY)})`);
+      const b2p = seg(f, 395, 401, 0, 1, ease.outCubic);
+      bub2.setAttribute("opacity", fmt(b2p));
+      bub2.setAttribute("transform", `translate(631 ${fmt(331 + (1 - b2p) * 26)})`);
+      const b3p = seg(f, 409, 416, 0, 1, ease.outCubic);
+      bub3.setAttribute("opacity", fmt(b3p));
+      bub3.setAttribute("transform", `translate(631 ${fmt(424 + (1 - b3p) * 26)})`);
+      const uZoomS = seg(f, 416, 440, 0, 1, easeZoomScale);
+      const uZoomX = seg(f, 415.5, 439, 0, 1, easeZoomX);
+      const uZoomY = seg(f, 418, 441.5, 0, 1, easeZoomY);
+      const baseScale = 1 / lerp(1, 1 / 1.6515, uZoomS);
+      const baseBub1X = lerp(776, 225, uZoomX);
+      const baseBub1Y = lerp(winTopY + 197, 177, uZoomY);
+      const uEnd = seg(f, 464, 474, 0, 1, easeEndPush);
+      const endMult = 1 / lerp(1, 1 / 1.076, uEnd);
+      const zoomScale = baseScale * endMult;
+      const baseCamX = baseBub1X - baseScale * 776;
+      const baseCamY = baseBub1Y - baseScale * (winTopY + 197);
+      const focusX = 960;
+      const focusY = 500;
+      const camX = focusX + (baseCamX - focusX) * endMult;
+      const camY = focusY + (baseCamY - focusY) * endMult;
+      cameraGroup.setAttribute("transform", `translate(${fmt(camX)} ${fmt(camY)}) scale(${fmt(zoomScale)})`);
+      if (f >= 425.5) {
+        const rw = seg(f, 425.5, 441, 105, 389, easeReplyGrow);
+        const rh = 71;
+        const rx0 = replyRightX - rw;
+        replyGroup.setAttribute("opacity", fmt(seg(f, 425.5, 426.5, 0, 1, ease.outQuad)));
+        replyBg.setAttribute("d", roundedRectPath(rx0, 0, rw, rh, 35.5, 35.5, 35.5, 35.5));
+        setAttrs(replyClipRect, { x: fmt(rx0), y: 0, width: fmt(rw), height: rh });
+        if (f < 427)
+          replyTxt.textContent = "Let's";
+        else if (f < 428.5)
+          replyTxt.textContent = "Let's go,";
+        else if (f < 430.5)
+          replyTxt.textContent = "Let's go, I'll";
+        else if (f < 432.5)
+          replyTxt.textContent = "Let's go, I'll call";
+        else if (f < 434.5)
+          replyTxt.textContent = "Let's go, I'll call them";
+        else
+          replyTxt.textContent = "Let's go, I'll call them now.";
+      } else {
+        replyGroup.setAttribute("opacity", "0");
+      }
+      const scrollLocalY = seg(f, 440.5, 465, 0, -82.5, easeChatScroll);
+      chatScrollGroup.setAttribute("transform", `translate(0 ${fmt(scrollLocalY)})`);
+      const sidebarOut = seg(f, 421, 425.2, 0, 1, ease.inOutQuad);
+      sidebarGroup.setAttribute("opacity", fmt(1 - sidebarOut));
+      sidebarGroup.setAttribute("transform", `translate(${fmt(-180 * sidebarOut)} 0)`);
+      winShadowRect.setAttribute("opacity", fmt(1 - sidebarOut));
+      const whiteFlood = seg(f, 423.5, 425.5, 0, 1, ease.outQuad);
+      bgRect.setAttribute("fill", whiteFlood > 0.5 ? COLORS.bgWhite : COLORS.bgLight);
+      const pillOut = seg(f, 424.5, 426, 0, 1, ease.inQuad);
+      headerPill.setAttribute("opacity", fmt(1 - pillOut));
+      headerPill.setAttribute("transform", `translate(984 ${fmt(22 - pillOut * 90)})`);
+      timeHeader.setAttribute("opacity", fmt(1 - seg(f, 426.2, 427.8, 0, 1, ease.inQuad)));
+      const b4p = seg(f, 447, 457, 0, 1, ease.inOutCubic);
+      bub4.setAttribute("opacity", fmt(b4p));
+      bub4.setAttribute("transform", `translate(631 ${fmt(674 + (1 - b4p) * 28)})`);
+    }
+    bindSceneTimeline("scene3-callback", DURATION_SEC, FPS, (localFrame) => {
+      renderFrame(localFrame);
+    });
+  }
+  initScene3();
+})();
+
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<template id="s2-template">
+  <div data-composition-id="s2" data-width="1920" data-height="1080" data-start="0" data-duration="2.3167">
+    <style>
+      [data-composition-id="s2"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="s2"] .tiles, [data-composition-id="s2"] .stage { position: absolute; inset: 0; }
+      [data-composition-id="s2"] .tile { position: absolute; width: 480px; height: 0; background: #faff09; }
+      [data-composition-id="s2"] .tile:nth-child(1) { left: 0; top: 0; }
+      [data-composition-id="s2"] .tile:nth-child(2) { left: 480px; bottom: 0; }
+      [data-composition-id="s2"] .tile:nth-child(3) { left: 960px; top: 0; }
+      [data-composition-id="s2"] .tile:nth-child(4) { left: 1440px; bottom: 0; }
+      [data-composition-id="s2"] .amt b { position: absolute; left: 0; top: 0; font: 600 746px/1 "Inter Tight", sans-serif; color: #0b97f6; white-space: pre; }
+      [data-composition-id="s2"] .chip { position: absolute; left: 0; top: 0; width: 344px; height: 120px; }
+      [data-composition-id="s2"] .pill { position: absolute; inset: 0; border-radius: 60px; opacity: 0;
+        background: linear-gradient(180deg, #74ffa0 0%, #a9ff62 55%, #d2ff36 100%);
+        display: flex; align-items: center; gap: 22px; padding-left: 26px;
+        font: 400 56px/1 "Lexend", sans-serif; letter-spacing: 0.01em; color: #05070a; }
+      [data-composition-id="s2"] .pill svg { width: 74px; height: 74px; flex: none; }
+      [data-composition-id="s2"] .ring { position: absolute; inset: -6px; border-radius: 70px; opacity: 0;
+        background: linear-gradient(180deg, #74ffa0, #d2ff36); filter: blur(18px); }
+      [data-composition-id="s2"] .cursor { position: absolute; left: 0; top: 0; width: 94px; height: 118px; visibility: hidden; }
+    </style>
+    <div class="tiles"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
+    <div class="stage">
+      <div class="amt"><b>$</b><b>3</b><b>4</b><b>7</b></div>
+      <!-- four shares; the portraits are flat original avatars, drop your own images into .pill svg if you have them -->
+      <div class="chip"><div class="ring"></div><div class="pill">
+        <svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="37" fill="#8fd3c4"/><circle cx="37" cy="30" r="13" fill="#f2c9a5"/><path d="M12 66c3-15 13-21 25-21s22 6 25 21a37 37 0 0 1-50 0z" fill="#f4f4f1"/><path d="M24 27c1-10 7-14 13-14s12 4 13 14c-4-5-8-6-13-6s-9 1-13 6z" fill="#2a211c"/></svg>
+        <span>$87.00</span></div></div>
+      <div class="chip"><div class="ring"></div><div class="pill">
+        <svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="37" fill="#d9d2c7"/><circle cx="37" cy="30" r="13" fill="#edc3a0"/><path d="M12 66c3-15 13-21 25-21s22 6 25 21a37 37 0 0 1-50 0z" fill="#3c4a63"/><path d="M23 29c0-11 6-16 14-16s14 5 14 16c-3-6-8-8-14-8s-11 2-14 8z" fill="#15120f"/></svg>
+        <span>$87.00</span></div></div>
+      <div class="chip"><div class="ring"></div><div class="pill">
+        <svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="37" fill="#cfd6dd"/><circle cx="37" cy="30" r="13" fill="#e8b792"/><path d="M12 66c3-15 13-21 25-21s22 6 25 21a37 37 0 0 1-50 0z" fill="#1f2a44"/><path d="M37 45l-6 4 6 12 6-12z" fill="#f4f4f1"/><path d="M24 28c1-10 6-15 13-15s12 5 13 15c-4-5-8-7-13-7s-9 2-13 7z" fill="#1c1714"/></svg>
+        <span>$87.00</span></div></div>
+      <div class="chip"><div class="ring"></div><div class="pill">
+        <svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="37" fill="#5cc3ea"/><circle cx="37" cy="30" r="13" fill="#eebf9c"/><path d="M12 66c3-15 13-21 25-21s22 6 25 21a37 37 0 0 1-50 0z" fill="#b9d7ee"/><path d="M23 28c1-11 7-15 14-15s13 4 14 15c-4-6-9-7-14-7s-10 1-14 7z" fill="#231b17"/></svg>
+        <span>$87.00</span></div></div>
+      <!-- pixel arrow, drawn on a 12x15 grid -->
+      <svg class="cursor" viewBox="0 0 12 15" shape-rendering="crispEdges">
+        <path d="M0 0v12h1v1h1v-1h1v-1h1v1h1v2h1v1h2v-1h-1v-2h-1v-2h4v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1z" fill="#05070a"/>
+        <path d="M1 2v9h1v-1h1v-1h2v2h1v2h1v-2h-1v-2h3v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1z" fill="#fff"/>
+      </svg>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s2"] = window.Film.s2();
+    </script>
+  </div>
+</template>

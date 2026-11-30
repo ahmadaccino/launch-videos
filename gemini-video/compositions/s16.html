@@ -1,0 +1,94 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #010402;
+      overflow: hidden;
+    }
+    #s16-vig {
+      background:
+        radial-gradient(ellipse 1250px 760px at 50% 44%, rgba(2, 12, 6, 0) 0%, rgba(3, 30, 14, 0.5) 46%, rgba(9, 100, 46, 0.9) 82%, rgba(14, 160, 74, 1) 100%),
+        linear-gradient(to top, rgba(12, 150, 62, 0.9), rgba(8, 80, 36, 0.4) 26%, transparent 50%);
+    }
+    #s16-btn {
+      position: absolute;
+      left: 957px;
+      top: 537px;
+      width: 0;
+      height: 0;
+    }
+    #s16-btn > div {
+      position: absolute;
+      left: -438px;
+      top: -151px;
+      width: 876px;
+      height: 302px;
+      border-radius: 96px;
+    }
+    #s16-btn-out {
+      border: 4px solid rgba(170, 220, 190, 0.24);
+      background: rgba(0, 0, 0, 0.3);
+    }
+    #s16-btn-fill {
+      background: linear-gradient(to bottom, #e6fff0, #a8f8cc 55%, #8af0b8);
+      box-shadow: inset 0 0 0 4px rgba(20, 120, 60, 0.35), 0 0 60px 10px rgba(60, 255, 150, 0.35);
+    }
+    #s16-btn-t {
+      font-family: "Inter", sans-serif;
+      font-weight: 500;
+      font-size: 135.2px;
+      line-height: 296px;
+      text-align: center;
+      white-space: nowrap;
+      color: #e4f6ea;
+    }
+    #s16-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080">
+    <div id="s16-stage" class="clip gv-fill" data-start="0" data-duration="1.08" data-track-index="1" data-layout-allow-overflow>
+      <div id="s16-vig" class="gv-fill"></div>
+      <div id="s16-stars" class="gv-fill"></div>
+      <div id="s16-band" class="gv-band"></div>
+      <div id="s16-btn">
+        <div id="s16-btn-out"></div>
+        <div id="s16-btn-fill"></div>
+        <div id="s16-btn-t">Use voice</div>
+      </div>
+      <div id="s16-cursor"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 2326, f = GV.clock(S);
+      const q = (s) => document.querySelector(s);
+      GV.stars(q("#s16-stars"), 83, 70, "#b8ffd8");
+      GV.keys(tl, "#s16-vig", "opacity", [[2326, 0.45], [2334, 0.75], [2342, 1]], f);
+
+      // the flood of light climbs behind the button (compositions/fx.html carries it on after the cut)
+      GV.lightBand(q("#s16-band"), "#e4ffd3", "#22f878", 520, "#0d9a45");
+      GV.keys(tl, "#s16-band", "y", [[2326, 2800], [2334, 2300], [2340, 1900], [2344, 1680], [2346, 1574], [2348, 1444], [2350, 1314], [2352, 1160], [2354, 1006], [2356, 574], [2358, 319]], f);
+
+      // the button settles in, takes the press, and is lost in the light
+      GV.keys(tl, "#s16-btn", "scale", [[2326, 0.877], [2328, 0.91], [2330, 0.936], [2332, 0.955], [2334, 0.97], [2336, 0.983], [2340, 1], [2344, 0.99], [2346, 0.955], [2348, 0.935], [2350, 0.96], [2352, 0.985], [2356, 1.02]], f);
+      GV.keys(tl, "#s16-btn-fill", "opacity", [[2326, 0], [2346, 0], [2347, 0.6], [2348, 1]], f);
+      GV.keys(tl, "#s16-btn-t", "color", [[2326, "#e4f6ea"], [2346, "#e4f6ea"], [2348, "#0c5a2c"], [2350, "#167a40"], [2352, "#5ad890"]], f);
+      GV.keys(tl, "#s16-btn", "opacity", [[2326, 1], [2351, 1], [2353, 0.6], [2355, 0.2], [2357, 0]], f);
+      GV.keys(tl, "#s16-btn", "filter", [[2326, "blur(0px)"], [2351, "blur(0px)"], [2354, "blur(6px)"], [2357, "blur(14px)"]], f);
+
+      // pointer: mint with a cyan edge, traced from its measured centre
+      q("#s16-cursor").innerHTML = GV.cursor("#a6f5d0", "#17a3e8");
+      GV.cursorKeys(tl, "#s16-cursor", [[2326, 1345, 1000, 1.86, 16], [2327, 1314, 975, 1.9], [2328, 1288, 953, 1.93], [2329, 1266, 933, 1.96], [2330, 1249, 914, 1.98], [2331, 1234, 897, 2.0], [2332, 1221, 882, 2.015], [2333, 1210, 869, 2.03], [2334, 1199, 857, 2.04], [2335, 1190, 847, 2.045], [2336, 1182, 837, 2.05], [2337, 1175, 829, 2.057], [2338, 1168, 822, 2.062], [2339, 1163, 815, 2.066], [2340, 1158, 810, 2.07], [2341, 1153, 805], [2342, 1149, 799], [2343, 1142, 791], [2344, 1134, 779], [2345, 1123, 763], [2346, 1108, 741], [2347, 1086, 708, 2.075], [2348, 1093, 709, 2.035], [2350, 1093, 712, 2.05], [2354, 1090, 716, 2.07]], f);
+      GV.keys(tl, "#s16-cursor", "opacity", [[2326, 1], [2348, 1], [2349, 0.75], [2350, 0.5], [2351, 0.25], [2352, 0.08], [2353, 0]], f);
+
+      window.__timelines["s16"] = tl;
+    })();
+  </script>
+</template>

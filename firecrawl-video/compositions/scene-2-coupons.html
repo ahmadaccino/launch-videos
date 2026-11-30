@@ -1,0 +1,498 @@
+<template>
+  <style>
+
+
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-450.woff2") format("woff2");
+  font-weight: 450;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "GeistMono";
+  src: url("assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "SuisseIntl", "Inter", sans-serif;
+}
+
+    #s2-bg {
+      position: absolute;
+      inset: 0;
+      background: #0a0a0a;
+    }
+    #s2-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #s2-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .s2-line-h-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 32px;
+      height: 1px;
+      background: #1d1d1d;
+    }
+    .s2-line-h-bot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 688px;
+      height: 1px;
+      background: #1d1d1d;
+    }
+    .s2-line-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 768px;
+      width: 1px;
+      background: #1d1d1d;
+    }
+    .s2-star-top {
+      position: absolute;
+      left: 759.5px;
+      top: 23.5px;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s2-star-bot {
+      position: absolute;
+      left: 759.5px;
+      top: 679.5px;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #s2-copy {
+      position: absolute;
+      left: 85px;
+      top: 263px;
+      font-family: "SuisseIntl", "Inter", sans-serif;
+      font-size: 98px;
+      font-weight: 500;
+      letter-spacing: -0.041em;
+      line-height: 0.99;
+      color: #ffffff;
+      will-change: transform;
+    }
+    .s2-line {
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+    #s2-w-3m {
+      color: #ea5221;
+      margin-right: 17px;
+      display: inline-block;
+    }
+    #s2-w-coupon {
+      display: inline-block;
+      opacity: 0;
+    }
+    #s2-w-codes {
+      display: inline-block;
+      opacity: 0;
+    }
+
+    #s2-wheel-viewport {
+      position: absolute;
+      left: 769px;
+      top: 33px;
+      width: 511px;
+      height: 654px;
+      overflow: hidden;
+      perspective: 720px;
+      perspective-origin: 50% 50.3%;
+      opacity: 0;
+    }
+    #s2-wheel-drum {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+    .s2-wheel-card {
+      position: absolute;
+      left: 54px;
+      top: 269px;
+      width: 402px;
+      height: 122px;
+      border-radius: 16px;
+      background: #1a1a1a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      backface-visibility: hidden;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .s2-store-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 13px;
+      background: #2b2b2b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s2-card-center {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .s2-store-name {
+      font-family: "SuisseIntl", "Inter", sans-serif;
+      font-size: 21px;
+      font-weight: 500;
+      color: #f4f4f4;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .s2-code-pill {
+      font-family: "GeistMono", "JetBrains Mono", monospace;
+      font-size: 16.5px;
+      font-weight: 400;
+      color: #d4d4d4;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 7px;
+      border: 1px dashed rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.03);
+      line-height: 1.25;
+    }
+    .s2-discount-pill {
+      font-family: "SuisseIntl", "Inter", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      color: #42b56c;
+      background: rgba(34, 197, 94, 0.13);
+      padding: 7px 13px;
+      border-radius: 999px;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-top: 23px;
+    }
+    #s2-wheel-mask {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        #0a0a0a 0%,
+        rgba(10, 10, 10, 0.35) 5%,
+        rgba(10, 10, 10, 0) 14%,
+        rgba(10, 10, 10, 0) 86%,
+        rgba(10, 10, 10, 0.35) 95%,
+        #0a0a0a 100%
+      );
+      z-index: 30;
+    }
+  
+  </style>
+  <div id="root" data-composition-id="scene-2-coupons" data-width="1280" data-height="720">
+
+    <div id="s2-bg" data-layout-ignore></div>
+    <div id="s2-stage" class="clip" data-start="0" data-duration="3.35" data-track-index="0">
+      <div id="s2-grid" data-layout-ignore>
+        <div class="s2-line-h-top"></div>
+        <div class="s2-line-h-bot"></div>
+        <div class="s2-line-v"></div>
+        <div class="s2-star-top"><svg width="18" height="18" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10.5 4C10.5 7.31371 7.81371 10 4.5 10H0.5V11H4.5C7.81371 11 10.5 13.6863 10.5 17V21H11.5V17C11.5 13.6863 14.1863 11 17.5 11H21.5V10H17.5C14.1863 10 11.5 7.31371 11.5 4V0H10.5V4Z" fill="#3a3a3a"/>
+</svg></div>
+        <div class="s2-star-bot"><svg width="18" height="18" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10.5 4C10.5 7.31371 7.81371 10 4.5 10H0.5V11H4.5C7.81371 11 10.5 13.6863 10.5 17V21H11.5V17C11.5 13.6863 14.1863 11 17.5 11H21.5V10H17.5C14.1863 10 11.5 7.31371 11.5 4V0H10.5V4Z" fill="#3a3a3a"/>
+</svg></div>
+      </div>
+
+      <div id="s2-copy">
+        <div class="s2-line">
+          <span id="s2-w-3m" data-var-text="s2Stat">3M+</span>
+          <span id="s2-w-coupon">coupon</span>
+        </div>
+        <div class="s2-line">
+          <span id="s2-w-codes">codes tracked</span>
+        </div>
+      </div>
+
+      <div id="s2-wheel-viewport" data-layout-allow-overflow>
+        <div id="s2-wheel-drum">
+        <div class="s2-wheel-card" id="s2-card-0" data-slot="0">
+          <div class="s2-store-icon"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#f5b82e" stroke-width="3.2" stroke-linecap="round">
+    <line x1="18" y1="4.5" x2="18" y2="11.5"/>
+    <line x1="18" y1="24.5" x2="18" y2="31.5"/>
+    <line x1="6.3" y1="11.25" x2="12.35" y2="14.75"/>
+    <line x1="23.65" y1="21.25" x2="29.7" y2="24.75"/>
+    <line x1="29.7" y1="11.25" x2="23.65" y2="14.75"/>
+    <line x1="12.35" y1="21.25" x2="6.3" y2="24.75"/>
+  </g>
+</svg></div>
+          <div class="s2-card-center">
+            <div class="s2-store-name">Walmart</div>
+            <div class="s2-code-pill">WPLUS20</div>
+          </div>
+          <div class="s2-discount-pill">$20 off</div>
+        </div>
+        <div class="s2-wheel-card" id="s2-card-1" data-slot="1">
+          <div class="s2-store-icon"><svg width="46" height="16" viewBox="0 0 88 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <text x="44" y="13" text-anchor="middle" fill="#e8e8e8" font-family="SuisseIntl, Inter, sans-serif" font-size="11.5" font-weight="500" letter-spacing="2.4">SEPHORA</text>
+</svg></div>
+          <div class="s2-card-center">
+            <div class="s2-store-name">Sephora</div>
+            <div class="s2-code-pill">YAYHOLIDAY</div>
+          </div>
+          <div class="s2-discount-pill">20% off</div>
+        </div>
+        <div class="s2-wheel-card" id="s2-card-2" data-slot="2">
+          <div class="s2-store-icon"><svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="18" cy="18" r="12.5" stroke="#e10a1a" stroke-width="4.5"/>
+  <circle cx="18" cy="18" r="4.5" fill="#e10a1a"/>
+</svg></div>
+          <div class="s2-card-center">
+            <div class="s2-store-name">Target</div>
+            <div class="s2-code-pill">SAVE10</div>
+          </div>
+          <div class="s2-discount-pill">$10 off</div>
+        </div>
+        <div class="s2-wheel-card" id="s2-card-3" data-slot="3">
+          <div class="s2-store-icon"><svg width="34" height="18" viewBox="0 0 64 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M15.8 20.6C10.2 22.8 5.4 21.8 3.6 18.5C1.9 15.3 3.4 9.7 8.4 3.5C6.1 8.8 6.4 13.1 9.6 14.7C11.9 15.8 15.6 15.4 20.4 14L61.2 2.4L15.8 20.6Z" fill="#ffffff"/>
+</svg></div>
+          <div class="s2-card-center">
+            <div class="s2-store-name">Nike</div>
+            <div class="s2-code-pill">BLACK25</div>
+          </div>
+          <div class="s2-discount-pill">25% off</div>
+        </div>
+        <div class="s2-wheel-card" id="s2-card-4" data-slot="4">
+          <div class="s2-store-icon"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <text x="20" y="25" text-anchor="middle" fill="#ffffff" font-family="SuisseIntl, Inter, sans-serif" font-size="24" font-weight="700">a</text>
+  <path d="M8.5 29.5 C15.2 33.8, 24.5 33.8, 30.8 29.5" stroke="#ff9900" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M27.8 28.2 L31.6 29.1 L29.8 32.5" stroke="#ff9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <div class="s2-card-center">
+            <div class="s2-store-name">Amazon</div>
+            <div class="s2-code-pill">AMZBF20</div>
+          </div>
+          <div class="s2-discount-pill">20% off</div>
+        </div>
+        <div class="s2-wheel-card" id="s2-card-5" data-slot="5">
+          <div class="s2-store-icon"><svg width="42" height="30" viewBox="0 0 56 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <text x="8" y="15.5" fill="#ffffff" font-family="SuisseIntl, Inter, sans-serif" font-size="13.5" font-weight="700" letter-spacing="-0.6">BEST</text>
+  <text x="10" y="28.5" fill="#ffffff" font-family="SuisseIntl, Inter, sans-serif" font-size="13.5" font-weight="700" letter-spacing="-0.6">BUY</text>
+  <path d="M39 22.5 L48.5 22.5 L51 25.5 L48.5 28.5 L39 28.5 Z" fill="#fff000"/>
+  <circle cx="41.5" cy="25.5" r="1" fill="#1f1f1f"/>
+</svg></div>
+          <div class="s2-card-center">
+            <div class="s2-store-name">Best Buy</div>
+            <div class="s2-code-pill">BBYBF50</div>
+          </div>
+          <div class="s2-discount-pill">$50 off</div>
+        </div>
+        </div>
+        <div id="s2-wheel-mask" data-layout-ignore></div>
+      </div>
+    </div>
+  
+  </div>
+  <script>
+(() => {
+  // src/lib/easings.ts
+  var FPS = 60;
+  function frameToSec(frame) {
+    return frame / FPS;
+  }
+  function clamp01(t) {
+    return t <= 0 ? 0 : t >= 1 ? 1 : t;
+  }
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+  function cubicBezier(x1, y1, x2, y2) {
+    const ax = 3 * x1 - 3 * x2 + 1;
+    const bx = 3 * x2 - 6 * x1;
+    const cx = 3 * x1;
+    const ay = 3 * y1 - 3 * y2 + 1;
+    const by = 3 * y2 - 6 * y1;
+    const cy = 3 * y1;
+    const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+    const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+    const sampleDerivX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0)
+        return 0;
+      if (t >= 1)
+        return 1;
+      let u = t;
+      for (let i = 0;i < 6; i++) {
+        const dx = sampleX(u) - t;
+        if (Math.abs(dx) < 0.0000001)
+          break;
+        const d = sampleDerivX(u);
+        if (Math.abs(d) < 0.000001)
+          break;
+        u -= dx / d;
+      }
+      if (u < 0 || u > 1 || Math.abs(sampleX(u) - t) > 0.00001) {
+        let lo = 0;
+        let hi = 1;
+        u = t;
+        for (let i = 0;i < 20; i++) {
+          const x = sampleX(u);
+          if (Math.abs(x - t) < 0.0000001)
+            break;
+          if (t > x)
+            lo = u;
+          else
+            hi = u;
+          u = 0.5 * (lo + hi);
+        }
+      }
+      return sampleY(u);
+    };
+  }
+  var EASE = {
+    linear: (t) => clamp01(t),
+    expoOut: (t) => t >= 1 ? 1 : t <= 0 ? 0 : 1 - Math.pow(2, -10 * t),
+    expoIn: (t) => t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, 10 * (t - 1)),
+    power2Out: (t) => 1 - Math.pow(1 - clamp01(t), 2),
+    power3Out: (t) => 1 - Math.pow(1 - clamp01(t), 3),
+    power4Out: (t) => 1 - Math.pow(1 - clamp01(t), 4),
+    power3In: (t) => Math.pow(clamp01(t), 3),
+    power4In: (t) => Math.pow(clamp01(t), 4),
+    power3InOut: (t) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    },
+    snappyOut: cubicBezier(0.16, 1, 0.3, 1),
+    quintOut: cubicBezier(0.22, 1, 0.36, 1),
+    sharpOut: cubicBezier(0.19, 1, 0.22, 1),
+    scrollInOut: cubicBezier(0.68, 0, 0.22, 1),
+    power2InOut: (t) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    },
+    exitWhipIn: cubicBezier(0.7, 0, 0.84, 0),
+    iconPop: cubicBezier(0.22, 1.08, 0.36, 1)
+  };
+
+  // src/scenes/scene2.runtime.ts
+  var CARD_COUNT = 6;
+  var CYLINDER_RADIUS = 300;
+  var SLOT_ANGLE_DEG = 24.8;
+  function wheelSlotAt(t) {
+    const u = clamp01(t / 3);
+    const eased = 1 - Math.pow(1 - u, 2.38);
+    return -0.78 + 5.78 * eased;
+  }
+  function initScene2() {
+    const copyEl = document.getElementById("s2-copy");
+    const viewportEl = document.getElementById("s2-wheel-viewport");
+    const cardEls = Array.from(document.querySelectorAll(".s2-wheel-card"));
+    const updateWheel = (t) => {
+      const fadeIn = EASE.power2Out(clamp01(t / frameToSec(34)));
+      viewportEl.style.opacity = String(fadeIn);
+      const activeSlot = wheelSlotAt(t);
+      for (let i = 0;i < cardEls.length; i++) {
+        const el = cardEls[i];
+        let diff = ((i - activeSlot) % CARD_COUNT + CARD_COUNT) % CARD_COUNT;
+        if (diff >= CARD_COUNT / 2)
+          diff -= CARD_COUNT;
+        const absD = Math.abs(diff);
+        const deg = diff * SLOT_ANGLE_DEG;
+        const rad = deg * Math.PI / 180;
+        const y = CYLINDER_RADIUS * Math.sin(rad);
+        const z = CYLINDER_RADIUS * (Math.cos(rad) - 1);
+        const scale = lerp(1, 0.87, clamp01(absD / 2.2));
+        const focus = clamp01(1 - absD / 0.85);
+        const opacity = absD < 0.01 ? 1 : absD < 1 ? lerp(1, 0.62, absD) : absD < 2 ? lerp(0.62, 0.36, absD - 1) : lerp(0.36, 0.14, clamp01(absD - 2));
+        el.style.transform = `translate3d(0px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateX(${(-deg).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.zIndex = String(Math.round(20 - absD * 5));
+        el.style.background = focus > 0.5 ? "#1f1f1f" : "#151515";
+        el.style.borderColor = `rgba(255, 255, 255, ${lerp(0.06, 0.22, focus).toFixed(3)})`;
+      }
+    };
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(copyEl, { x: 113 }, { x: 0, duration: frameToSec(54), ease: EASE.expoOut }, 0);
+    tl.fromTo("#s2-w-coupon", { opacity: 0 }, { opacity: 1, duration: frameToSec(3), ease: "none" }, frameToSec(21));
+    tl.fromTo("#s2-w-codes", { opacity: 0 }, { opacity: 1, duration: frameToSec(3), ease: "none" }, frameToSec(36));
+    const proxy = { t: 0 };
+    tl.fromTo(proxy, { t: 0 }, {
+      t: 3.35,
+      duration: 3.35,
+      ease: "none",
+      onUpdate: () => updateWheel(proxy.t)
+    }, 0);
+    updateWheel(0);
+    window.__timelines["scene-2-coupons"] = tl;
+    tl.seek(0);
+  }
+  initScene2();
+})();
+
+  </script>
+</template>

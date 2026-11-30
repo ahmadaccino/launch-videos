@@ -1,0 +1,653 @@
+<template>
+  <style>
+
+
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-450.woff2") format("woff2");
+  font-weight: 450;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "GeistMono";
+  src: url("assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "SuisseIntl", "Inter", sans-serif;
+}
+
+    #s1-bg {
+      position: absolute;
+      inset: 0;
+      background: #0a0a0a;
+    }
+    #s1-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #s1-headline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 125px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: #ffffff;
+      font-family: "SuisseIntl", "Inter", sans-serif;
+      font-size: 75px;
+      font-weight: 500;
+      letter-spacing: -0.048em;
+      line-height: 1.12;
+      will-change: transform;
+    }
+    .s1-line-1 {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.195em;
+      white-space: nowrap;
+    }
+    .s1-line-2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      white-space: nowrap;
+    }
+    .s1-word {
+      display: inline-block;
+      opacity: 0;
+    }
+    #s1-w-for {
+      margin-right: 17px;
+    }
+    #s1-w-agents {
+      margin-left: 22px;
+    }
+    #s1-icons-row {
+      display: inline-flex;
+      align-items: center;
+      height: 74px;
+    }
+    .s1-agent-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      position: relative;
+      opacity: 0;
+      flex-shrink: 0;
+    }
+    .s1-agent-icon + .s1-agent-icon {
+      margin-left: -6px;
+    }
+    #s1-icon-1 { z-index: 6; }
+    #s1-icon-2 { z-index: 5; }
+    #s1-icon-3 { z-index: 4; }
+    #s1-icon-4 { z-index: 3; }
+    #s1-icon-5 { z-index: 2; }
+    #s1-icon-6 { z-index: 1; }
+
+    #s1-carousel-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 340px;
+      bottom: 0;
+      overflow: hidden;
+      opacity: 0;
+    }
+    #s1-carousel-track {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1280px;
+      height: 380px;
+    }
+    .s1-card {
+      position: absolute;
+      bottom: 43px;
+      left: 0;
+      height: 172px;
+      border-radius: 14px;
+      background: #131313;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transform-origin: center bottom;
+      will-change: transform;
+    }
+    .s1-card-well {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      border-radius: 9px;
+      background: #1c1c1c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0;
+    }
+    .s1-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .s1-card-meta {
+      padding: 7px 3px 1px;
+      flex-shrink: 0;
+    }
+    .s1-card-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: #ededed;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .s1-card-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 3px;
+    }
+    .s1-card-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .s1-card-price {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #ffffff;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .s1-card-orig {
+      font-size: 10px;
+      font-weight: 400;
+      color: #6b6b6b;
+      text-decoration: line-through;
+      letter-spacing: -0.01em;
+    }
+    .s1-card-badge {
+      font-size: 9.5px;
+      font-weight: 500;
+      color: #4ade80;
+      background: rgba(34, 197, 94, 0.14);
+      padding: 2px 5.5px;
+      border-radius: 999px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .s1-card-hero .s1-card-well {
+      background: #272727;
+    }
+    #s1-carousel-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        #0a0a0a 0%,
+        rgba(10, 10, 10, 0.35) 3.5%,
+        rgba(10, 10, 10, 0) 9%,
+        rgba(10, 10, 10, 0) 91%,
+        rgba(10, 10, 10, 0.35) 96.5%,
+        #0a0a0a 100%
+      );
+      z-index: 20;
+    }
+  
+  </style>
+  <div id="root" data-composition-id="scene-1-intro" data-width="1280" data-height="720">
+
+    <div id="s1-bg" data-layout-ignore></div>
+    <div id="s1-stage" class="clip" data-start="0" data-duration="3.35" data-track-index="0">
+      <div id="s1-headline">
+        <div class="s1-line-1">
+          <span class="s1-word" id="s1-w-introducing" data-var-text="s1Word1">Introducing</span>
+          <span class="s1-word" id="s1-w-black">Black</span>
+          <span class="s1-word" id="s1-w-friday">Friday</span>
+          <span class="s1-word" id="s1-w-deals">deals</span>
+        </div>
+        <div class="s1-line-2">
+          <span class="s1-word" id="s1-w-for">for</span>
+          <span id="s1-icons-row">
+          <span class="s1-agent-icon" id="s1-icon-1" data-icon-idx="1"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#181818"/>
+</svg></span>
+          <span class="s1-agent-icon" id="s1-icon-2" data-icon-idx="2"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="#d35f42"/>
+  <g transform="translate(32,32)">
+    <path d="M-1.5 -21 L1.5 -21 L2.1 -4.8 L10.8 -18.5 L13.4 -16.9 L4.5 -3.6 L19.1 -11.4 L20.5 -8.8 L5.3 -1.7 L21.4 -1.4 L21.4 1.6 L5.2 1.8 L19.4 9.7 L17.9 12.2 L4.1 4.2 L12.8 18.2 L10.2 19.7 L1.9 5.2 L1.3 21.3 L-1.7 21.3 L-2.1 5.2 L-10.9 19.1 L-13.4 17.5 L-4.5 4.0 L-19.2 11.7 L-20.6 9.1 L-5.3 1.7 L-21.3 1.3 L-21.3 -1.7 L-5.3 -1.8 L-19.6 -9.7 L-18.1 -12.3 L-4.1 -4.1 L-12.9 -18.3 L-10.3 -19.8 L-1.9 -5.1 Z" fill="#ffffff"/>
+  </g>
+</svg></span>
+          <span class="s1-agent-icon" id="s1-icon-3" data-icon-idx="3"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="s1-i3-clip"><rect x="3" y="3" width="58" height="58" rx="13"/></clipPath>
+    <radialGradient id="s1-i3-sphere" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e8e8ea"/>
+      <stop offset="100%" stop-color="#9e9ea4"/>
+    </radialGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="#2a2a2d"/>
+  <g clip-path="url(#s1-i3-clip)">
+    <circle cx="24" cy="44" r="34" fill="url(#s1-i3-sphere)"/>
+    <rect x="20" y="25" width="9.5" height="19" rx="4.75" transform="rotate(-24 24.75 34.5)" fill="#1c1c1e"/>
+    <rect x="39" y="19" width="8" height="16.5" rx="4" transform="rotate(-24 43 27.25)" fill="#1c1c1e"/>
+  </g>
+</svg></span>
+          <span class="s1-agent-icon" id="s1-icon-4" data-icon-idx="4"><svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 31.5 C12.5 24, 17 19, 19.5 19.5 C21.8 20, 17.5 36.5, 16.2 44.5 C19.5 34.5, 25.5 21.5, 29.5 21.5 C32.5 21.5, 29.5 35.5, 28 43.5 C32 34.5, 38.5 22.5, 42.5 22.5 C45.8 22.5, 41.2 38.5, 43.5 42.5 C45.2 45.2, 50.5 41.2, 54 34.5" stroke="#4c74e6" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>
+          <span class="s1-agent-icon" id="s1-icon-5" data-icon-idx="5"><img src="assets/agent-icon-5.png" alt="agent" style="width:52px;height:52px;object-fit:contain;border-radius:10px;display:block;" /></span>
+          <span class="s1-agent-icon" id="s1-icon-6" data-icon-idx="6"><svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Antennae -->
+  <path d="M26 17 C24 12, 21 10, 18 10" stroke="#e54d58" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M38 17 C40 12, 43 10, 46 10" stroke="#e54d58" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Side claws -->
+  <ellipse cx="10.5" cy="33" rx="6.5" ry="5" fill="#e54d58"/>
+  <ellipse cx="53.5" cy="33" rx="6.5" ry="5" fill="#e54d58"/>
+  <!-- Legs -->
+  <rect x="24" y="49" width="4.5" height="8" rx="2.2" fill="#e54d58"/>
+  <rect x="35.5" y="49" width="4.5" height="8" rx="2.2" fill="#e54d58"/>
+  <!-- Main body -->
+  <circle cx="32" cy="33" r="19" fill="#e54d58"/>
+  <!-- Eyes -->
+  <circle cx="25.5" cy="27.5" r="3.4" fill="#181818"/>
+  <circle cx="38.5" cy="27.5" r="3.4" fill="#181818"/>
+  <circle cx="26.5" cy="26.5" r="1.1" fill="#a3e635"/>
+  <circle cx="39.5" cy="26.5" r="1.1" fill="#a3e635"/>
+</svg></span>
+          </span>
+          <span class="s1-word" id="s1-w-agents">agents</span>
+        </div>
+      </div>
+
+      <div id="s1-carousel-wrap" data-layout-allow-overflow>
+        <div id="s1-carousel-track">
+      <div class="s1-card" id="s1-card-0" data-card-index="0" data-base-width="217" data-is-hero="0">
+        <div class="s1-card-well">
+          <img class="s1-card-img" src="assets/products/rayban.png" alt="Ray-Ban Meta Wayfarer" />
+        </div>
+        <div class="s1-card-meta">
+          <div class="s1-card-name">Ray-Ban Meta Wayfarer</div>
+          <div class="s1-card-price-row">
+            <div class="s1-card-prices">
+              <span class="s1-card-price">$284</span>
+              <span class="s1-card-orig">$379</span>
+            </div>
+            <span class="s1-card-badge">-25%</span>
+          </div>
+        </div>
+      </div>
+      <div class="s1-card" id="s1-card-1" data-card-index="1" data-base-width="142" data-is-hero="0">
+        <div class="s1-card-well">
+          <img class="s1-card-img" src="assets/products/kitchenaid.png" alt="KitchenAid Artisan" />
+        </div>
+        <div class="s1-card-meta">
+          <div class="s1-card-name">KitchenAid Artisan</div>
+          <div class="s1-card-price-row">
+            <div class="s1-card-prices">
+              <span class="s1-card-price">$299.99</span>
+              <span class="s1-card-orig">$449.99</span>
+            </div>
+            <span class="s1-card-badge">-33%</span>
+          </div>
+        </div>
+      </div>
+      <div class="s1-card" id="s1-card-2" data-card-index="2" data-base-width="142" data-is-hero="0">
+        <div class="s1-card-well">
+          <img class="s1-card-img" src="assets/products/lecreuset.png" alt="Le Creuset Dutch Oven" />
+        </div>
+        <div class="s1-card-meta">
+          <div class="s1-card-name">Le Creuset Dutch Oven</div>
+          <div class="s1-card-price-row">
+            <div class="s1-card-prices">
+              <span class="s1-card-price">$299.95</span>
+              <span class="s1-card-orig">$460</span>
+            </div>
+            <span class="s1-card-badge">-35%</span>
+          </div>
+        </div>
+      </div>
+      <div class="s1-card" id="s1-card-3" data-card-index="3" data-base-width="142" data-is-hero="0">
+        <div class="s1-card-well">
+          <img class="s1-card-img" src="assets/products/stanley.png" alt="Stanley Quencher" />
+        </div>
+        <div class="s1-card-meta">
+          <div class="s1-card-name">Stanley Quencher</div>
+          <div class="s1-card-price-row">
+            <div class="s1-card-prices">
+              <span class="s1-card-price">$31.50</span>
+              <span class="s1-card-orig">$45</span>
+            </div>
+            <span class="s1-card-badge">-30%</span>
+          </div>
+        </div>
+      </div>
+      <div class="s1-card" id="s1-card-4" data-card-index="4" data-base-width="220" data-is-hero="0">
+        <div class="s1-card-well">
+          <img class="s1-card-img" src="assets/products/switch2.png" alt="Nintendo Switch 2" />
+        </div>
+        <div class="s1-card-meta">
+          <div class="s1-card-name">Nintendo Switch 2</div>
+          <div class="s1-card-price-row">
+            <div class="s1-card-prices">
+              <span class="s1-card-price">$399.99</span>
+              <span class="s1-card-orig">$449.99</span>
+            </div>
+            <span class="s1-card-badge">-11%</span>
+          </div>
+        </div>
+      </div>
+      <div class="s1-card s1-card-hero" id="s1-card-5" data-card-index="5" data-base-width="158" data-is-hero="1">
+        <div class="s1-card-well">
+          <img class="s1-card-img" src="assets/products/airpodsmax.png" alt="AirPods Max" />
+        </div>
+        <div class="s1-card-meta">
+          <div class="s1-card-name">AirPods Max</div>
+          <div class="s1-card-price-row">
+            <div class="s1-card-prices">
+              <span class="s1-card-price">$429</span>
+              <span class="s1-card-orig">$549</span>
+            </div>
+            <span class="s1-card-badge">-22%</span>
+          </div>
+        </div>
+      </div>
+      <div class="s1-card" id="s1-card-6" data-card-index="6" data-base-width="164" data-is-hero="0">
+        <div class="s1-card-well">
+          <img class="s1-card-img" src="assets/products/airpodspro.png" alt="AirPods Pro 3" />
+        </div>
+        <div class="s1-card-meta">
+          <div class="s1-card-name">AirPods Pro 3</div>
+          <div class="s1-card-price-row">
+            <div class="s1-card-prices">
+              <span class="s1-card-price">$199</span>
+              <span class="s1-card-orig">$249</span>
+            </div>
+            <span class="s1-card-badge">-20%</span>
+          </div>
+        </div>
+      </div>
+      <div class="s1-card" id="s1-card-7" data-card-index="7" data-base-width="217" data-is-hero="0">
+        <div class="s1-card-well">
+          <img class="s1-card-img" src="assets/products/rayban.png" alt="Ray-Ban Meta Wayfarer" />
+        </div>
+        <div class="s1-card-meta">
+          <div class="s1-card-name">Ray-Ban Meta Wayfarer</div>
+          <div class="s1-card-price-row">
+            <div class="s1-card-prices">
+              <span class="s1-card-price">$284</span>
+              <span class="s1-card-orig">$379</span>
+            </div>
+            <span class="s1-card-badge">-25%</span>
+          </div>
+        </div>
+      </div>
+      <div class="s1-card" id="s1-card-8" data-card-index="8" data-base-width="142" data-is-hero="0">
+        <div class="s1-card-well">
+          <img class="s1-card-img" src="assets/products/kitchenaid.png" alt="KitchenAid Artisan" />
+        </div>
+        <div class="s1-card-meta">
+          <div class="s1-card-name">KitchenAid Artisan</div>
+          <div class="s1-card-price-row">
+            <div class="s1-card-prices">
+              <span class="s1-card-price">$299.99</span>
+              <span class="s1-card-orig">$449.99</span>
+            </div>
+            <span class="s1-card-badge">-33%</span>
+          </div>
+        </div>
+      </div>
+        </div>
+        <div id="s1-carousel-vignette" data-layout-ignore></div>
+      </div>
+    </div>
+  
+  </div>
+  <script>
+(() => {
+  // src/lib/easings.ts
+  var FPS = 60;
+  function frameToSec(frame) {
+    return frame / FPS;
+  }
+  function clamp01(t) {
+    return t <= 0 ? 0 : t >= 1 ? 1 : t;
+  }
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+  function cubicBezier(x1, y1, x2, y2) {
+    const ax = 3 * x1 - 3 * x2 + 1;
+    const bx = 3 * x2 - 6 * x1;
+    const cx = 3 * x1;
+    const ay = 3 * y1 - 3 * y2 + 1;
+    const by = 3 * y2 - 6 * y1;
+    const cy = 3 * y1;
+    const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+    const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+    const sampleDerivX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0)
+        return 0;
+      if (t >= 1)
+        return 1;
+      let u = t;
+      for (let i = 0;i < 6; i++) {
+        const dx = sampleX(u) - t;
+        if (Math.abs(dx) < 0.0000001)
+          break;
+        const d = sampleDerivX(u);
+        if (Math.abs(d) < 0.000001)
+          break;
+        u -= dx / d;
+      }
+      if (u < 0 || u > 1 || Math.abs(sampleX(u) - t) > 0.00001) {
+        let lo = 0;
+        let hi = 1;
+        u = t;
+        for (let i = 0;i < 20; i++) {
+          const x = sampleX(u);
+          if (Math.abs(x - t) < 0.0000001)
+            break;
+          if (t > x)
+            lo = u;
+          else
+            hi = u;
+          u = 0.5 * (lo + hi);
+        }
+      }
+      return sampleY(u);
+    };
+  }
+  var EASE = {
+    linear: (t) => clamp01(t),
+    expoOut: (t) => t >= 1 ? 1 : t <= 0 ? 0 : 1 - Math.pow(2, -10 * t),
+    expoIn: (t) => t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, 10 * (t - 1)),
+    power2Out: (t) => 1 - Math.pow(1 - clamp01(t), 2),
+    power3Out: (t) => 1 - Math.pow(1 - clamp01(t), 3),
+    power4Out: (t) => 1 - Math.pow(1 - clamp01(t), 4),
+    power3In: (t) => Math.pow(clamp01(t), 3),
+    power4In: (t) => Math.pow(clamp01(t), 4),
+    power3InOut: (t) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    },
+    snappyOut: cubicBezier(0.16, 1, 0.3, 1),
+    quintOut: cubicBezier(0.22, 1, 0.36, 1),
+    sharpOut: cubicBezier(0.19, 1, 0.22, 1),
+    scrollInOut: cubicBezier(0.68, 0, 0.22, 1),
+    power2InOut: (t) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    },
+    exitWhipIn: cubicBezier(0.7, 0, 0.84, 0),
+    iconPop: cubicBezier(0.22, 1.08, 0.36, 1)
+  };
+
+  // src/scenes/scene1.runtime.ts
+  var CARD_GAP = 11;
+  var HERO_INDEX = 5;
+  var HERO_BASE_WIDTH = 158;
+  var HERO_EXPANDED_WIDTH = 210;
+  var BASE_HEIGHT = 172;
+  var HERO_EXPANDED_HEIGHT = 306;
+  function initScene1() {
+    const headline = document.getElementById("s1-headline");
+    const carouselWrap = document.getElementById("s1-carousel-wrap");
+    const cardEls = Array.from(document.querySelectorAll(".s1-card"));
+    const baseWidths = cardEls.map((el) => Number(el.dataset.baseWidth || "150"));
+    const heroEl = cardEls[HERO_INDEX];
+    const heroNameEl = heroEl.querySelector(".s1-card-name");
+    const heroPriceEl = heroEl.querySelector(".s1-card-price");
+    const heroOrigEl = heroEl.querySelector(".s1-card-orig");
+    const heroBadgeEl = heroEl.querySelector(".s1-card-badge");
+    const heroMetaEl = heroEl.querySelector(".s1-card-meta");
+    const updateCarousel = (t) => {
+      const fadeP = clamp01((t - frameToSec(22)) / frameToSec(36));
+      const fadeEased = EASE.power2Out(fadeP);
+      carouselWrap.style.opacity = String(fadeEased);
+      const heroP = EASE.power3Out(clamp01((t - frameToSec(80)) / frameToSec(65)));
+      const scrollP = EASE.power3Out(clamp01((t - frameToSec(14)) / frameToSec(155)));
+      const heroCenterX = lerp(1240, 641.5, scrollP);
+      const widths = baseWidths.map((bw, idx) => idx === HERO_INDEX ? lerp(HERO_BASE_WIDTH, HERO_EXPANDED_WIDTH, heroP) : bw);
+      const xs = new Array(cardEls.length).fill(0);
+      xs[HERO_INDEX] = heroCenterX - widths[HERO_INDEX] / 2;
+      for (let i = HERO_INDEX - 1;i >= 0; i--) {
+        xs[i] = xs[i + 1] - CARD_GAP - widths[i];
+      }
+      for (let i = HERO_INDEX + 1;i < cardEls.length; i++) {
+        xs[i] = xs[i - 1] + widths[i - 1] + CARD_GAP;
+      }
+      const revealRadius = lerp(90, 900, fadeEased);
+      for (let i = 0;i < cardEls.length; i++) {
+        const el = cardEls[i];
+        const w = widths[i];
+        const cx = xs[i] + w / 2;
+        const dist = Math.abs(cx - 640);
+        const cardReveal = fadeP >= 1 ? 1 : clamp01(1 - Math.max(0, dist - revealRadius * 0.55) / (revealRadius * 0.65));
+        if (i === HERO_INDEX) {
+          const h = lerp(BASE_HEIGHT, HERO_EXPANDED_HEIGHT, heroP);
+          el.style.width = `${w.toFixed(2)}px`;
+          el.style.height = `${h.toFixed(2)}px`;
+          el.style.transform = `translate3d(${xs[i].toFixed(2)}px, 0px, 0)`;
+          el.style.zIndex = "10";
+          el.style.opacity = String(cardReveal);
+          el.style.background = heroP > 0.05 ? "#1b1b1b" : "#141414";
+          el.style.borderColor = heroP > 0.05 ? `rgba(255,255,255,${lerp(0.08, 0.16, heroP).toFixed(3)})` : "#222222";
+          el.style.padding = `${lerp(8, 10, heroP).toFixed(2)}px`;
+          heroMetaEl.style.padding = `${lerp(7, 11, heroP).toFixed(2)}px ${lerp(3, 5, heroP).toFixed(2)}px ${lerp(1, 4, heroP).toFixed(2)}px`;
+          heroNameEl.style.fontSize = `${lerp(11, 15.5, heroP).toFixed(2)}px`;
+          heroPriceEl.style.fontSize = `${lerp(15.5, 25, heroP).toFixed(2)}px`;
+          heroOrigEl.style.fontSize = `${lerp(10, 12.5, heroP).toFixed(2)}px`;
+          heroBadgeEl.style.fontSize = `${lerp(9.5, 11.5, heroP).toFixed(2)}px`;
+          heroBadgeEl.style.padding = `${lerp(2, 3.5, heroP).toFixed(1)}px ${lerp(5.5, 8, heroP).toFixed(1)}px`;
+        } else {
+          const passWeight = Math.exp(-(dist * dist) / (2 * 115 * 115)) * (1 - heroP * 0.95);
+          const h = BASE_HEIGHT + passWeight * 28;
+          const scale = 1 + passWeight * 0.05;
+          el.style.width = `${w.toFixed(2)}px`;
+          el.style.height = `${h.toFixed(2)}px`;
+          el.style.transform = `translate3d(${xs[i].toFixed(2)}px, 0px, 0) scale(${scale.toFixed(4)})`;
+          el.style.zIndex = passWeight > 0.3 ? "6" : "2";
+          el.style.opacity = String(cardReveal);
+          el.style.borderColor = `rgba(255,255,255,${lerp(0.07, 0.14, passWeight).toFixed(3)})`;
+        }
+      }
+    };
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(headline, { y: 72 }, { y: 0, duration: frameToSec(41), ease: EASE.expoOut }, frameToSec(9));
+    const wordStarts = [
+      ["#s1-w-introducing", 9],
+      ["#s1-w-black", 18],
+      ["#s1-w-friday", 27],
+      ["#s1-w-deals", 37],
+      ["#s1-w-for", 47],
+      ["#s1-w-agents", 70]
+    ];
+    for (const [sel, f] of wordStarts) {
+      tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: frameToSec(8), ease: EASE.snappyOut }, frameToSec(f));
+    }
+    const iconStartFrames = [49, 52, 56, 59, 62, 65];
+    for (let idx = 1;idx <= 6; idx++) {
+      const startFrame = iconStartFrames[idx - 1];
+      tl.fromTo(`#s1-icon-${idx}`, { opacity: 0, scale: 0.84, y: 6 }, { opacity: 1, scale: 1, y: 0, duration: frameToSec(19), ease: EASE.power2Out }, frameToSec(startFrame));
+    }
+    tl.to(headline, { y: -36, duration: frameToSec(9), ease: EASE.power4In }, frameToSec(192));
+    const proxy = { t: 0 };
+    tl.fromTo(proxy, { t: 0 }, {
+      t: 3.35,
+      duration: 3.35,
+      ease: "none",
+      onUpdate: () => updateCarousel(proxy.t)
+    }, 0);
+    updateCarousel(0);
+    window.__timelines["scene-1-intro"] = tl;
+    tl.seek(0);
+  }
+  initScene1();
+})();
+
+  </script>
+</template>

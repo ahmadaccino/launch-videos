@@ -1,0 +1,190 @@
+<!-- 0.000s - 3.200s (frames 0-192)  "Building is fun."  ->  "But deploying [stack] your code?" -->
+<template id="a-hook-template">
+  <div data-composition-id="a-hook" data-width="1920" data-height="1080">
+    <div class="scene paper">
+      <canvas class="speckle" width="1920" height="1080"></canvas>
+
+      <div class="l1">
+        <div class="txt w-building">Building</div>
+        <div class="txt w-is">is</div>
+        <div class="txt w-fun">fun.</div>
+      </div>
+      <div class="dots"></div>
+      <div class="abs cursor"></div>
+
+      <div class="abs l2">
+        <div class="txt w-but">But</div>
+        <div class="txt w-deploying">deploying</div>
+        <div class="abs icon"></div>
+        <div class="txt w-code">code?</div>
+        <div class="txt w-your">your</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="a-hook"] .l1 .txt { font-size: 86px; letter-spacing: -1.6px; color: #595959; }
+      [data-composition-id="a-hook"] .w-building .ch { transform-origin: 0 0; }
+      [data-composition-id="a-hook"] .dot { position: absolute; left: 0; top: 0; opacity: 0; }
+      [data-composition-id="a-hook"] .cursor { width: 63px; height: 76px; opacity: 0; transform-origin: 50% 0; }
+      [data-composition-id="a-hook"] .l2 { width: 1920px; height: 1080px; transform-origin: 937px 545px; }
+      [data-composition-id="a-hook"] .l2 .txt { font-size: 80px; letter-spacing: -0.03em; color: #383838; opacity: 0; }
+      [data-composition-id="a-hook"] .icon { left: 824.7px; top: 415.2px; width: 315px; height: 286.4px; opacity: 0; }
+      [data-composition-id="a-hook"] .icon svg { width: 100%; height: 100%; display: block; }
+    </style>
+
+    <script>
+      (() => {
+        const { F, bez, track } = Kit;
+        const root = document.querySelector('[data-composition-id="a-hook"]');
+        const $ = (s) => root.querySelector(s);
+        const scene = $(".scene");
+
+        document.fonts.load('400 86px "Inter"', "Building is fun. But deploying your code?").then(() => {
+          const tl = gsap.timeline({ paused: true });
+          Kit.speckle(tl, $(".speckle"), { duration: F(192), seed: 11 });
+
+          /* ---------- "Building": letters jump between measured spots, then snap into a line ---------- */
+          const wB = $(".w-building"), wIs = $(".w-is"), wFun = $(".w-fun");
+          Kit.at(wB, 709, 562); Kit.at(wIs, 1042, 562); Kit.at(wFun, 1124, 562);
+          const letters = Kit.chars(wB);
+          // [frame, inkLeft, inkTop, scale, "l" = glide from previous key, otherwise jump]
+          const scatter = [
+            [[0, 481, 330, 2.15], [4, 620, 330, 2.15], [10, 622, 514, 2.14], [19, 631, 514, 2.1, "l"], [20, 708, 454, 1.25], [24, 717, 456, 1.21, "l"], [26, 726, 458, 1.17, "l"], [27, 734, 459, 1.14, "l"]],
+            [[6, 632, 62, 2.11], [10, 816, 64, 2.11], [14, 817, 198, 2.09], [19, 820, 203, 2.06, "l"], [20, 843, 458, 1.25], [24, 847, 460, 1.21, "l"], [26, 852, 462, 1.17, "l"], [27, 856, 464, 1.13, "l"]],
+            [[6, 933, 775, 2.17], [10, 930, 644, 2.17], [14, 821, 643, 2.15], [19, 824, 641, 2.11, "l"], [20, 900, 617, 1.25], [24, 903, 613, 1.22, "l"], [26, 922, 501, 1.19], [27, 924, 501, 1.16, "l"]],
+            [[6, 1542, 146, 2.14], [10, 1322, 147, 2.14], [14, 1180, 150, 2.12], [19, 1177, 157, 2.08, "l"], [20, 1118, 417, 1.25], [24, 1113, 420, 1.22, "l"], [26, 1109, 423, 1.17, "l"], [27, 1104, 426, 1.14, "l"]],
+            [[14, 1242, 756, 1.28], [15, 1223, 755, 1.28, "l"], [16, 1177, 754, 1.27, "l"], [17, 1118, 752, 1.27, "l"], [18, 1059, 750, 1.27, "l"], [19, 1014, 748, 1.27, "l"], [20, 996, 747, 1.25, "l"], [21, 996, 716, 1.25, "l"], [22, 995, 651, 1.23, "l"], [23, 994, 587, 1.22, "l"], [24, 994, 557, 1.22, "l"], [26, 991, 556, 1.17, "l"], [27, 987, 554, 1.13, "l"]],
+            [[20, 1263, 397, 1.27], [24, 1254, 401, 1.23, "l"], [26, 1245, 405, 1.19, "l"], [27, 1236, 408, 1.16, "l"]],
+            [[20, 1118, 694, 1.28], [24, 1113, 688, 1.23, "l"], [26, 1109, 682, 1.19, "l"], [27, 1105, 677, 1.15, "l"]],
+            [[20, 1222, 603, 1.28], [24, 1214, 600, 1.23, "l"], [26, 1164, 497, 1.18], [27, 1158, 497, 1.15, "l"]],
+          ];
+          const GAP = 22.7; // extra px between letters when the line first snaps together
+          letters.forEach((el, i) => {
+            const p = Kit.pos(el, scene), k = Kit.ink(el);
+            const at = ([, X, Y, s]) => ({ x: X - (p.x + s * k.dx), y: Y - (p.y + s * k.dy), scale: s });
+            const keys = scatter[i];
+            gsap.set(el, { opacity: 0 });
+            keys.forEach((key, n) => {
+              if (key[4] === "l") tl.to(el, { ...at(key), duration: F(key[0] - keys[n - 1][0]), ease: "none" }, F(keys[n - 1][0]));
+              else Kit.setAt(tl, el, { ...at(key), opacity: 1 }, key[0]);
+            });
+            tl.set(el, { x: (i - 3.5) * GAP, y: 0, scale: 1, opacity: 1 }, F(28));
+            tl.to(el, { x: 0, duration: F(31), ease: "expo.out" }, F(28));
+          });
+          gsap.set(wB, { x: 0, transformOrigin: "50% 60%" });
+          tl.set(wB, { x: 99.5 }, F(28));
+          track(tl, wB, "scale", [[28, 1.22], [29, 1.08], [30, 1.03], [31, 1.015], [32, 1]]);
+          track(tl, wB, "opacity", [[28, 0.78], [29, 0.72], [30, 0.94], [31, 1]]);
+          track(tl, wB, "filter", [[28, "blur(1.5px)"], [29, "blur(3px)"], [30, "blur(0.6px)"], [31, "blur(0px)"]]);
+          tl.to(wB, { x: 0, duration: F(21), ease: bez(0.062, 0.675, 0.138, 0.925) }, F(37));
+          track(tl, wB, "filter", [[37, "blur(0px)"], [38, "blur(7px)"], [40, "blur(0px)"]]);
+
+          /* "is" and "fun." slide in from the right, 4 frames apart */
+          const slide = bez(0.2, 0.888, 0, 0.925);
+          [[wIs, 38], [wFun, 42]].forEach(([el, f]) => {
+            gsap.set(el, { opacity: 0 });
+            tl.fromTo(el, { x: 220 }, { x: 0, duration: F(17), ease: slide }, F(f));
+            track(tl, el, "opacity", [[f, 0], [f + 1, 0.5], [f + 2, 1]]);
+            track(tl, el, "filter", [[f, "blur(10px)"], [f + 2, "blur(2px)"], [f + 3, "blur(0px)"]]);
+          });
+
+          /* the line parts to make room: "Building" drifts left, "is fun." right, then both blur away */
+          tl.to(wB, { x: -70, duration: F(38), ease: "expo.in" }, F(70));
+          tl.to([wIs, wFun], { x: 38, duration: F(38), ease: "expo.in" }, F(70));
+          [wB, wIs, wFun].forEach((el) => {
+            track(tl, el, "filter", [[98, "blur(0px)"], [102, "blur(2px)"], [104, "blur(4px)"], [107, "blur(7px)"]]);
+            track(tl, el, "opacity", [[106, 1], [107, 0.85], [108, 0]]);
+          });
+
+          /* ---------- dots: [frame, cx, cy, size, "l"?] ... then the frame they vanish ---------- */
+          const dots = [
+            ["#d22c2c", 1, [[0, 504, 770, 28]], 6],
+            ["#e16f35", 0, [[0, 966, 224, 19]], 6],
+            ["#eb9902", 0, [[0, 1306, 724, 36]], 6],
+            ["#21a449", 1, [[4, 1256, 902, 20], [10, 1130, 900, 20], [14, 1130, 897, 19], [19, 1128, 892, 19, "l"]], 20],
+            ["#222dd3", 0, [[6, 863, 312, 22], [10, 864, 418, 21], [14, 962, 418, 21], [20, 772, 420, 21], [24, 780, 424, 20, "l"], [26, 786, 426, 19, "l"], [27, 792, 430, 19, "l"]], 28],
+            ["#108da6", 0, [[6, 1568, 576, 23], [10, 1496, 630, 23]], 14],
+            ["#aa1fd0", 0, [[10, 1439, 542, 30], [14, 441, 542, 30], [19, 448, 541, 30, "l"], [20, 1520, 541, 29], [24, 1502, 540, 29, "l"], [26, 1484, 539, 28, "l"], [27, 1468, 538, 27, "l"]], 28],
+            ["#2c2c2c", 1, [[14, 511, 767, 28], [19, 518, 763, 28, "l"], [20, 522, 630, 27], [24, 538, 627, 26, "l"], [26, 553, 623, 26, "l"], [27, 566, 620, 25, "l"]], 28],
+            ["#e0510a", 1, [[20, 1126, 818, 19], [24, 1121, 807, 18, "l"], [26, 1116, 797, 18, "l"], [27, 1112, 788, 17, "l"]], 28],
+            ["#23dd02", 1, [[20, 1384, 644, 23], [24, 1372, 640, 23, "l"], [26, 1358, 635, 23, "l"], [27, 1346, 632, 21, "l"]], 28],
+            // four corners pop in around the word, then slide outwards
+            ["#cd4780", 0, [[30, 655, 380, 26], [31, 688, 396, 24, "l"], [32, 702, 402, 22, "l"], [33, 709, 406, 22, "l"], [34, 714, 409, 21, "l"], [35, 718, 410, 21, "l"], [36, 720, 412, 21, "l"], [37, 722, 413, 21, "l"], [40, 727, 415, 20, "l"], [43, 730, 416, 20, "l"], [47, 729, 417, 20, "l"], [48, 728, 417, 20, "l"], [49, 725, 417, 20, "l"], [50, 720, 417, 20, "l"], [51, 708, 417, 20, "l"], [52, 696, 417, 20, "l"], [53, 691, 417, 20, "l"], [54, 687, 417, 20, "l"], [55, 685, 417, 20, "l"]], 56],
+            ["#3568d4", 0, [[32, 1204, 402, 23], [33, 1197, 406, 22, "l"], [34, 1192, 409, 22, "l"], [35, 1188, 410, 21, "l"], [36, 1186, 412, 21, "l"], [37, 1184, 413, 21, "l"], [40, 1180, 415, 21, "l"], [43, 1177, 416, 20, "l"], [47, 1178, 417, 20, "l"], [48, 1182, 417, 20, "l"], [49, 1187, 417, 20, "l"], [50, 1197, 417, 20, "l"], [51, 1220, 417, 20, "l"], [52, 1244, 417, 20, "l"], [53, 1255, 417, 20, "l"], [54, 1262, 417, 20, "l"], [55, 1267, 417, 20, "l"], [57, 1272, 417, 20, "l"]], 58],
+            ["#7646ce", 0, [[34, 1192, 644, 22], [35, 1188, 642, 21, "l"], [36, 1186, 640, 21, "l"], [37, 1184, 640, 21, "l"], [40, 1180, 637, 21, "l"], [43, 1177, 636, 20, "l"], [47, 1178, 636, 20, "l"], [48, 1182, 636, 20, "l"], [49, 1187, 636, 20, "l"], [50, 1197, 636, 20, "l"], [51, 1220, 636, 20, "l"], [52, 1244, 636, 20, "l"], [53, 1255, 636, 20, "l"], [54, 1262, 636, 20, "l"], [55, 1267, 636, 20, "l"], [56, 1270, 636, 20, "l"], [59, 1275, 636, 20, "l"]], 60],
+            ["#cc3234", 0, [[36, 720, 640, 21], [37, 723, 640, 22, "l"], [39, 726, 638, 21, "l"], [40, 727, 638, 20, "l"], [42, 728, 636, 21, "l"], [43, 730, 636, 21, "l"], [47, 729, 636, 21, "l"], [48, 728, 636, 21, "l"], [49, 725, 636, 20, "l"], [50, 720, 636, 20, "l"], [51, 708, 636, 20, "l"], [52, 696, 636, 20, "l"], [53, 691, 636, 20, "l"], [54, 687, 636, 20, "l"], [55, 685, 636, 20, "l"], [56, 684, 636, 21, "l"], [58, 682, 636, 21, "l"], [61, 680, 636, 21, "l"]], 62],
+            // waves along the baseline, each further out and smaller
+            ["#cc941c", 0, [[48, 618, 532, 27], [49, 605, 532, 26, "l"], [50, 598, 532, 25, "l"], [51, 594, 532, 25, "l"], [52, 592, 532, 25, "l"], [53, 590, 532, 25, "l"], [54, 588, 532, 25, "l"], [56, 584, 532, 25, "l"], [58, 582, 532, 25, "l"], [60, 580, 532, 25, "l"], [62, 579, 532, 26, "l"], [71, 575, 532, 25, "l"]], 72],
+            ["#ea4d06", 1, [[48, 1340, 532, 32], [49, 1356, 531, 31, "l"], [50, 1364, 532, 30, "l"], [51, 1368, 532, 30, "l"], [52, 1371, 532, 30, "l"], [53, 1374, 532, 30, "l"], [54, 1376, 532, 30, "l"], [56, 1379, 531, 30, "l"], [58, 1381, 531, 30, "l"], [60, 1383, 531, 30, "l"], [62, 1385, 531, 30, "l"], [73, 1390.5, 531.5, 30, "l"]], 74],
+            ["#6057cc", 0, [[54, 491, 531, 16], [55, 489, 531, 16, "l"], [56, 488, 531, 17, "l"], [58, 485, 531, 16, "l"], [60, 482, 532, 17, "l"], [62, 481, 532, 16, "l"], [72, 475, 532, 16, "l"], [75, 474, 532, 17, "l"]], 76],
+            ["#a51ccb", 0, [[54, 1474, 532, 19], [55, 1476, 532, 19, "l"], [56, 1478, 532, 19, "l"], [58, 1482, 532, 20, "l"], [60, 1484, 532, 20, "l"], [62, 1486, 532, 20, "l"], [72, 1492, 531, 20, "l"], [75, 1493.5, 531, 20, "l"]], 76],
+            ["#b3406f", 0, [[60, 386, 532, 11], [62, 384, 532, 11, "l"], [72, 376, 532, 11, "l"], [77, 375, 532, 12, "l"]], 78],
+            ["#3160c8", 0, [[60, 1568, 532, 15], [62, 1570, 532, 15, "l"], [72, 1576, 532, 15, "l"], [77, 1578.5, 532, 15, "l"]], 78],
+          ];
+          const dotLayer = $(".dots");
+          dots.forEach(([color, round, keys, gone]) => {
+            const el = document.createElement("div");
+            el.className = "dot";
+            el.style.background = color;
+            el.style.borderRadius = round ? "50%" : "14%";
+            dotLayer.appendChild(el);
+            const at = ([, cx, cy, d]) => ({ x: cx - d / 2, y: cy - d / 2, width: d, height: d });
+            keys.forEach((key, n) => {
+              if (key[4] === "l") tl.to(el, { ...at(key), duration: F(key[0] - keys[n - 1][0]), ease: "none" }, F(keys[n - 1][0]));
+              else Kit.setAt(tl, el, { ...at(key), opacity: 1 }, key[0]);
+            });
+            tl.set(el, { opacity: 0 }, F(gone));
+          });
+
+          /* ---------- pointer: stretches up into frame, idles, then accelerates into the icon ---------- */
+          const cur = $(".cursor");
+          cur.innerHTML = Kit.cursorSvg();
+          tl.set(cur, { opacity: 1 }, F(48));
+          track(tl, cur, "x", [[48, 1000.5], [50, 991.5], [52, 989], [54, 987.5], [56, 986.5], [58, 985.5], [60, 984.5], [64, 983.5], [68, 982.5], [74, 981.5], [80, 980.5], [104, 980.5], [107, 980]]);
+          track(tl, cur, "y", [[48, 761], [50, 748], [52, 743], [54, 740], [56, 736], [58, 735], [60, 733], [62, 731], [64, 729], [66, 728], [68, 727], [70, 726], [72, 725], [74, 723], [76, 722], [78, 721], [80, 720], [82, 718], [84, 717], [86, 715], [88, 713], [90, 711], [92, 708], [94, 706], [96, 702], [98, 698], [100, 693], [102, 686], [104, 676], [106, 662], [107, 650], [108, 632]]);
+          track(tl, cur, "scaleY", [[48, 1.72], [50, 1.36], [52, 1.24], [54, 1.16], [56, 1.13], [58, 1.08], [60, 1.05], [64, 1.04], [68, 1.01], [70, 1], [100, 1], [104, 1.09], [107, 1.14]]);
+          tl.set(cur, { opacity: 0 }, F(108));
+
+          /* ---------- line two: "But deploying [stack] your code?" ---------- */
+          const l2 = $(".l2"), icon = $(".icon");
+          icon.innerHTML = Kit.stackSvg();
+          const wBut = $(".w-but"), wDep = $(".w-deploying"), wYour = $(".w-your"), wCode = $(".w-code");
+          Kit.at(wBut, 327.5, 562); Kit.at(wDep, 468.5, 562); Kit.at(wYour, 1152.5, 562); Kit.at(wCode, 1331, 562);
+
+          track(tl, wBut, "x", [[104, 38.5], [105, 24.5], [106, 17.5], [107, 12.5], [108, 10.5], [109, 8.5], [110, 6.5], [111, 5.5], [113, 4.5], [117, 3.5], [119, 2.5], [121, 1.5], [124, 0.5], [130, 0]]);
+          track(tl, wBut, "opacity", [[103, 0], [104, 0.6], [111, 0.62], [119, 1]]);
+          track(tl, wBut, "filter", [[104, "blur(4px)"], [111, "blur(4px)"], [117, "blur(0px)"]]);
+
+          track(tl, wDep, "x", [[114, 38.5], [115, 26.5], [116, 21.5], [117, 17.5], [118, 15.5], [119, 13.5], [120, 11.5], [121, 9.5], [122, 8.5], [123, 7.5], [124, 6.5], [125, 5.5], [126, 4.5], [128, 3.5], [129, 2.5], [131, 1.5], [134, 0.5], [139, 0]]);
+          track(tl, wDep, "opacity", [[113, 0], [114, 0.9], [116, 1]]);
+          track(tl, wDep, "filter", [[114, "blur(5px)"], [117, "blur(0px)"]]);
+
+          track(tl, wYour, "x", [[122, -48], [123, -38.5], [124, -29.5], [125, -24.5], [126, -20.5], [127, -17.5], [128, -15.5], [129, -12.5], [130, -10.5], [131, -9.5], [132, -8.5], [133, -6.5], [134, -5.5], [135, -4.5], [136, -3.5], [137, -2.5], [138, -1.5], [140, -0.5], [142, 0]]);
+          track(tl, wYour, "opacity", [[121, 0], [122, 0.5], [124, 1]]);
+          track(tl, wYour, "filter", [[122, "blur(8px)"], [125, "blur(0px)"]]);
+
+          track(tl, wCode, "x", [[131, -62], [132, -45], [133, -30], [134, -22], [135, -18], [136, -14], [137, -12], [138, -10], [139, -8], [140, -6], [141, -5], [142, -3], [143, -2], [145, -1], [146, 0]]);
+          track(tl, wCode, "opacity", [[130, 0], [131, 0.5], [133, 1]]);
+          track(tl, wCode, "filter", [[131, "blur(8px)"], [134, "blur(0px)"]]);
+
+          tl.set(icon, { opacity: 1 }, F(108));
+          track(tl, icon, "y", [[108, 67], [109, 47], [110, 34], [111, 26], [112, 20], [113, 16], [114, 11], [115, 10], [116, 8], [117, 7], [118, 5], [119, 4], [120, 3], [122, 2], [123, 1], [126, 0]]);
+          track(tl, icon, "filter", [[108, "blur(9px)"], [112, "blur(5px)"], [116, "blur(0px)"]]);
+          const fan = { duration: F(26), ease: "expo.out" };
+          tl.fromTo($(".stk-photo-w"), { rotation: 9, svgOrigin: "600 500" }, { rotation: 0, ...fan }, F(108));
+          tl.fromTo($(".stk-win-w"), { rotation: 4, svgOrigin: "600 500" }, { rotation: 0, ...fan }, F(108));
+          tl.fromTo($(".stk-doc-w"), { rotation: -4, svgOrigin: "600 500" }, { rotation: 0, ...fan }, F(108));
+
+          /* the whole line sinks back and blurs into the next shot */
+          tl.fromTo(l2, { scale: 1 }, { scale: 0.844, duration: F(96), ease: "expo.in" }, F(98));
+          tl.to(l2, { x: 5, duration: F(30), ease: "sine.inOut" }, F(142));
+          track(tl, l2, "filter", [[180, "blur(0px)"], [183, "blur(1.5px)"], [186, "blur(5px)"], [189, "blur(9px)"], [192, "blur(13px)"]]);
+          track(tl, l2, "opacity", [[189, 1], [191, 0.85], [192, 0]]);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["a-hook"] = tl;
+        });
+      })();
+    </script>
+  </div>
+</template>

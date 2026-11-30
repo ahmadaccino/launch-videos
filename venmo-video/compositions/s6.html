@@ -1,0 +1,58 @@
+<template id="s6-template">
+  <div data-composition-id="s6" data-width="1920" data-height="1080" data-start="0" data-duration="1.2833">
+    <style>
+      [data-composition-id="s6"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="s6"] .bg { position: absolute; inset: 0; background: #0c96f9; }
+      [data-composition-id="s6"] .board { position: absolute; inset: 0; }
+      [data-composition-id="s6"] .card { position: absolute; left: 0; top: 0; transform-origin: 0 0; font-family: "Inter Tight", sans-serif; color: #0b2a47; }
+      [data-composition-id="s6"] .lift { background: #fdfdfd; border-radius: 34px; box-shadow: 0 6px 30px rgba(6, 60, 110, 0.12); position: relative; overflow: hidden; }
+      [data-composition-id="s6"] .c-budget .lift { width: 920px; height: 574px; }
+      [data-composition-id="s6"] .c-inst .lift { width: 776px; height: 483px; }
+      [data-composition-id="s6"] .c-split .lift { width: 869px; height: 540px; }
+      [data-composition-id="s6"] .c-eat .lift { width: 820px; height: 560px; }
+      [data-composition-id="s6"] h3 { position: absolute; left: 78px; top: 56px; font-weight: 500; font-size: 142px; line-height: 1; letter-spacing: -0.045em; }
+      [data-composition-id="s6"] .c-budget .num { position: absolute; left: 0; right: 0; top: 262px; text-align: center; font-weight: 500; font-size: 210px; line-height: 1; letter-spacing: -0.04em; }
+      [data-composition-id="s6"] .btn { position: absolute; top: 300px; width: 132px; height: 132px; border-radius: 50%; }
+      [data-composition-id="s6"] .btn::before, [data-composition-id="s6"] .btn.plus::after { content: ""; position: absolute; left: 30px; right: 30px; top: 57px; height: 18px; border-radius: 9px; background: #fdfdfd; }
+      [data-composition-id="s6"] .btn.plus::after { transform: rotate(90deg); }
+      [data-composition-id="s6"] .btn.minus { left: 84px; background: #c9cdd2; }
+      [data-composition-id="s6"] .btn.plus { right: 84px; background: #e3212b; }
+      [data-composition-id="s6"] .c-inst .label { position: absolute; left: 78px; top: 80px; font-weight: 500; font-size: 64px; letter-spacing: -0.035em; }
+      [data-composition-id="s6"] .c-inst .amt { position: absolute; left: 78px; top: 168px; font-weight: 500; font-size: 188px; line-height: 1; letter-spacing: -0.04em; }
+      [data-composition-id="s6"] .c-inst .amt sup { font-size: 86px; vertical-align: 40px; margin-right: 8px; }
+      [data-composition-id="s6"] .track { position: absolute; left: 78px; top: 380px; width: 620px; height: 16px; border-radius: 8px; background: #d8dbdf; }
+      [data-composition-id="s6"] .fill { position: absolute; left: 0; top: 0; height: 16px; border-radius: 8px; background: #f2580c; width: 170px; }
+      [data-composition-id="s6"] .knob { position: absolute; left: -50px; top: -42px; width: 100px; height: 100px; border-radius: 50%; background: #f2580c; }
+      [data-composition-id="s6"] .who { position: absolute; top: 250px; width: 200px; height: 200px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        font-weight: 500; font-size: 96px; letter-spacing: -0.04em; }
+      [data-composition-id="s6"] .who::after { content: ""; position: absolute; right: 6px; bottom: 6px; width: 38px; height: 38px; border-radius: 50%; background: #e3212b; }
+      [data-composition-id="s6"] .bar { position: absolute; border-radius: 26px 26px 0 0; font-weight: 500; font-size: 80px; letter-spacing: -0.04em; padding: 22px 0 0 40px; }
+      [data-composition-id="s6"] .headline { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font: 500 145px/1 "Inter Tight", sans-serif;
+        letter-spacing: -0.045em; color: #fdfdfd; white-space: pre; transform-origin: 50% 50%; }
+      [data-composition-id="s6"] .headline i { font-style: normal; opacity: 0; }
+      [data-composition-id="s6"] .face { position: absolute; left: 0; top: 0; width: 330px; height: 330px; border-radius: 50%; overflow: hidden; box-shadow: 0 8px 40px rgba(6, 40, 80, 0.25); }
+      [data-composition-id="s6"] .face svg { width: 100%; height: 100%; display: block; }
+    </style>
+    <div class="bg"></div>
+    <div class="board">
+      <div class="card c-budget"><div class="lift"><h3>Budget</h3><div class="btn minus"></div><div class="num n-budget">26</div><div class="btn plus"></div></div></div>
+      <div class="card c-inst"><div class="lift"><div class="label">4 more installments</div><div class="amt"><sup>$</sup><span class="n-inst">47</span></div>
+        <div class="track"><div class="fill"></div><div class="knob"></div></div></div></div>
+      <div class="card c-split"><div class="lift"><h3 style="font-size:112px">Split the bill</h3>
+        <div class="who" style="left:78px;background:#7ff06a">rk</div><div class="who" style="left:330px;background:#ef4ad8;color:#fdfdfd">ss</div><div class="who" style="left:582px;background:#a9e6f6">cr</div></div></div>
+      <div class="card c-eat"><div class="lift"><h3 style="font-size:137px">Eating</h3>
+        <div class="bar" style="left:60px;top:230px;width:700px;height:340px;background:#f5b72c">50</div>
+        <div class="bar" style="left:230px;top:330px;width:530px;height:240px;background:#ef4ad8;color:#fdfdfd">30</div>
+        <div class="bar" style="left:420px;top:420px;width:340px;height:150px;background:#a9e6f6">20</div></div></div>
+      <div class="headline"><i>P</i><i>a</i><i>y</i><i>m</i><i>e</i><i>n</i><i>t</i><i>s</i><i> </i><i>m</i><i>a</i><i>d</i><i>e</i><i> </i><i>s</i><i>o</i><i>c</i><i>i</i><i>a</i><i>l</i></div>
+    </div>
+    <!-- flat original portraits stand in for photography: swap each <svg> for your own <img> -->
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#d9b48a" /><circle cx="50" cy="44" r="22" fill="#6b4a36" /><path d="M28 40c0-18 10-26 22-26s22 8 22 26c-6-10-14-12-22-12s-16 2-22 12z" fill="#17110e" /><path d="M10 100c2-26 18-36 40-36s38 10 40 36z" fill="#e9e3d8" /><path d="M40 50c4 6 16 6 20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" /></svg></div>
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#c8a37c" /><circle cx="50" cy="46" r="21" fill="#5a3d2c" /><path d="M29 44c0-16 9-24 21-24s21 8 21 24c-5-8-13-11-21-11s-16 3-21 11z" fill="#120d0b" /><path d="M12 100c2-24 16-34 38-34s36 10 38 34z" fill="#8fb6d8" /></svg></div>
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#8fb0d6" /><circle cx="50" cy="46" r="20" fill="#e2b592" /><path d="M30 46c-2-18 8-28 20-28s22 10 20 28c-4-8-12-12-20-12s-16 4-20 12z" fill="#7a5a3c" /><path d="M12 100c2-24 16-34 38-34s36 10 38 34z" fill="#f1ede6" /></svg></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s6"] = window.Film.s6();
+    </script>
+  </div>
+</template>

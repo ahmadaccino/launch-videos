@@ -1,0 +1,141 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #s03-bg {
+      background:
+        radial-gradient(1500px 900px at 50% 50%, rgba(4, 30, 14, 0) 30%, rgba(12, 110, 50, 0.55) 100%),
+        #021209;
+    }
+    #s03-big {
+      position: absolute;
+      left: 0;
+      top: 79px;
+      line-height: 900px;
+      font-size: 747px;
+      letter-spacing: -0.017em;
+      white-space: nowrap;
+      color: transparent;
+      background-image: linear-gradient(to right, #effff3 var(--p, -500px), #37d84c calc(var(--p, -500px) + 420px));
+      -webkit-background-clip: text;
+      background-clip: text;
+      padding-right: 400px;
+    }
+    #s03-big-glow {
+      position: absolute;
+      left: 0;
+      top: 79px;
+      line-height: 900px;
+      font-size: 747px;
+      letter-spacing: -0.017em;
+      white-space: nowrap;
+      color: #22d45a;
+      filter: blur(46px);
+      opacity: 0.55;
+    }
+    .s03-w {
+      position: absolute;
+      left: 0;
+      top: 463px;
+      line-height: 160px;
+      font-size: 130px;
+      letter-spacing: -0.017em;
+      white-space: nowrap;
+      color: #fff;
+      -webkit-mask-image: linear-gradient(to right, transparent calc(var(--o, 0) * 140% - 40%), #000 calc(var(--o, 0) * 140%));
+      mask-image: linear-gradient(to right, transparent calc(var(--o, 0) * 140% - 40%), #000 calc(var(--o, 0) * 140%));
+    }
+    #s03-tts {
+      position: absolute;
+      left: 0;
+      top: 463px;
+      line-height: 160px;
+      font-size: 130px;
+      white-space: nowrap;
+      color: transparent;
+      background-image: linear-gradient(to right, var(--c0, #fff) 0%, var(--c1, #fff) 30%, var(--c2, #fff) 62%, var(--c3, #fff) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(var(--r, 0px) - 150px), transparent var(--r, 0px));
+      mask-image: linear-gradient(to right, #000 calc(var(--r, 0px) - 150px), transparent var(--r, 0px));
+    }
+    #s03-glow {
+      opacity: 0;
+      background:
+        radial-gradient(700px 900px at 0% 50%, rgba(34, 181, 86, 0.75), rgba(12, 87, 28, 0.3) 55%, transparent 100%),
+        radial-gradient(700px 900px at 100% 50%, rgba(182, 146, 20, 0.75), rgba(120, 90, 8, 0.3) 55%, transparent 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+    <div id="s03-a" class="clip gv-fill" data-start="0" data-duration="1.25" data-track-index="1" data-layout-allow-overflow>
+      <div id="s03-bg" class="gv-fill"></div>
+      <div id="s03-big-wrap" class="gv-fill">
+        <div id="s03-big-glow" data-layout-ignore>We launched</div>
+        <div id="s03-big">We launched</div>
+      </div>
+    </div>
+    <div id="s03-b" class="clip gv-fill" data-start="1.15" data-duration="1.8" data-track-index="2" data-layout-allow-overflow>
+      <div id="s03-glow" class="gv-fill"></div>
+      <div id="s03-line" class="gv-fill">
+        <div id="s03-we" class="s03-w">We</div>
+        <div id="s03-launched" class="s03-w">launched</div>
+        <div id="s03-two" class="s03-w">two</div>
+        <div id="s03-new" class="s03-w">new</div>
+        <div id="s03-tts">text-to-speech models.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 134, f = GV.clock(S);
+      const seq = (from, vals) => vals.map((v, i) => [from + i, v]);
+
+      /* giant "We launched": rises out of the light, turns from green to white left to right, leaves to the left */
+      GV.keys(tl, "#s03-big-wrap", "x", [[134, 292], [138, 262], [140, 250], [142, 241], [144, 221], [146, 186], [148, 157], [150, 133], [152, 100], [154, 59], [156, 7], [158, -65], [160, -163], [162, -304], [164, -493], [166, -733], [168, -1013], [170, -1330]], f);
+      GV.keys(tl, "#s03-big-wrap", "y", [[134, 150], [138, 118], [142, 76], [144, 50], [146, 25], [148, 10], [150, 3], [152, 0]], f);
+      GV.keys(tl, "#s03-big-wrap", "filter", [[134, "blur(34px)"], [140, "blur(22px)"], [144, "blur(13px)"], [148, "blur(6px)"], [152, "blur(2px)"], [156, "blur(0px)"], [160, "blur(3px)"], [164, "blur(12px)"], [168, "blur(20px)"]], f);
+      GV.keys(tl, "#s03-big", "--p", [[134, "-500px"], [144, "-460px"], [148, "420px"], [152, "1050px"], [156, "1900px"], [160, "2700px"], [164, "3600px"]], f);
+      GV.keys(tl, "#s03-big-glow", "opacity", [[134, 0.7], [150, 0.55], [158, 0.3]], f);
+
+      /* the sentence: every word keyed from its measured left edge */
+      const B = { we: 2, l: 8, t: 3, n: 8 };
+      GV.keys(tl, "#s03-we", "x", seq(168, [906, 884, 862, 841, 821, 802, 784, 763, 741, 714, 683, 646, 604, 560, 517, 478, 443, 412, 385, 358, 331, 303, 274, 243, 206]).map((k) => [k[0], k[1] - B.we]), f);
+      GV.keys(tl, "#s03-launched", "x", seq(168, [1117, 1095, 1073, 1051, 1032, 1015, 996, 977, 955, 929, 898, 861, 820, 775, 733, 693, 659, 628, 600, 573, 546, 518, 489, 458, 417, 377, 332, 279, 217, 142, 53, -51, -166, -290, -420]).map((k) => [k[0], k[1] - B.l]), f);
+      GV.keys(tl, "#s03-two", "x", seq(177, [1620, 1560, 1503, 1451, 1402, 1352, 1306, 1264, 1227, 1194, 1162, 1131, 1099, 1067, 1032, 994, 952, 905, 850, 785, 709, 618, 513, 400, 280, 174, 83, -20]).map((k) => [k[0], k[1] - B.t]), f);
+      GV.keys(tl, "#s03-new", "x", seq(180, [1700, 1650, 1602, 1557, 1515, 1478, 1445, 1413, 1382, 1350, 1318, 1283, 1245, 1203, 1156, 1101, 1036, 960, 869, 763, 647, 531, 425, 334, 258, 195, 141, 95, 55, 8, -24, -55, -86, -122, -158, -200, -250]).map((k) => [k[0], k[1] - B.n]), f);
+      const X0 = seq(183, [1815, 1775, 1740, 1706, 1674, 1643, 1611, 1579, 1544, 1506, 1464, 1417, 1362, 1297, 1221, 1130, 1024, 908, 792, 686, 596, 521, 458, 406, 364, 327, 294, 265, 238, 212, 189, 165, 148, 140, 118, 71, -6, -266, -573, -1100]);
+      GV.keys(tl, "#s03-tts", "x", X0.map((k) => [k[0], k[1] - B.t]), f);
+      // tracking opens exponentially into the next scene
+      const LS = seq(203, [0, 0.2, 0.5, 1, 1.5, 2.4, 3.5, 4.9, 6.7, 8.9, 11.5, 14.8, 17.5, 21, 26.5, 35, 48, 79.5, 125, 200]);
+      const tts = document.querySelector("#s03-tts");
+      GV.drive(tl, 0, f(222), (t) => { tts.style.letterSpacing = (GV.at(LS, f.fr(t)) - 2.2).toFixed(2) + "px"; });
+
+      // arrivals: blur in while still travelling
+      const arrive = (sel, a, b) => {
+        tl.set(sel, { opacity: 0 }, 0);
+        tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: f(b) - f(a), ease: "power1.out", immediateRender: false }, f(a));
+      };
+      arrive("#s03-we", 169, 177); arrive("#s03-launched", 169, 177); arrive("#s03-two", 179, 185); arrive("#s03-new", 182, 188);
+      // the block is uncovered left to right
+      GV.keys(tl, "#s03-tts", "--r", [[134, "0px"], [185, "0px"], [186, "150px"], [188, "330px"], [190, "500px"], [194, "700px"], [198, "860px"], [199, "960px"], [200, "1100px"], [202, "1200px"], [204, "1330px"], [206, "1420px"], [208, "1560px"], [212, "1800px"], [216, "3000px"], [221, "9000px"]], f);
+      // departures: wiped away from the left once the camera has passed them
+      const leave = (sel, a, b) => GV.keys(tl, sel, "--o", [[134, 0], [a, 0], [b, 1]], f);
+      leave("#s03-we", 184, 191); leave("#s03-launched", 189, 201); leave("#s03-two", 198, 205); leave("#s03-new", 203, 217);
+      GV.keys(tl, "#s03-new", "filter", [[188, "blur(0px)"], [203, "blur(0px)"], [208, "blur(4px)"], [214, "blur(8px)"]], f);
+
+      // white → green-to-amber, then the letters fly apart
+      const C = [["#ffffff", "#2ee04a"], ["#ffffff", "#7fe030"], ["#ffffff", "#f2d21c"], ["#ffffff", "#f0b414"]];
+      C.forEach((c, i) => GV.keys(tl, "#s03-tts", "--c" + i, [[134, c[0]], [207, c[0]], [212, c[1]]], f));
+      GV.keys(tl, "#s03-line", "filter", [[134, "blur(0px)"], [214, "blur(0px)"], [218, "blur(2px)"], [220, "blur(5px)"], [222, "blur(12px)"]], f);
+      GV.keys(tl, "#s03-line", "opacity", [[134, 1], [219, 1], [222, 0.7]], f);
+      tl.fromTo("#s03-glow", { opacity: 0 }, { opacity: 1, duration: f(222) - f(212), ease: "power2.in", immediateRender: false }, f(212));
+
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

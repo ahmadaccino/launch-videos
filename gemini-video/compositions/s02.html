@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #010409;
+      overflow: hidden;
+    }
+    #s02-bg-blue {
+      background:
+        radial-gradient(1100px 620px at 0% 0%, rgba(74, 118, 184, 0.95), rgba(40, 80, 150, 0.4) 45%, transparent 100%),
+        radial-gradient(1000px 560px at 100% 0%, rgba(52, 100, 172, 0.9), rgba(30, 70, 140, 0.35) 45%, transparent 100%),
+        linear-gradient(to bottom, rgba(14, 44, 96, 0.9), transparent 34%),
+        linear-gradient(to top, rgba(6, 22, 52, 0.95), transparent 46%),
+        #010409;
+    }
+    #s02-bg-green {
+      background:
+        radial-gradient(1100px 640px at 0% 0%, rgba(16, 190, 86, 0.95), rgba(10, 120, 56, 0.4) 45%, transparent 100%),
+        radial-gradient(1000px 520px at 100% 0%, rgba(11, 100, 48, 0.9), rgba(8, 80, 40, 0.3) 50%, transparent 100%),
+        linear-gradient(to bottom, rgba(10, 98, 46, 0.9), transparent 36%),
+        radial-gradient(900px 520px at 0% 100%, rgba(12, 110, 50, 0.9), transparent 100%),
+        linear-gradient(to top, rgba(7, 62, 29, 0.95), transparent 50%),
+        #010502;
+    }
+    #s02-sphere {
+      position: absolute;
+      left: 962px;
+      top: 604px;
+    }
+    #s02-cap {
+      position: absolute;
+      left: 0;
+      top: 229px;
+      height: 64px;
+      line-height: 64px;
+      font-size: 53.2px;
+      font-weight: 400;
+      white-space: nowrap;
+      color: #f2f6ff;
+    }
+    #s02-cap span {
+      display: inline-block;
+      white-space: pre;
+    }
+    #s02-dot {
+      position: absolute;
+      left: -116px;
+      top: 19px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #7dff5a;
+      opacity: 0;
+      box-shadow: 0 0 22px 8px rgba(80, 255, 90, 0.6);
+    }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div id="s02-stage" class="clip gv-fill" data-start="0" data-duration="3.2" data-track-index="1" data-layout-allow-overflow>
+      <div id="s02-bg-blue" class="gv-fill"></div>
+      <div id="s02-bg-green" class="gv-fill"></div>
+      <div id="s02-stars" class="gv-fill"></div>
+      <div id="s02-sphere-wrap" class="gv-fill"><div id="s02-sphere"></div></div>
+      <div id="s02-cap-wrap" class="gv-fill">
+        <div id="s02-cap"><i id="s02-dot"></i><span>Wait! </span><span>Did </span><span>you </span><span>hear </span><span>the </span><span>audio </span><span>news </span><span>from </span><span>Google?</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 40, f = GV.clock(S);
+      const q = (s) => document.querySelector(s);
+
+      GV.stars(q("#s02-stars"), 11, 46, "#bfe0ff");
+      GV.keys(tl, "#s02-bg-green", "opacity", [[40, 0], [78, 0], [98, 1]], f, "sine.inOut");
+
+      // sphere: surfaces from below the light band, settles, then swells into the next band
+      const sph = GV.sphere(q("#s02-sphere"), { R: 268, id: "s02sph", dot: 5.6, tilt: 26 });
+      GV.keys(tl, "#s02-sphere", "y", [[40, 330], [44, 150], [46, 96], [48, 70], [50, 48], [52, 32], [54, 20], [56, 11], [58, 5], [62, 0], [112, 0], [120, 26], [126, 70], [132, 150]], f);
+      GV.keys(tl, "#s02-sphere", "scale", [[40, 1.12], [48, 1.055], [56, 1.012], [62, 1], [112, 1], [120, 1.1], [126, 1.3], [132, 1.7]], f);
+      GV.keys(tl, "#s02-sphere-wrap", "filter", [[40, "blur(20px)"], [48, "blur(12px)"], [54, "blur(5px)"], [60, "blur(0px)"], [116, "blur(0px)"], [124, "blur(6px)"], [132, "blur(22px)"]], f);
+      GV.keys(tl, "#s02-sphere-wrap", "opacity", [[40, 0.5], [46, 0.75], [54, 1]], f);
+      // how hard the voice is working it, measured per frame from f58 as the area the lit dots cover
+      const ACT = [0,0,0,0,17,99,99,99,71,46,30,71,98,91,90,82,54,41,92,87,68,42,28,35,24,0,0,0,0,25,54,64,66,75,99,99,99,94,85,68,52,40,34,70,99,99,99,99,99,99,99,87,74,99,99,99,99,99,91,80,74].map((v, i) => [58 + i, v / 99]);
+      GV.drive(tl, 0, f(134), (t) => {
+        const fr = f.fr(t), hue = GV.ramp(fr, 78, 92);
+        sph.render({
+          phase: t * 1.15, wave: fr < 58 ? 0.3 : GV.at(ACT, fr),
+          top: GV.mix("#3aa2ff", "#f6dc14", hue), mid: GV.mix("#2bb4d6", "#b4dc22", hue), bottom: GV.mix("#22cfa0", "#3fdc4c", hue),
+        });
+      });
+
+      // caption: each word lands and the line re-centres behind it; the line's left edge is keyed from the
+      // measured frames
+      const words = Array.from(q("#s02-cap").querySelectorAll("span"));
+      const at = [57, 62, 68, 73, 81, 86, 92, 99, 105];
+      words.forEach((w, i) => {
+        tl.set(w, { opacity: 0 }, 0);
+        if (i === 0) tl.fromTo(w, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: GV.frames(6), ease: "power1.in", immediateRender: false }, f(56));
+        else tl.fromTo(w, { opacity: 0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: GV.frames(2), ease: "none", immediateRender: false }, f(at[i] - 1));
+      });
+      const L = [934, 895, 887, 880, 879, 878, 878, 858, 852, 848, 845, 842, 808, 791, 786, 783, 780, 778, 776, 775, 725, 715, 710, 706, 703, 676, 661, 655, 651, 647, 645, 622, 617, 614, 612, 610, 609, 608, 551, 543, 537, 531, 527, 524, 465, 457, 450, 444, 439, 435, 434, 432, 432, 431, 430, 428];
+      GV.keys(tl, "#s02-cap", "x", [[40, 934]].concat(L.map((x, i) => [61 + i, x])), f);
+      tl.fromTo("#s02-dot", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: GV.frames(4), ease: "power2.out", immediateRender: false }, f(104));
+      GV.keys(tl, "#s02-cap-wrap", "opacity", [[40, 1], [112, 1], [116, 0.85], [119, 0.55], [122, 0.2], [126, 0]], f);
+      GV.keys(tl, "#s02-cap-wrap", "y", [[40, 0], [114, 0], [118, -4], [122, -14], [126, -34]], f);
+      GV.keys(tl, "#s02-cap-wrap", "filter", [[40, "blur(0px)"], [114, "blur(0px)"], [120, "blur(5px)"], [126, "blur(12px)"]], f);
+
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>

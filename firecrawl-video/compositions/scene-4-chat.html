@@ -1,0 +1,541 @@
+<template>
+  <style>
+
+
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-450.woff2") format("woff2");
+  font-weight: 450;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SuisseIntl";
+  src: url("assets/fonts/suisse-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "GeistMono";
+  src: url("assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "SuisseIntl", "Inter", sans-serif;
+}
+
+    #s4-bg {
+      position: absolute;
+      inset: 0;
+      background: #0a0a0a;
+    }
+    #s4-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s4-viewport {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1280px;
+      will-change: transform, filter, opacity;
+    }
+    #s4-bubble {
+      position: absolute;
+      left: 562px;
+      top: 30px;
+      width: 555px;
+      min-height: 101px;
+      background: #0d273c;
+      border-radius: 22px;
+      padding: 20px 26px;
+      color: #dbeafe;
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.44;
+      letter-spacing: -0.014em;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    #s4-card {
+      position: absolute;
+      left: 164px;
+      top: 147px;
+      width: 951px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 22px;
+      padding: 37px 40px 28px;
+      color: #e5e5e5;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    #s4-worked {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 19px;
+      font-weight: 400;
+      color: #828282;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+      opacity: 0;
+    }
+    .s4-tool-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 19.5px;
+      font-weight: 400;
+      letter-spacing: -0.012em;
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+    .s4-tool-icon {
+      width: 17px;
+      height: 21px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s4-tool-text {
+      color: #8c8c8c;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .s4-p1 {
+      margin-top: 23px;
+      font-size: 21px;
+      line-height: 1.72;
+      letter-spacing: -0.015em;
+      color: #e6e6e6;
+    }
+    .s4-p1 strong,
+    .s4-p2 strong,
+    .s4-bullet strong {
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .s4-stream-line {
+      display: block;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
+    .s4-table {
+      margin-top: 28px;
+      width: 100%;
+      font-size: 17.5px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .s4-thead {
+      display: flex;
+      align-items: center;
+      padding: 0 0 15px;
+      border-bottom: 1px solid #292929;
+      color: #f3f3f3;
+      font-weight: 600;
+    }
+    .s4-tr {
+      display: flex;
+      align-items: center;
+      height: 47px;
+      border-bottom: 1px solid #242424;
+      color: #dfdfdf;
+      font-weight: 400;
+    }
+    .s4-tr:last-child {
+      border-bottom: none;
+    }
+    .s4-col-code { width: 149px; flex-shrink: 0; }
+    .s4-col-disc { width: 198px; flex-shrink: 0; }
+    .s4-col-dates { width: 276px; flex-shrink: 0; }
+    .s4-col-ver { width: 103px; flex-shrink: 0; }
+    .s4-col-src { flex: 1 1 auto; }
+    .s4-dotted {
+      border-bottom: 1px dotted #787878;
+      padding-bottom: 2px;
+    }
+    .s4-p2 {
+      margin-top: 24px;
+      font-size: 20.5px;
+      line-height: 1.7;
+      letter-spacing: -0.014em;
+      color: #e2e2e2;
+    }
+    #s4-divider {
+      height: 1px;
+      background: #242424;
+      margin: 25px 0 21px;
+      opacity: 0;
+    }
+    .s4-bullet {
+      display: flex;
+      align-items: baseline;
+      gap: 11px;
+      font-size: 18px;
+      line-height: 1.72;
+      letter-spacing: -0.012em;
+      color: #cfcfcf;
+      margin-bottom: 7px;
+    }
+    .s4-bullet-dot {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: #e6541c;
+      flex-shrink: 0;
+      transform: translateY(-3px);
+    }
+    #s4-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 20px;
+      color: #6b6b6b;
+      opacity: 0;
+    }
+  
+  </style>
+  <div id="root" data-composition-id="scene-4-chat" data-width="1280" data-height="720">
+
+    <div id="s4-bg" data-layout-ignore></div>
+    <div id="s4-stage" class="clip" data-start="0" data-duration="4.75" data-track-index="0" data-layout-allow-overflow>
+      <div id="s4-viewport">
+        <div id="s4-bubble" data-var-text="s4Prompt">What&rsquo;s the best Black Friday code for Nike running shoes this weekend?</div>
+
+        <div id="s4-card">
+          <div id="s4-worked">
+            <span>Worked for 38s</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 6.25L8 9.75L11.5 6.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <div class="s4-tool-row" id="s4-tool-row-1">
+            <span class="s4-tool-icon"><svg width="15" height="19" viewBox="108 42 365 516" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask id="s4-fm-1">
+      <rect x="0" y="0" width="600" height="600" fill="white" />
+      <g transform="translate(300, 470.504) scale(0.96508, 0.96508) translate(-510.283, -685.815)">
+        <path d=" M410.06 771.87 C412.91,773.74 416.57,771.07 415.6,767.79 C407.38,740.17 411.54,708.64 427.68,684.63 C455.29,643.16 510.65,603.1 501.81,548.71 C501.24,545.26 505.31,542.99 507.87,545.36 C546.86,581 554.59,628.95 548.18,671.96 C547.63,675.7 552.32,677.69 554.68,674.76 C560.64,667.29 567.92,660.74 575.85,655.81 C577.82,654.59 580.46,655.52 581.21,657.72 C594.24,695.64 617.69,725.57 604.98,767.75 C603.97,771.07 607.6,773.83 610.51,771.93 C610.51,771.93 610.51,827.25 610.51,827.25 C610.51,827.25 410.06,827.25 410.06,827.25 C410.06,827.25 410.06,771.87 410.06,771.87z " fill="black" />
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#s4-fm-1)">
+    <g transform="translate(293.035, 553.013) scale(0.97724, 0.97724) translate(-533.035, -800.013)">
+      <path d="M603.36 416.33 C581.00,433.00 586.63,450.25 583.86,466.55 C583.19,470.47 577.75,469.25 576.54,465.71 C559.50,447.00 549.55,423.61 559.33,394.37 C577.25,340.75 614.25,311.25 594.16,288.45 C590.97,284.83 591.83,284.26 590.22,288.82 C572.50,339.00 363.00,338.00 427.98,536.00 C430.85,544.77 430.25,555.25 429.51,565.80 C429.28,568.95 427.08,571.32 424.17,570.12 C401.50,560.75 395.38,525.75 390.42,516.28 C389.00,513.58 387.50,514.50 385.67,517.95 C381.03,524.07 377.94,532.30 374.20,538.54 C336.92,600.69 343.58,664.33 368.03,714.96 C368.94,716.86 369.89,718.74 370.85,720.60 C371.93,722.68 373.05,724.75 374.19,726.79 C391.80,758.26 416.04,783.76 439.75,799.32 C442.60,801.19 446.26,798.52 445.29,795.24 C437.07,767.62 642.75,744.75 634.67,795.20 C634.12,798.62 637.29,801.28 640.20,799.38 C659.88,786.47 680.25,766.82 695.21,741.99 C696.41,740.01 697.57,737.99 698.70,735.93 C699.47,734.52 700.23,733.09 700.97,731.65 C711.20,711.65 717.80,688.75 718.09,663.65 C718.33,643.75 714.58,622.45 705.52,600.11 C703.78,595.83 700.25,616.50 684.38,613.26 C682.86,612.95 691.25,586.13 692.06,570.64 C692.44,563.26 690.67,544.70 683.23,524.06 C667.77,481.12 615.50,466.25 609.58,417.31 C609.25,414.61 605.53,414.71 603.36,416.33z" fill="#e6541c" fill-rule="nonzero" />
+    </g>
+  </g>
+</svg></span>
+            <span class="s4-tool-text" id="s4-tool-1">Querying joinhoney.com via Firecrawl Alexandria: store coupons</span>
+          </div>
+          <div class="s4-tool-row" id="s4-tool-row-2">
+            <span class="s4-tool-icon"><svg width="15" height="19" viewBox="108 42 365 516" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask id="s4-fm-2">
+      <rect x="0" y="0" width="600" height="600" fill="white" />
+      <g transform="translate(300, 470.504) scale(0.96508, 0.96508) translate(-510.283, -685.815)">
+        <path d=" M410.06 771.87 C412.91,773.74 416.57,771.07 415.6,767.79 C407.38,740.17 411.54,708.64 427.68,684.63 C455.29,643.16 510.65,603.1 501.81,548.71 C501.24,545.26 505.31,542.99 507.87,545.36 C546.86,581 554.59,628.95 548.18,671.96 C547.63,675.7 552.32,677.69 554.68,674.76 C560.64,667.29 567.92,660.74 575.85,655.81 C577.82,654.59 580.46,655.52 581.21,657.72 C594.24,695.64 617.69,725.57 604.98,767.75 C603.97,771.07 607.6,773.83 610.51,771.93 C610.51,771.93 610.51,827.25 610.51,827.25 C610.51,827.25 410.06,827.25 410.06,827.25 C410.06,827.25 410.06,771.87 410.06,771.87z " fill="black" />
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#s4-fm-2)">
+    <g transform="translate(293.035, 553.013) scale(0.97724, 0.97724) translate(-533.035, -800.013)">
+      <path d="M603.36 416.33 C581.00,433.00 586.63,450.25 583.86,466.55 C583.19,470.47 577.75,469.25 576.54,465.71 C559.50,447.00 549.55,423.61 559.33,394.37 C577.25,340.75 614.25,311.25 594.16,288.45 C590.97,284.83 591.83,284.26 590.22,288.82 C572.50,339.00 363.00,338.00 427.98,536.00 C430.85,544.77 430.25,555.25 429.51,565.80 C429.28,568.95 427.08,571.32 424.17,570.12 C401.50,560.75 395.38,525.75 390.42,516.28 C389.00,513.58 387.50,514.50 385.67,517.95 C381.03,524.07 377.94,532.30 374.20,538.54 C336.92,600.69 343.58,664.33 368.03,714.96 C368.94,716.86 369.89,718.74 370.85,720.60 C371.93,722.68 373.05,724.75 374.19,726.79 C391.80,758.26 416.04,783.76 439.75,799.32 C442.60,801.19 446.26,798.52 445.29,795.24 C437.07,767.62 642.75,744.75 634.67,795.20 C634.12,798.62 637.29,801.28 640.20,799.38 C659.88,786.47 680.25,766.82 695.21,741.99 C696.41,740.01 697.57,737.99 698.70,735.93 C699.47,734.52 700.23,733.09 700.97,731.65 C711.20,711.65 717.80,688.75 718.09,663.65 C718.33,643.75 714.58,622.45 705.52,600.11 C703.78,595.83 700.25,616.50 684.38,613.26 C682.86,612.95 691.25,586.13 692.06,570.64 C692.44,563.26 690.67,544.70 683.23,524.06 C667.77,481.12 615.50,466.25 609.58,417.31 C609.25,414.61 605.53,414.71 603.36,416.33z" fill="#e6541c" fill-rule="nonzero" />
+    </g>
+  </g>
+</svg></span>
+            <span class="s4-tool-text" id="s4-tool-2">Querying slickdeals.net via Firecrawl Alexandria: search deals</span>
+          </div>
+
+          <div class="s4-p1">
+            <span class="s4-stream-line" id="s4-p1-l1"><strong>BLACK25 takes 25% off at Nike</strong> and is the best live code for running shoes</span>
+            <span class="s4-stream-line" id="s4-p1-l2">through Nov 30, 2026, according to Firecrawl Alexandria&rsquo;s coupon data.</span>
+          </div>
+
+          <div class="s4-table">
+            <div class="s4-thead s4-stream-line" id="s4-thead">
+              <div class="s4-col-code">Code</div>
+              <div class="s4-col-disc">Discount</div>
+              <div class="s4-col-dates">Starts <svg width="14" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:-1px;margin:0 2px;"><path d="M1.5 6H14M10 2L14 6L10 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> ends</div>
+              <div class="s4-col-ver">Verified</div>
+              <div class="s4-col-src">Source</div>
+            </div>
+          <div class="s4-tr s4-stream-line" id="s4-row-1">
+            <div class="s4-col-code">BLACK25</div>
+            <div class="s4-col-disc">25% off sitewide</div>
+            <div class="s4-col-dates">Nov 24 <svg width="14" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:-1px;margin:0 2px;"><path d="M1.5 6H14M10 2L14 6L10 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Nov 30</div>
+            <div class="s4-col-ver">1h ago</div>
+            <div class="s4-col-src"><span class="s4-dotted">Honey</span><svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:-1px;margin-left:4px;opacity:0.75;"><path d="M3.5 10.5L10.5 3.5M5 3.5H10.5V9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="s4-tr s4-stream-line" id="s4-row-2">
+            <div class="s4-col-code">FRIDAY20</div>
+            <div class="s4-col-disc">$20 off $100+</div>
+            <div class="s4-col-dates">Nov 27 <svg width="14" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:-1px;margin:0 2px;"><path d="M1.5 6H14M10 2L14 6L10 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Nov 28</div>
+            <div class="s4-col-ver">3h ago</div>
+            <div class="s4-col-src"><span class="s4-dotted">Slickdeals</span><svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:-1px;margin-left:4px;opacity:0.75;"><path d="M3.5 10.5L10.5 3.5M5 3.5H10.5V9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="s4-tr s4-stream-line" id="s4-row-3">
+            <div class="s4-col-code">MEMBER10</div>
+            <div class="s4-col-disc">10% off for members</div>
+            <div class="s4-col-dates">Nov 21 <svg width="14" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:-1px;margin:0 2px;"><path d="M1.5 6H14M10 2L14 6L10 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Dec 1</div>
+            <div class="s4-col-ver">5h ago</div>
+            <div class="s4-col-src"><span class="s4-dotted">CouponFollow</span><svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:-1px;margin-left:4px;opacity:0.75;"><path d="M3.5 10.5L10.5 3.5M5 3.5H10.5V9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="s4-tr s4-stream-line" id="s4-row-4">
+            <div class="s4-col-code">RUN15</div>
+            <div class="s4-col-disc">15% off running</div>
+            <div class="s4-col-dates">Nov 25 <svg width="14" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:-1px;margin:0 2px;"><path d="M1.5 6H14M10 2L14 6L10 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Nov 29</div>
+            <div class="s4-col-ver">8h ago</div>
+            <div class="s4-col-src"><span class="s4-dotted">DealNews</span><svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:-1px;margin-left:4px;opacity:0.75;"><path d="M3.5 10.5L10.5 3.5M5 3.5H10.5V9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          </div>
+
+          <div class="s4-p2">
+            <span class="s4-stream-line" id="s4-p2-l1">All four codes are <strong>live on nike.com</strong> right now and stack with the sale prices</span>
+            <span class="s4-stream-line" id="s4-p2-l2">in Black Friday ads &amp; deals from 9 deal sites.</span>
+          </div>
+
+          <div id="s4-divider"></div>
+
+          <div class="s4-bullet s4-stream-line" id="s4-b1">
+            <span class="s4-bullet-dot"></span>
+            <span><strong>Best value:</strong> BLACK25 beats FRIDAY20&rsquo;s $20 off on any order over $80.</span>
+          </div>
+          <div class="s4-bullet s4-stream-line" id="s4-b2">
+            <span class="s4-bullet-dot"></span>
+            <span><strong>Live codes:</strong> 3M+ coupon codes tracked, 40,000+ live right now on <span class="s4-dotted">alexandria.firecrawl.dev/...</span></span>
+          </div>
+
+          <div id="s4-actions">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V3"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+  <script>
+(() => {
+  // src/lib/easings.ts
+  var FPS = 60;
+  function frameToSec(frame) {
+    return frame / FPS;
+  }
+  function clamp01(t) {
+    return t <= 0 ? 0 : t >= 1 ? 1 : t;
+  }
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+  function cubicBezier(x1, y1, x2, y2) {
+    const ax = 3 * x1 - 3 * x2 + 1;
+    const bx = 3 * x2 - 6 * x1;
+    const cx = 3 * x1;
+    const ay = 3 * y1 - 3 * y2 + 1;
+    const by = 3 * y2 - 6 * y1;
+    const cy = 3 * y1;
+    const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+    const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+    const sampleDerivX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0)
+        return 0;
+      if (t >= 1)
+        return 1;
+      let u = t;
+      for (let i = 0;i < 6; i++) {
+        const dx = sampleX(u) - t;
+        if (Math.abs(dx) < 0.0000001)
+          break;
+        const d = sampleDerivX(u);
+        if (Math.abs(d) < 0.000001)
+          break;
+        u -= dx / d;
+      }
+      if (u < 0 || u > 1 || Math.abs(sampleX(u) - t) > 0.00001) {
+        let lo = 0;
+        let hi = 1;
+        u = t;
+        for (let i = 0;i < 20; i++) {
+          const x = sampleX(u);
+          if (Math.abs(x - t) < 0.0000001)
+            break;
+          if (t > x)
+            lo = u;
+          else
+            hi = u;
+          u = 0.5 * (lo + hi);
+        }
+      }
+      return sampleY(u);
+    };
+  }
+  var EASE = {
+    linear: (t) => clamp01(t),
+    expoOut: (t) => t >= 1 ? 1 : t <= 0 ? 0 : 1 - Math.pow(2, -10 * t),
+    expoIn: (t) => t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, 10 * (t - 1)),
+    power2Out: (t) => 1 - Math.pow(1 - clamp01(t), 2),
+    power3Out: (t) => 1 - Math.pow(1 - clamp01(t), 3),
+    power4Out: (t) => 1 - Math.pow(1 - clamp01(t), 4),
+    power3In: (t) => Math.pow(clamp01(t), 3),
+    power4In: (t) => Math.pow(clamp01(t), 4),
+    power3InOut: (t) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    },
+    snappyOut: cubicBezier(0.16, 1, 0.3, 1),
+    quintOut: cubicBezier(0.22, 1, 0.36, 1),
+    sharpOut: cubicBezier(0.19, 1, 0.22, 1),
+    scrollInOut: cubicBezier(0.68, 0, 0.22, 1),
+    power2InOut: (t) => {
+      const x = clamp01(t);
+      return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    },
+    exitWhipIn: cubicBezier(0.7, 0, 0.84, 0),
+    iconPop: cubicBezier(0.22, 1.08, 0.36, 1)
+  };
+
+  // src/scenes/scene4.runtime.ts
+  var STREAM_ITEMS = [
+    { id: "s4-p1-l1", startFrame: 62, endFrame: 76 },
+    { id: "s4-p1-l2", startFrame: 80, endFrame: 93 },
+    { id: "s4-thead", startFrame: 97, endFrame: 106 },
+    { id: "s4-row-1", startFrame: 107, endFrame: 118 },
+    { id: "s4-row-2", startFrame: 115, endFrame: 126 },
+    { id: "s4-row-3", startFrame: 122, endFrame: 133 },
+    { id: "s4-row-4", startFrame: 129, endFrame: 140 },
+    { id: "s4-p2-l1", startFrame: 140, endFrame: 155 },
+    { id: "s4-p2-l2", startFrame: 153, endFrame: 168 },
+    { id: "s4-b1", startFrame: 176, endFrame: 192 },
+    { id: "s4-b2", startFrame: 189, endFrame: 207 }
+  ];
+  function applySoftMask(el, progress) {
+    if (progress <= 0) {
+      el.style.opacity = "0";
+      el.style.webkitMaskImage = "none";
+      el.style.maskImage = "none";
+      return;
+    }
+    el.style.opacity = "1";
+    if (progress >= 1) {
+      el.style.webkitMaskImage = "none";
+      el.style.maskImage = "none";
+      return;
+    }
+    const lead = progress * 110;
+    const solid = Math.max(0, lead - 10);
+    const grad = `linear-gradient(90deg, #000 0%, #000 ${solid.toFixed(2)}%, transparent ${lead.toFixed(2)}%)`;
+    el.style.webkitMaskImage = grad;
+    el.style.maskImage = grad;
+  }
+  function applyShimmer(el, centerPct, active) {
+    if (!active) {
+      el.style.backgroundImage = "none";
+      el.style.color = "#8c8c8c";
+      return;
+    }
+    const left = centerPct - 18;
+    const right = centerPct + 18;
+    el.style.color = "transparent";
+    el.style.backgroundImage = `linear-gradient(90deg, #7c7c7c 0%, #7c7c7c ${left.toFixed(1)}%, #ffffff ${centerPct.toFixed(1)}%, #7c7c7c ${right.toFixed(1)}%, #7c7c7c 100%)`;
+  }
+  function initScene4() {
+    const viewport = document.getElementById("s4-viewport");
+    const tool1 = document.getElementById("s4-tool-1");
+    const tool2 = document.getElementById("s4-tool-2");
+    const streamEls = STREAM_ITEMS.map((item) => ({
+      item,
+      el: document.getElementById(item.id)
+    }));
+    const updateDynamic = (t) => {
+      const shimmerActive = t >= frameToSec(30) && t <= frameToSec(64);
+      if (shimmerActive) {
+        const p1 = clamp01((t - frameToSec(32)) / frameToSec(28));
+        const p2 = clamp01((t - frameToSec(38)) / frameToSec(26));
+        applyShimmer(tool1, lerp(-15, 115, p1), true);
+        applyShimmer(tool2, lerp(-15, 115, p2), true);
+      } else {
+        applyShimmer(tool1, 0, false);
+        applyShimmer(tool2, 0, false);
+      }
+      for (const { item, el } of streamEls) {
+        const startT = frameToSec(item.startFrame);
+        const durT = frameToSec(item.endFrame - item.startFrame);
+        const p = clamp01((t - startT) / durT);
+        applySoftMask(el, p);
+      }
+      const exitP = clamp01((t - frameToSec(264)) / frameToSec(20));
+      if (exitP > 0) {
+        const e = EASE.expoIn(exitP);
+        viewport.style.filter = `blur(${(e * 7).toFixed(2)}px)`;
+        viewport.style.opacity = lerp(1, 0.35, e).toFixed(3);
+      } else {
+        viewport.style.filter = "none";
+        viewport.style.opacity = "1";
+      }
+    };
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-bubble", { opacity: 0 }, { opacity: 1, duration: frameToSec(8), ease: EASE.power2Out }, frameToSec(2));
+    tl.fromTo("#s4-bubble", { y: 54 }, { y: 0, duration: frameToSec(42), ease: EASE.expoOut }, frameToSec(2));
+    tl.fromTo("#s4-card", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: frameToSec(18), ease: EASE.snappyOut }, frameToSec(28));
+    tl.fromTo("#s4-worked", { opacity: 0 }, { opacity: 1, duration: frameToSec(8), ease: EASE.power2Out }, frameToSec(61));
+    tl.fromTo("#s4-divider", { opacity: 0 }, { opacity: 1, duration: frameToSec(8), ease: EASE.power2Out }, frameToSec(174));
+    tl.fromTo("#s4-actions", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: frameToSec(10), ease: EASE.power2Out }, frameToSec(209));
+    tl.fromTo(viewport, { y: 0 }, { y: -242, duration: frameToSec(80), ease: EASE.scrollInOut }, frameToSec(134));
+    tl.to(viewport, { y: -525, duration: frameToSec(30), ease: EASE.expoIn }, frameToSec(254));
+    const proxy = { t: 0 };
+    tl.fromTo(proxy, { t: 0 }, {
+      t: 4.75,
+      duration: 4.75,
+      ease: "none",
+      onUpdate: () => updateDynamic(proxy.t)
+    }, 0);
+    updateDynamic(0);
+    window.__timelines["scene-4-chat"] = tl;
+    tl.seek(0);
+  }
+  initScene4();
+})();
+
+  </script>
+</template>

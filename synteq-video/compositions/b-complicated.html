@@ -1,0 +1,69 @@
+<!-- 3.200s - 5.600s (frames 192-336)  "That's where things" -> "Get complicated." over the console screenshots, then the whip into the collage.
+     The 3D screenshots are a plate cut from the reference (assets/video/b-screens.mp4, text painted out up to frame 252). -->
+<template id="b-complicated-template">
+  <div data-composition-id="b-complicated" data-width="1920" data-height="1080">
+    <div class="scene paper">
+      <video id="b-plate" class="plate" src="assets/video/b-screens.mp4" data-start="0" data-duration="2.4" data-track-index="0" muted playsinline></video>
+      <div class="txt w-thats">That’s</div>
+      <div class="txt w-where">where</div>
+      <div class="txt w-things">things</div>
+      <div class="txt w-get">Get</div>
+      <div class="txt w-comp">complicated.</div>
+    </div>
+
+    <style>
+      [data-composition-id="b-complicated"] .plate { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      [data-composition-id="b-complicated"] .txt { font-size: 84px; letter-spacing: -0.05em; color: #333; opacity: 0; transform-origin: 50% 50%; }
+    </style>
+
+    <script>
+      (() => {
+        const { F, track } = Kit;
+        const F0 = 192;
+        const root = document.querySelector('[data-composition-id="b-complicated"]');
+        const $ = (s) => root.querySelector(s);
+
+        document.fonts.load('400 84px "Inter"', "That’s where things Get complicated.").then(() => {
+          const tl = gsap.timeline({ paused: true });
+          const t = (el, prop, samples) => track(tl, el, prop, samples, F0);
+          const BASE = 574;
+
+          // each word: tracked centre-x and scale, relative to where it comes to rest
+          const words = [
+            { el: $(".w-thats"), left: 605, rest: 711, gone: 240,
+              cx: [[192, 512], [193, 578.5], [194, 611], [195, 627.5], [197, 646.5], [199, 659], [204, 679.5], [207, 688.5], [211, 697], [214, 702], [219, 708], [225, 711], [229, 711], [232, 709], [234, 706.5], [236, 702], [237, 698.5], [238, 694], [239, 686.5]],
+              sc: [[192, 1.9], [193, 1.684], [194, 1.538], [195, 1.467], [196, 1.41], [198, 1.321], [199, 1.292], [204, 1.193], [206, 1.165], [211, 1.113], [216, 1.08], [218, 1.071], [225, 1.038], [228, 1.028], [236, 1.009], [239, 1.01]],
+              op: [[192, 0.6], [195, 0.68], [198, 0.9], [200, 1]], blur: [[192, 9], [193, 7], [196, 4], [200, 0]] },
+            { el: $(".w-where"), left: 853.5, rest: 965, gone: 244,
+              cx: [[200, 965], [218, 965.5], [223, 964.5], [230, 961], [236, 954.5], [239, 948.5], [240, 945.5], [242, 937], [243, 929]],
+              sc: [[200, 1.42], [201, 1.36], [202, 1.31], [203, 1.28], [204, 1.256], [205, 1.229], [206, 1.211], [209, 1.166], [211, 1.143], [215, 1.108], [222, 1.063], [230, 1.031], [233, 1.022], [238, 1.009], [243, 1.008]],
+              op: [[200, 0.9], [202, 1]], blur: [[200, 6], [202, 3], [205, 0]] },
+            { el: $(".w-things"), left: 1098.75, rest: 1208.5, gone: 248,
+              cx: [[208, 1302], [209, 1281], [210, 1267.5], [211, 1260], [212, 1254.5], [213, 1250.5], [216, 1241], [221, 1230], [235, 1208.5], [240, 1198.5], [242, 1193.5], [245, 1182], [246, 1176], [247, 1167]],
+              sc: [[208, 1.38], [209, 1.321], [210, 1.253], [211, 1.221], [214, 1.162], [217, 1.125], [223, 1.08], [226, 1.062], [228, 1.048], [231, 1.036], [239, 1.016], [243, 1.004], [247, 1.008]],
+              op: [[208, 0.95], [209, 1]], blur: [[208, 4], [210, 1.5], [212, 0]] },
+            { el: $(".w-get"), left: 694, rest: 755.5, gone: 253,
+              cx: [[244, 812], [245, 787], [246, 778.5], [248, 769.5], [250, 764], [252, 760.5]],
+              sc: [[244, 1.1], [245, 1.03], [246, 1.012], [250, 1.005], [252, 1.005]],
+              op: [[244, 0.9], [245, 1]], blur: [[244, 5], [246, 1], [247, 0]] },
+            { el: $(".w-comp"), left: 846, rest: 1072, gone: 253,
+              cx: [[248, 1124.5], [249, 1099], [250, 1089.5], [251, 1084], [252, 1080]],
+              sc: [[248, 1.03], [249, 1.01], [252, 1.003]],
+              op: [[248, 0.9], [249, 1]], blur: [[248, 5], [250, 1], [251, 0]] },
+          ];
+          words.forEach(({ el, left, rest, gone, cx, sc, op, blur }) => {
+            Kit.at(el, left, BASE);
+            t(el, "x", cx.map(([f, v]) => [f, v - rest]));
+            t(el, "scale", sc);
+            t(el, "opacity", op);
+            t(el, "filter", blur.map(([f, v]) => [f, `blur(${v}px)`]));
+            tl.set(el, { opacity: 0 }, F(gone - F0));
+          });
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["b-complicated"] = tl;
+        });
+      })();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,110 @@
+<!-- 7.233s - 8.967s (frames 434-538)  the chores list: a column of cards that the camera rides down while the pointer circles the focused card -->
+<template id="d-cards-template">
+  <div data-composition-id="d-cards" data-width="1920" data-height="1080">
+    <div class="scene bg">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <filter id="d-mblur" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur class="mblur" in="SourceGraphic" stdDeviation="0 0"/></filter>
+      </defs></svg>
+      <div class="list"></div>
+      <div class="abs cursor"></div>
+    </div>
+
+    <style>
+      [data-composition-id="d-cards"] .bg { background: radial-gradient(900px 620px at 18% 0%, #f5f4f0 0%, #efeee9 70%), #efeee9; }
+      [data-composition-id="d-cards"] .list { position: absolute; inset: 0; filter: url(#d-mblur); }
+      [data-composition-id="d-cards"] .card { position: absolute; left: 339.5px; top: 0; width: 1266px; height: 673px; border-radius: 58px; background: #fff; transform-origin: 50% 50%; font-family: "Outfit", sans-serif; will-change: transform, filter; }
+      [data-composition-id="d-cards"] .card svg { position: absolute; left: 66px; top: 48px; width: 193px; height: 193px; }
+      [data-composition-id="d-cards"] .card h3 { position: absolute; left: 74px; top: 300px; font-size: 87px; line-height: 100px; font-weight: 500; letter-spacing: -0.01em; color: #101010; white-space: nowrap; }
+      [data-composition-id="d-cards"] .card p { position: absolute; left: 76px; top: 424px; font-size: 73px; line-height: 81px; font-weight: 400; letter-spacing: -0.005em; color: #747474; white-space: nowrap; }
+      [data-composition-id="d-cards"] .card > * { opacity: var(--ink, 1); }
+      [data-composition-id="d-cards"] .cursor { width: 63px; height: 76px; transform-origin: 31.5px 46px; opacity: 0; }
+    </style>
+
+    <script>
+      (() => {
+        const { F } = Kit;
+        const F0 = 434;
+        const root = document.querySelector('[data-composition-id="d-cards"]');
+        const $ = (s) => root.querySelector(s);
+
+        /* dotted glyphs: [x, y] on a 17.5px grid, centred in the 193px disc */
+        const ring = (cx, cy) => [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]].map(([x, y]) => [cx + x, cy + y]);
+        const steps = [...ring(1, -1), ...ring(-1, 1)].filter(([x, y], i, a) => a.findIndex(([u, v]) => u === x && v === y) === i);
+        const shield = (() => {
+          const pts = [[0, -3.3], [2.9, -2], [2.9, 0.6], [0, 3.4], [-2.9, 0.6], [-2.9, -2]], out = [];
+          const lens = pts.map((p, i) => Math.hypot(pts[(i + 1) % 6][0] - p[0], pts[(i + 1) % 6][1] - p[1]));
+          const total = lens.reduce((a, b) => a + b, 0), N = 17;
+          for (let n = 0; n < N; n++) {
+            let d = (n / N) * total, i = 0;
+            while (d > lens[i]) d -= lens[i++];
+            const a = pts[i], b = pts[(i + 1) % 6], k = d / lens[i];
+            out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]);
+          }
+          return out;
+        })();
+        const bars = [[-2, 2], [-1, 2], [0, 2], [1, 2], [2, 2], [-1, 1], [0, 1], [1, 1], [2, 1], [0, 0], [1, 0], [2, 0], [1, -1], [2, -1], [2, -2]];
+        const disc = (id, top, bottom, dots) =>
+          `<svg viewBox="-96.5 -96.5 193 193"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>` +
+          `<circle r="96.5" fill="url(#${id})"/>${dots.map(([x, y]) => `<circle cx="${(x * 17.5).toFixed(1)}" cy="${(y * 17.5).toFixed(1)}" r="6.2" fill="#fff"/>`).join("")}</svg>`;
+
+        const cards = [
+          ["Scaling", "Automatically adding resources<br>as demand grows.", disc("d-g0", "#c44dff", "#f3bfff", bars)],
+          ["CI/CD", "Automatically building, testing<br>and deploying code.", disc("d-g1", "#fc8452", "#fdb68d", steps)],
+          ["Security", "Protecting applications and<br>infrastructure.", disc("d-g2", "#fd5052", "#fec8c7", shield)],
+          ["CI/CD", "Automatically building, testing<br>and deploying code.", disc("d-g3", "#4a3cff", "#dcdcfe", steps)],
+          ["Scaling", "Automatically adding resources<br>as demand grows.", disc("d-g4", "#c44dff", "#f3bfff", bars)],
+        ];
+        const list = $(".list");
+        const els = cards.map(([title, body, icon]) => {
+          const el = document.createElement("div");
+          el.className = "card";
+          el.innerHTML = `${icon}<h3>${title}</h3><p>${body}</p>`;
+          list.appendChild(el);
+          return el;
+        });
+
+        /* scroll position in cards, tracked from the reference: card i is in focus when p === i */
+        const P = [[434, -1.25], [436, -0.42], [438, 0.09], [440, 0.31], [442, 0.48], [444, 0.61], [446, 0.71], [448, 0.79], [450, 0.85], [452, 0.89], [454, 0.92], [456, 0.937], [458, 0.947], [460, 0.954], [462, 0.962], [464, 0.973], [466, 0.988], [468, 1.004], [470, 1.027], [472, 1.054], [474, 1.092], [476, 1.138], [478, 1.2], [480, 1.286], [482, 1.4], [484, 1.5], [486, 1.59], [488, 1.668], [490, 1.734], [492, 1.786], [494, 1.827], [496, 1.86], [498, 1.89], [500, 1.911], [502, 1.932], [504, 1.95], [506, 1.967], [508, 1.986], [510, 2.009], [512, 2.033], [514, 2.059], [516, 2.089], [518, 2.123], [520, 2.161], [522, 2.206], [524, 2.26], [526, 2.326], [528, 2.4], [530, 2.49], [532, 2.6], [534, 2.76], [536, 3], [538, 3.3]];
+        const pAt = (f) => {
+          if (f <= P[0][0]) return P[0][1];
+          for (let i = 1; i < P.length; i++) if (f <= P[i][0]) { const [fa, a] = P[i - 1], [fb, b] = P[i]; return a + ((b - a) * (f - fa)) / (fb - fa); }
+          return P[P.length - 1][1];
+        };
+        const FOCUS_Y = 590, PITCH = 665, mblur = $(".mblur");
+        const layout = (f) => {
+          const p = pAt(f), speed = Math.abs(pAt(f + 0.5) - pAt(f - 0.5)) * PITCH; // px per frame
+          els.forEach((el, i) => {
+            const d = (i - p) * PITCH, off = Math.sqrt(d * d + 1600) - 40;
+            const scale = 1 - 0.00032 * off, defocus = Math.min(7, Math.max(0, (off - 170) / 70));
+            el.style.transform = `translate3d(0, ${(FOCUS_Y + d - 336.5).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+            el.style.filter = defocus > 0.05 ? `blur(${defocus.toFixed(2)}px)` : "none";
+            el.style.setProperty("--ink", (1 - 0.45 * Math.min(1, Math.max(0, (off - 150) / 260))).toFixed(3));
+          });
+          mblur.setAttribute("stdDeviation", `0 ${(speed > 6 ? speed * 0.22 : 0).toFixed(2)}`);
+        };
+
+        const tl = gsap.timeline({ paused: true });
+        const clock = { f: F0 };
+        tl.fromTo(clock, { f: F0 }, { f: 538, duration: F(538 - F0), ease: "none", onUpdate: () => layout(clock.f) }, 0);
+        layout(F0);
+
+        /* pointer: tracked centroid and heading */
+        const cur = $(".cursor");
+        cur.innerHTML = Kit.cursorSvg("#fc4e28");
+        const t = (prop, samples, map = (v) => v) => Kit.track(tl, cur, prop, samples.map(([f, v]) => [f, map(v)]), F0);
+        gsap.set(cur, { scale: 2.7 });
+        tl.set(cur, { opacity: 1 }, F(436 - F0));
+        t("x", [[436, 1800], [438, 1748.1], [439, 1712.4], [440, 1684.5], [441, 1661.9], [442, 1643.5], [443, 1628.1], [445, 1604.4], [447, 1587.4], [450, 1570.3], [461, 1533], [464, 1519.5], [467, 1501.9], [470, 1478.3], [472, 1458], [474, 1431.3], [475, 1414.9], [476, 1395.9], [477, 1374.2], [478, 1349], [479, 1319.2], [480, 1283.2], [481, 1239.1], [482, 1183.7], [483, 1112.4], [484, 1022.6], [485, 921.7], [486, 831], [487, 760.5], [488, 705.4], [489, 662.3], [490, 627.1], [491, 597.5], [492, 572.3], [493, 550.6], [494, 531.5], [495, 514.7], [497, 486.5], [499, 463.8], [501, 445.6], [503, 430.7], [506, 413.8], [509, 402.3], [512, 395.1], [515, 391.7], [518, 392], [521, 395.7], [524, 403.2], [527, 414.2], [530, 428.8], [532, 442], [534, 459.1], [535, 470.7], [536, 484.6], [537, 503.6], [538, 528]], (v) => v - 31.5);
+        t("y", [[436, 1100], [438, 1020.9], [440, 956], [441, 926.6], [442, 901.3], [443, 879.2], [444, 859.8], [446, 827.2], [448, 801.5], [450, 781], [453, 758], [455, 747.2], [457, 739.4], [459, 734.4], [461, 731.9], [465, 733.4], [473, 744.6], [477, 746], [480, 745.3], [483, 737.8], [484, 737.2], [486, 742], [488, 743.6], [499, 741.8], [504, 738.5], [509, 731.5], [513, 722.3], [517, 708.8], [521, 690.1], [524, 671.2], [527, 646.2], [529, 624.8], [530, 611.8], [531, 597], [532, 579.8], [533, 560], [534, 536.2], [535, 507.6], [536, 470.6], [537, 421.9], [538, 360]], (v) => v - 46);
+        t("rotation", [[436, -54], [438, -50], [440, -44], [442, -41], [444, -39], [446, -38], [448, -37], [450, -36], [454, -36], [456, -37], [458, -38], [460, -41], [462, -45], [464, -50], [466, -56], [468, -65], [470, -76], [472, -87], [474, -93], [476, -92], [478, -89], [480, -83], [482, -72], [484, -50], [486, -28], [488, -12], [490, -2], [492, 7], [494, 15], [496, 21], [498, 25], [500, 28], [502, 32], [504, 35], [506, 37], [508, 39], [510, 40], [512, 42], [514, 43], [518, 44], [530, 44], [534, 43], [536, 41]]);
+        t("filter", [[479, "blur(0px)"], [482, "blur(3px)"], [485, "blur(5px)"], [488, "blur(2px)"], [490, "blur(0px)"], [530, "blur(0px)"], [537, "blur(4px)"]]);
+
+        /* the whole column smears as the camera whips out */
+        Kit.track(tl, $(".scene"), "filter", [[528, "blur(0px)"], [532, "blur(3px)"], [535, "blur(7px)"], [537, "blur(11px)"]], F0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["d-cards"] = tl;
+      })();
+    </script>
+  </div>
+</template>

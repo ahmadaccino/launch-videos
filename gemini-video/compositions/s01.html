@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #s01-mound {
+      position: absolute;
+      left: 1063px;
+      top: 0;
+    }
+    #s01-wait {
+      position: absolute;
+      left: 971px;
+      top: 534px;
+      width: 0;
+      height: 0;
+    }
+    #s01-wait span {
+      position: absolute;
+      left: -400px;
+      width: 800px;
+      top: -90px;
+      line-height: 180px;
+      text-align: center;
+      font-size: 141px;
+      font-weight: 400;
+      letter-spacing: -3px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="s01-stage" class="clip gv-fill" data-start="0" data-duration="1.4" data-track-index="1" data-layout-allow-overflow>
+      <div id="s01-mound"></div>
+      <div id="s01-wait"><span id="s01-wait-t">Wait!</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const f = GV.clock(0);
+
+      // the dot sphere surfacing at the bottom edge, out of focus
+      const sph = GV.sphere(document.querySelector("#s01-mound"), { R: 430, id: "s01sph", dot: 11, blur: 8, tilt: 30 });
+      GV.keys(tl, "#s01-mound", "y", [[0, 1700], [12, 1560], [16, 1400], [18, 1280], [20, 1190], [24, 1110], [28, 1065], [32, 1030], [36, 990], [40, 950]], f);
+      GV.keys(tl, "#s01-mound", "filter", [[0, "blur(7px)"], [22, "blur(2.5px)"], [28, "blur(3px)"], [36, "blur(16px)"]], f);
+      GV.drive(tl, 0, f(42), (t) => sph.render({ phase: t, wave: 0.1, top: "#2f86ff", mid: "#2a7cf2", bottom: "#1d63d6" }));
+
+      // "Wait!": slides in from the right on a long tail, cools from blue to white, then recedes into the light
+      GV.keys(tl, "#s01-wait", "opacity", [[0, 0], [2, 0], [3, 1]], f);
+      tl.fromTo("#s01-wait", { x: 72.5 }, { x: 0, duration: GV.frames(22.2), ease: GV.bez(0, 0.497, 0.168, 0.901), immediateRender: false }, f(3));
+      tl.fromTo("#s01-wait-t", { color: "#3f7ae0" }, { color: "#ffffff", duration: GV.frames(20), ease: "power3.out", immediateRender: false }, f(3));
+      GV.keys(tl, "#s01-wait-t", "scale", [[10, 1], [14, 0.99], [18, 0.977], [22, 0.957], [26, 0.92], [30, 0.86], [34, 0.78], [38, 0.68], [42, 0.6]], f);
+      GV.keys(tl, "#s01-wait-t", "y", [[12, 0], [20, -3], [24, -9], [28, -23], [32, -52], [36, -95], [40, -150]], f);
+      GV.keys(tl, "#s01-wait-t", "filter", [[0, "blur(0px)"], [24, "blur(0px)"], [28, "blur(2px)"], [32, "blur(7px)"], [36, "blur(13px)"], [40, "blur(18px)"]], f);
+      GV.keys(tl, "#s01-wait-t", "opacity", [[0, 1], [28, 1], [32, 0.8], [36, 0.45], [39, 0]], f);
+
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

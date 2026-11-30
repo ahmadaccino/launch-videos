@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+  </style>
+  <div id="root" data-composition-id="fx" data-width="1920" data-height="1080" data-layout-ignore>
+    <!-- light bands that sweep up the frame over the scene changes -->
+    <div id="fx-a" class="clip gv-fill" data-start="0" data-duration="2.2" data-track-index="1"><div id="fx-a-band" class="gv-band"></div></div>
+    <div id="fx-b" class="clip gv-fill" data-start="3.4" data-duration="1.6" data-track-index="1"><div id="fx-b-band" class="gv-band"></div></div>
+    <div id="fx-c" class="clip gv-fill" data-start="4.7" data-duration="1.3" data-track-index="1"><div id="fx-c-band" class="gv-band"></div></div>
+    <div id="fx-d" class="clip gv-fill" data-start="9.6" data-duration="1.2" data-track-index="1"><div id="fx-d-band" class="gv-band"></div></div>
+    <div id="fx-e" class="clip gv-fill" data-start="77.6" data-duration="1.6" data-track-index="1"><div id="fx-e-band" class="gv-band"></div></div>
+    <div id="fx-f" class="clip gv-fill" data-start="85.6" data-duration="1.6" data-track-index="1"><div id="fx-f-band" class="gv-band"></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const f = GV.clock(0);
+      const q = (s) => document.querySelector(s);
+
+      // A: blue, narrow. Creeps in under "Wait!", then sweeps up and parks above the frame.
+      GV.lightBand(q("#fx-a-band"), "#bcd6fd", "#478efa", 300, "#1c4f9e");
+      GV.keys(tl, "#fx-a-band", "y", [[0, 2300], [4, 2080], [8, 1900], [12, 1740], [16, 1600], [20, 1480], [24, 1370], [28, 1250], [30, 1180], [32, 1090], [34, 985], [36, 880], [38, 756], [40, 540], [42, 324], [44, 108], [46, -60], [48, -130], [52, -210], [58, -300], [64, -420]], f);
+      GV.keys(tl, "#fx-a-band", "opacity", [[0, 1], [46, 1], [60, 0.55], [66, 0]], f);
+
+      // B: green, wide. Ends the sphere scene.
+      GV.lightBand(q("#fx-b-band"), "#e2fdd6", "#22f070", 640, "#0d9a45");
+      GV.keys(tl, "#fx-b-band", "y", [[104, 3300], [112, 2700], [116, 2400], [120, 2100], [122, 1960], [124, 1800], [126, 1600], [128, 1380], [130, 1031], [132, 860], [134, 504], [136, 48], [138, -520], [140, -1050], [142, -1500], [146, -2400]], f);
+
+      // C: green, wide and fast. Ends the giant "We launched".
+      GV.lightBand(q("#fx-c-band"), "#e5fbd7", "#22f070", 560, "#0d9a45");
+      GV.keys(tl, "#fx-c-band", "y", [[142, 3300], [146, 2700], [148, 2540], [150, 2480], [152, 2370], [154, 2260], [156, 2150], [158, 1980], [160, 1810], [162, 1580], [164, 1076], [166, 790], [168, 272], [170, -350], [172, -1100], [176, -2400]], f);
+
+      // D: green into the "Create new voice" gradient.
+      GV.lightBand(q("#fx-d-band"), "#e6fbd8", "#22f070", 560, "#0d9a45");
+      GV.keys(tl, "#fx-d-band", "y", [[288, 3000], [292, 2500], [296, 2250], [300, 2043], [302, 1930], [304, 1820], [306, 1610], [308, 1250], [310, 960], [312, 502], [314, 6], [316, -700], [318, -1500], [320, -2400]], f);
+
+      // E: green, off the "Use voice" click.
+      GV.lightBand(q("#fx-e-band"), "#e4ffd3", "#22f878", 520, "#0d9a45");
+      GV.keys(tl, "#fx-e-band", "y", [[2326, 2800], [2334, 2300], [2340, 1900], [2344, 1680], [2346, 1574], [2348, 1444], [2350, 1314], [2352, 1160], [2354, 1006], [2356, 574], [2358, 319], [2360, 87], [2362, -180], [2364, -420], [2368, -900], [2372, -1500]], f);
+      GV.keys(tl, "#fx-e-band", "opacity", [[2326, 0], [2357, 0], [2358, 1], [2360, 1], [2372, 0]], f);
+
+      // F: green, into the end card.
+      GV.lightBand(q("#fx-f-band"), "#d6fccf", "#22f070", 540, "#0d9a45");
+      GV.keys(tl, "#fx-f-band", "y", [[2568, 3000], [2572, 2400], [2576, 2050], [2580, 1820], [2582, 1766], [2584, 1700], [2586, 1620], [2588, 1450], [2590, 1200], [2592, 967], [2594, 824], [2596, 574], [2598, 317], [2600, 0], [2602, -500], [2604, -1100], [2608, -2400]], f);
+
+      window.__timelines["fx"] = tl;
+    })();
+  </script>
+</template>

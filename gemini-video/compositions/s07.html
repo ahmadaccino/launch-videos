@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #s07-left {
+      position: absolute;
+      left: 394px;
+      top: 0;
+      width: 1136px;
+      height: 0;
+    }
+    #s07-left i {
+      position: absolute;
+      left: 0;
+      top: -145px;
+      width: 1136px;
+      height: 290px;
+      border-radius: 145px;
+      background: #fff;
+      filter: blur(11px);
+      display: block;
+    }
+    #s07-glow {
+      position: absolute;
+      left: 1480px;
+      top: 60px;
+      width: 880px;
+      height: 960px;
+      border-radius: 50%;
+      color: #109a48;
+      background: radial-gradient(closest-side, currentColor 0%, transparent 100%);
+    }
+    .s07-card {
+      position: absolute;
+      left: 657px;
+      top: 0;
+      width: 1500px;
+      height: 470px;
+      border-radius: 54px;
+      background: linear-gradient(to bottom, #171717, #1c1c1c 60%);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.045);
+      font-family: "Inter", sans-serif;
+    }
+    .s07-card .ico {
+      position: absolute;
+      left: 259px;
+      top: 232px;
+    }
+    .s07-card b {
+      position: absolute;
+      left: 501.3px;
+      top: 91.8px;
+      font-size: 104px;
+      line-height: 130px;
+      font-weight: 500;
+      color: #c6c6c6;
+      white-space: nowrap;
+    }
+    .s07-card span {
+      position: absolute;
+      left: 496.3px;
+      top: 246.5px;
+      font-size: 83.8px;
+      line-height: 110px;
+      font-weight: 500;
+      color: #8a8a8a;
+      white-space: nowrap;
+    }
+    #s07-dof {
+      position: absolute;
+      left: 1500px;
+      top: 0;
+      width: 420px;
+      height: 1080px;
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+      mask-image: linear-gradient(to right, transparent, #000 45%);
+    }
+    #s07-cap {
+      position: absolute;
+      left: -10.5px;
+      top: 452.8px;
+      width: 600px;
+      text-align: right;
+      font-size: 65.4px;
+      line-height: 82px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
+    <div id="s07-stage" class="clip gv-fill" data-start="0" data-duration="7.87" data-track-index="1" data-layout-allow-overflow>
+      <div id="s07-left"><i></i></div>
+      <div id="s07-all" class="gv-fill">
+        <div id="s07-cards" class="gv-fill">
+          <div id="s07-c1" class="s07-card"><div class="ico" id="s07-i1"></div><b>Option 1</b><span>Ready to play</span></div>
+          <div id="s07-c2" class="s07-card"><div class="ico" id="s07-i2"></div><b>Option 2</b><span>Ready to play</span></div>
+          <div id="s07-c3" class="s07-card"><div class="ico" id="s07-i3"></div><b>Option 3</b><span>Ready to play</span></div>
+        </div>
+        <div id="s07-dof"></div>
+        <div id="s07-glow" data-layout-allow-occlusion></div>
+        <div id="s07-cap"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 660, f = GV.clock(S);
+      const q = (s) => document.querySelector(s);
+
+      // the white button from the previous shot finishes leaving
+      GV.keys(tl, "#s07-left", "y", [[660, 268], [661, 139], [662, -13], [663, -121], [664, -300]], f);
+
+      /* ── cards: each one keyed from its measured top edge; the incoming card trails the outgoing one ── */
+      const IN = [[663, 960], [664, 891], [665, 831], [666, 757], [667, 676], [668, 601], [669, 540], [670, 492], [671, 454], [672, 424], [673, 400], [674, 380], [675, 363], [676, 349], [677, 338], [678, 328], [679, 320], [680, 313], [681, 308], [682, 304], [683, 301], [684, 298], [685, 297]];
+      const OUT = [[718, 297], [720, 295], [722, 290], [724, 283], [726, 272], [728, 254], [730, 228], [732, 187], [734, 118], [736, 19], [738, -62], [740, -113], [742, -147], [744, -171], [746, -188], [748, -200], [750, -209], [752, -216], [754, -220], [756, -222], [758, -223]];
+      const NEXT = [[728, 1200], [730, 1130], [732, 1010], [734, 853], [736, 692], [738, 560], [740, 476], [742, 421], [744, 382], [746, 354], [748, 334], [750, 319], [752, 309], [754, 302], [756, 298], [758, 297]];
+      const shift = (keys, d, dy) => keys.map((k) => [k[0] + d, k[1] + (dy || 0)]);
+      const EXIT = [[876, 297], [878, 296], [880, 294], [882, 288], [884, 279], [886, 264], [888, 242], [890, 210], [892, 170], [894, 120], [895, 90]];
+      GV.keys(tl, "#s07-c1", "y", [[660, 1100]].concat(IN, OUT, shift(OUT, 62, -520).slice(1)), f);
+      GV.keys(tl, "#s07-c2", "y", [[660, 1200]].concat(NEXT, shift(OUT, 62)), f);
+      GV.keys(tl, "#s07-c3", "y", [[660, 1200]].concat(shift(NEXT, 62), EXIT), f);
+      // focus: the card at the centre is sharp, its neighbours sit back
+      const focus = (sel, keys) => {
+        GV.keys(tl, sel, "opacity", keys.map((k) => [k[0], k[1] ? 1 : 0.42]), f);
+        GV.keys(tl, sel, "filter", keys.map((k) => [k[0], k[1] ? "blur(0px)" : "blur(4px)"]), f);
+      };
+      focus("#s07-c1", [[660, 0], [666, 0], [676, 1], [730, 1], [738, 0]]);
+      focus("#s07-c2", [[660, 0], [736, 0], [746, 1], [792, 1], [800, 0]]);
+      focus("#s07-c3", [[660, 0], [798, 0], [808, 1]]);
+
+      const icons = [1, 2, 3].map((i) => GV.sphere(q("#s07-i" + i), { R: 150, id: "s07s" + i, dot: 3.6, arc: 9, step: 7, blur: 1.5, mirror: 0.5, tilt: 16, back: 0.3 }));
+      const WHITE = { top: "#f4f4f4", mid: "#dcdcdc", bottom: "#a8a8a8" };
+      const live = [[684, 742], [744, 804], [806, 895]];
+      GV.drive(tl, 0, f(895), (t) => {
+        const fr = f.fr(t), v = GV.voice(fr);
+        icons.forEach((ic, i) => {
+          const on = fr >= live[i][0] && fr < live[i][1] ? 1 : 0;
+          ic.render(Object.assign({ phase: t * 1.1 + i * 2, wave: 0.04 + on * GV.clamp(v * 1.4, 0, 0.9) }, WHITE));
+        });
+        q("#s07-glow").style.opacity = (GV.at([[660, 0], [664, 0], [672, 0.35], [690, 0.6], [884, 0.6], [894, 0.25]], fr) + 0.55 * v * GV.at([[660, 0], [680, 1]], fr)).toFixed(3);
+      });
+      GV.keys(tl, "#s07-glow", "color", [[660, "#109a48"], [732, "#109a48"], [742, "#1a8a78"], [752, "#2468a8"], [792, "#2468a8"], [800, "#3a4a50"], [810, "#8a7420"], [822, "#a88c0a"]], f);
+
+      /* ── caption: lit word by word with each take, reset when the next option arrives ── */
+      const cap = q("#s07-cap"), DIM = "rgba(255,255,255,0.3)";
+      const words = [["Well.", [688, 753, 826]], ["This", [695, 765, 847]], ["could", [701, 773, 857]], ["\n"], ["get", [709, 779, 865]], ["interesting.", [715, 787, 875]]];
+      const resets = [743, 801];
+      words.forEach((w, i) => {
+        if (w[0] === "\n") { cap.appendChild(document.createElement("br")); return; }
+        const s = document.createElement("span");
+        s.textContent = w[0] + (i < words.length - 1 && words[i + 1][0] !== "\n" ? " " : "");
+        cap.appendChild(s);
+        const keys = [[660, DIM]];
+        w[1].forEach((fr, r) => { keys.push([fr - 1, DIM], [fr + 1, "#ffffff"]); if (resets[r]) keys.push([resets[r] - 1, "#ffffff"], [resets[r] + 1, DIM]); });
+        GV.keys(tl, s, "color", keys, f);
+      });
+      GV.keys(tl, "#s07-cap", "opacity", [[660, 0], [682, 0], [687, 1]], f);
+
+      /* ── out ── */
+      GV.keys(tl, "#s07-all", "filter", [[660, "blur(0px)"], [886, "blur(0px)"], [888, "blur(3px)"], [890, "blur(8px)"], [892, "blur(14px)"], [894, "blur(20px)"]], f);
+      GV.keys(tl, "#s07-all", "opacity", [[660, 1], [890, 1], [894, 0.6]], f);
+
+      window.__timelines["s07"] = tl;
+    })();
+  </script>
+</template>

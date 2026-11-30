@@ -1,0 +1,154 @@
+<!-- 14.400s - 16.667s (frames 864-1000)  the app stack is dragged into a folder, then "We handle the" inside dotted corner marks -->
+<template id="h-folder-template">
+  <div data-composition-id="h-folder" data-width="1920" data-height="1080">
+    <div class="scene cream">
+      <div class="abs blob b1"></div><div class="abs blob b2"></div><div class="abs blob b3"></div><div class="abs blob b4"></div>
+      <div class="abs trail"></div>
+      <div class="abs world">
+        <svg class="abs folder" width="1920" height="1080" viewBox="0 0 1920 1080" overflow="visible">
+          <defs>
+            <linearGradient id="h-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fe4a25"/><stop offset=".1" stop-color="#fe4a25"/><stop offset=".2" stop-color="#d9421f"/><stop offset="1" stop-color="#d9421f"/></linearGradient>
+            <filter id="h-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#7a2a12" flood-opacity=".22"/></filter>
+          </defs>
+          <g class="fold">
+            <path class="back" fill="url(#h-back)" d="M0 22 Q0 0 22 0 H164 Q184 0 196 15 Q208 30 228 30 H401 Q417 30 417 46 V300 Q417 321 396 321 H22 Q0 321 0 300 Z"/>
+            <circle cx="144" cy="52" r="13" fill="#fff" opacity=".13"/><circle cx="158" cy="66" r="3" fill="#fff" opacity=".3"/>
+          </g>
+        </svg>
+        <div class="abs stack"></div>
+        <svg class="abs folder" width="1920" height="1080" viewBox="0 0 1920 1080" overflow="visible">
+          <g class="fold"><path class="front" fill="#fb4f39" filter="url(#h-shadow)" d=""/></g>
+        </svg>
+        <div class="abs cursor"></div>
+      </div>
+    </div>
+
+    <div class="scene handle">
+      <div class="abs marks"></div>
+      <div class="abs line"><span>We</span> <span>handle</span> <span>the</span></div>
+    </div>
+
+    <style>
+      [data-composition-id="h-folder"] .cream { background: #fdfaf3; }
+      [data-composition-id="h-folder"] .blob { border-radius: 50%; filter: blur(46px); opacity: 0; }
+      [data-composition-id="h-folder"] .b1 { left: 1160px; top: -120px; width: 620px; height: 190px; background: #fbe3c4; transform: rotate(-58deg); }
+      [data-composition-id="h-folder"] .b2 { left: 1560px; top: 830px; width: 420px; height: 250px; background: #f8d3a4; }
+      [data-composition-id="h-folder"] .b3 { left: 1300px; top: 720px; width: 460px; height: 200px; background: #fae0c0; transform: rotate(-18deg); }
+      [data-composition-id="h-folder"] .b4 { left: 240px; top: 760px; width: 520px; height: 190px; background: #fbe6cb; transform: rotate(-30deg); }
+      [data-composition-id="h-folder"] .trail, [data-composition-id="h-folder"] .world { width: 1920px; height: 1080px; }
+      [data-composition-id="h-folder"] .world { transform-origin: 967px 565px; }
+      [data-composition-id="h-folder"] .ghost { position: absolute; left: -160px; top: -160px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 140, 240, 0.85), rgba(255, 150, 240, 0.4) 55%, rgba(255, 160, 240, 0)); }
+      [data-composition-id="h-folder"] .stack { left: 0; top: 0; width: 536px; height: 487px; margin: -243.5px 0 0 -268px; }
+      [data-composition-id="h-folder"] .stack svg { width: 100%; height: 100%; display: block; }
+      [data-composition-id="h-folder"] .stack .stk-cursor-w { display: none; }
+      [data-composition-id="h-folder"] .cursor { width: 63px; height: 76px; transform-origin: 31.5px 37px; filter: drop-shadow(0 2px 3px rgba(120, 40, 18, 0.28)); }
+      [data-composition-id="h-folder"] .handle { visibility: hidden; background:
+          radial-gradient(900px 700px at 100% 100%, #fde0c8 0%, rgba(253, 226, 204, 0.6) 45%, rgba(253, 226, 204, 0) 100%),
+          radial-gradient(700px 600px at 100% 45%, rgba(251, 228, 206, 0.9) 0%, rgba(251, 228, 206, 0) 100%),
+          radial-gradient(800px 500px at 0% 100%, rgba(252, 240, 226, 0.9) 0%, rgba(252, 240, 226, 0) 100%),
+          #fdfcf7; }
+      [data-composition-id="h-folder"] .marks { width: 1920px; height: 1080px; transform-origin: 960px 545px; }
+      [data-composition-id="h-folder"] .marks i { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); visibility: hidden; }
+      [data-composition-id="h-folder"] .line { left: 965px; top: 537px; white-space: pre; font-size: 73px; line-height: 1; letter-spacing: -0.044em; color: #272322; }
+      [data-composition-id="h-folder"] .line span { display: inline-block; opacity: 0; }
+    </style>
+
+    <script>
+      (() => {
+        const { F, track, sample } = Kit;
+        const F0 = 864;
+        const root = document.querySelector('[data-composition-id="h-folder"]');
+        const $ = (s) => root.querySelector(s);
+        const at = (f) => F(f - F0);
+
+        document.fonts.load('400 73px "Inter"', "We handle the").then(() => {
+          const tl = gsap.timeline({ paused: true });
+          const t = (el, prop, samples) => track(tl, el, prop, samples, F0);
+
+          /* ---------- background bokeh ---------- */
+          [[".b1", [[864, 0.75], [876, 0.6], [888, 0.15], [896, 0]], -170, 40], [".b2", [[872, 0], [884, 0.8], [902, 0.7], [922, 0]], -230, -40], [".b3", [[896, 0], [906, 0.6], [918, 0.45], [934, 0.1], [960, 0.35]], -260, 30], [".b4", [[920, 0], [940, 0.4], [960, 0.6]], 120, -60]].forEach(([sel, op, dx, dy]) => {
+            t($(sel), "opacity", op);
+            tl.fromTo($(sel), { x: 0, y: 0 }, { x: dx, y: dy, duration: at(960), ease: "none" }, 0);
+          });
+
+          /* ---------- tracked pointer path (bbox centre) ---------- */
+          const CX = [[864, 1429], [866, 1483], [868, 1529], [870, 1568], [872, 1596], [874, 1610], [876, 1598], [878, 1553], [880, 1510], [882, 1472], [884, 1439], [886, 1411], [888, 1385], [890, 1363], [892, 1342], [894, 1325], [896, 1309], [898, 1295], [900, 1282], [902, 1271], [904, 1261], [906, 1253], [908, 1245], [910, 1238], [912, 1232], [914, 1228], [918, 1219], [922, 1212], [926, 1207], [930, 1200], [934, 1191], [938, 1180], [942, 1168], [944, 1160], [946, 1150], [948, 1139], [950, 1126], [954, 1105], [956, 1068], [958, 1036], [960, 1000]];
+          const CY = [[864, 1040], [866, 922], [868, 817], [870, 730], [872, 657], [874, 592], [876, 533], [878, 507], [880, 497], [882, 492], [884, 490], [890, 488], [900, 487], [906, 485], [912, 478], [918, 470], [924, 465], [930, 463], [940, 458], [946, 450], [950, 438], [954, 410], [956, 381], [958, 355], [960, 325]];
+          const CS = [[864, 1.4], [870, 1.55], [880, 1.48], [890, 1.4], [900, 1.34], [906, 1.3], [946, 1.3], [954, 1.1], [958, 0.95]];
+          const CR = [[864, -14], [876, -19], [900, -19], [915, -25], [950, -25], [958, -32]];
+          const K = [[870, 1], [872, 0.97], [874, 0.935], [876, 0.913], [878, 0.887], [880, 0.865], [884, 0.82], [888, 0.774], [892, 0.74], [896, 0.7], [898, 0.66], [900, 0.6], [902, 0.52], [904, 0.42], [906, 0.32], [908, 0.23], [910, 0.14], [912, 0.06]];
+          const GLOW = [[864, 1], [880, 1], [890, 0.6], [900, 0.36], [908, 0.2], [914, 0]];
+
+          /* folder: back-top y, how far the front flap has tipped open, flap drop below the back edge, final shrink */
+          const TOP = [[864, 500], [866, 478], [868, 459], [870, 446], [872, 438], [874, 431], [876, 427], [878, 423], [880, 419], [882, 417], [884, 414], [886, 412], [888, 411], [890, 410], [892, 408], [894, 407], [896, 406], [900, 405], [904, 404], [932, 404], [940, 406], [946, 407], [950, 408], [954, 410], [958, 415]];
+          const OPEN = [[866, 0], [868, 0.05], [872, 0.2], [876, 0.3], [880, 0.4], [884, 0.62], [888, 0.82], [892, 0.92], [896, 0.97], [904, 1], [912, 1], [920, 0.9], [930, 0.6], [940, 0.3], [950, 0.1], [958, 0]];
+          const DROP = [[866, 30], [868, 31], [870, 32], [873, 47], [880, 49], [890, 52], [900, 54], [930, 51]];
+          const SHRINK = [[940, 1], [944, 0.985], [948, 0.965], [950, 0.95], [952, 0.932], [954, 0.913], [956, 0.884], [958, 0.85], [960, 0.8]];
+
+          const folds = root.querySelectorAll(".fold"), front = $(".front"), world = $(".world");
+          const stack = $(".stack"), cur = $(".cursor"), trail = $(".trail");
+          stack.innerHTML = Kit.stackSvg();
+          cur.innerHTML = Kit.cursorSvg("#fb5433");
+          const ghosts = Array.from({ length: 12 }, () => { const g = document.createElement("div"); g.className = "ghost"; trail.appendChild(g); return g; });
+
+          Kit.perFrame(tl, F0, 960, (f) => {
+            const top = sample(TOP, f), o = sample(OPEN, f), d = sample(DROP, f);
+            folds.forEach((g) => g.setAttribute("transform", `translate(758 ${top.toFixed(2)})`));
+            const xl = 2 - 20 * o, xr = 417 + 29 * o, yl = d + 37, yr = d;
+            front.setAttribute("d", `M${xl} ${yl + 22} Q${xl} ${yl} ${xl + 22} ${yl} H${xl + 172} Q${xl + 192} ${yl} ${xl + 204} ${yl - 18.5} Q${xl + 216} ${yr} ${xl + 236} ${yr} H${xr - 22} Q${xr} ${yr} ${xr - 1} ${yr + 22} L418 299 Q418 321 396 321 H24 Q2 321 2 299 Z`);
+            world.style.transform = `scale(${sample(SHRINK, f).toFixed(4)})`;
+
+            const cx = sample(CX, f), cy = sample(CY, f), k = sample(K, f);
+            cur.style.transform = `translate(${(cx - 31.5).toFixed(2)}px, ${(cy - 37).toFixed(2)}px) rotate(${sample(CR, f).toFixed(2)}deg) scale(${sample(CS, f).toFixed(3)})`;
+            // the stack rides under the pointer, then lets go and drops into the folder
+            const free = Math.min(1, Math.max(0, (f - 896) / 12)), ease = free * free * (3 - 2 * free);
+            const sx = cx - 58 * k + (1100 - (cx - 58 * k)) * ease, sy = cy - 9 * k + (470 - (cy - 9 * k)) * ease;
+            stack.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) scale(${k.toFixed(4)})`;
+            stack.style.visibility = f >= 913 ? "hidden" : "visible";
+            const glow = sample(GLOW, f);
+            ghosts.forEach((g, i) => {
+              const fp = f - (i + 1) * 1.4;
+              g.style.transform = `translate(${sample(CX, fp).toFixed(1)}px, ${sample(CY, fp).toFixed(1)}px) scale(${(1 - i * 0.05).toFixed(2)})`;
+              g.style.opacity = (glow * (0.62 - i * 0.045)).toFixed(3);
+            });
+          });
+          t(world, "filter", [[864, "blur(12px)"], [866, "blur(7px)"], [868, "blur(3px)"], [870, "blur(0px)"], [950, "blur(0px)"], [954, "blur(3px)"], [958, "blur(7px)"]]);
+          t(world, "opacity", [[864, 0.8], [867, 1]]);
+
+          /* ---------- "We handle the" ---------- */
+          const handle = $(".handle"), marks = $(".marks"), line = $(".line");
+          tl.set(handle, { visibility: "visible" }, at(960));
+          gsap.set(line, { xPercent: -50, yPercent: -50 });
+          t(line, "scale", [[960, 1.33], [962, 1.29], [964, 1.25], [966, 1.2], [968, 1.168], [970, 1.138], [972, 1.113], [974, 1.095], [976, 1.087], [978, 1.069], [980, 1.053], [982, 1.04], [984, 1.027], [986, 1.018], [988, 1.007], [990, 1], [992, 0.989], [994, 0.984], [996, 0.978], [998, 0.969]]);
+          t(line, "y", [[982, 0], [986, -4], [988, -6], [990, -9], [992, -14], [994, -19], [996, -27], [998, -42], [999, -56]]);
+          line.querySelectorAll("span").forEach((w, i) => {
+            const f = [960, 962, 966][i];
+            t(w, "x", [[f, 46], [f + 1, 32], [f + 3, 21], [f + 5, 15], [f + 7, 10], [f + 9, 4], [f + 11, 2], [f + 13, 0]]);
+            t(w, "opacity", [[f, 0.55], [f + 2, 1]]);
+            t(w, "filter", [[f, "blur(7px)"], [f + 2, "blur(2px)"], [f + 3, "blur(0px)"]]);
+          });
+
+          // corner marks: [x, y, diameter, colour, first frame]
+          const BIG = "#f6a368", MID = "#f5af7b", SOFT = "#f6bd94", DIM = "#fad6bb";
+          const dots = [
+            [474, 264, 20, BIG, 974], [1447, 264, 20, BIG, 972], [474, 415, 15, SOFT, 972], [1447, 416, 15, SOFT, 968],
+            [474, 341, 16, MID, 970], [560, 341, 12, DIM, 968], [643, 341, 12, DIM, 966], [729, 341, 12, DIM, 964], [1191, 342, 12, DIM, 960], [1277, 341, 12, DIM, 962], [1361, 341, 12, DIM, 964], [1447, 342, 16, MID, 966],
+            [474, 671, 20, BIG, 974], [1447, 677, 15, SOFT, 968], [474, 822, 15, SOFT, 968], [1447, 828, 20, BIG, 984],
+            [473, 748, 16, MID, 966], [560, 748, 13, DIM, 964], [643, 748, 13, DIM, 962], [729, 748, 13, DIM, 960], [1191, 751, 13, DIM, 960], [1277, 751, 13, DIM, 962], [1361, 751, 13, DIM, 964], [1447, 751, 16, MID, 966],
+          ];
+          dots.forEach(([x, y, d, c, f]) => {
+            const el = document.createElement("i");
+            el.style.cssText = `left:${x}px;top:${y}px;width:${d}px;height:${d}px;background:${c}`;
+            marks.appendChild(el);
+            tl.set(el, { visibility: "visible" }, at(f));
+          });
+          t(marks, "scale", [[960, 1.065], [962, 1.048], [964, 1.035], [966, 1.026], [968, 1.021], [970, 1.017], [972, 1.013], [976, 1.009], [980, 1.004], [985, 1], [998, 0.996]]);
+          t(marks, "y", [[990, 0], [994, -2], [996, -3], [998, -6], [999, -8]]);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["h-folder"] = tl;
+        });
+      })();
+    </script>
+  </div>
+</template>

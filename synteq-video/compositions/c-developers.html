@@ -1,0 +1,69 @@
+<!-- 5.600s - 7.233s (frames 336-434)  "Developers / Spend" around the photo window, then the four portraits with "hours dealing with".
+     Photos are a plate cut from the reference (assets/video/c-developers.mp4) with the headlines removed. -->
+<template id="c-developers-template">
+  <div data-composition-id="c-developers" data-width="1920" data-height="1080">
+    <div class="scene paper">
+      <video id="c-plate" class="plate" src="assets/video/c-developers.mp4" data-start="0" data-duration="1.63334" data-track-index="0" muted playsinline></video>
+      <div class="txt big w-dev">Developers</div>
+      <div class="txt big w-spend">Spend</div>
+      <div class="abs line">
+        <div class="txt w-hours">hours</div>
+        <div class="txt w-dealing">dealing</div>
+        <div class="txt w-with">with</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="c-developers"] .plate { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      [data-composition-id="c-developers"] .txt { opacity: 0; }
+      [data-composition-id="c-developers"] .big { font-size: 148px; font-weight: 500; letter-spacing: -0.05em; padding-right: 0.06em; }
+      [data-composition-id="c-developers"] .w-dev { background: linear-gradient(90deg, #171717 0%, #2b2c2f 30%, #3c3e42 55%, #4a4c51 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      [data-composition-id="c-developers"] .w-spend { color: #030301; }
+      [data-composition-id="c-developers"] .line { width: 1920px; height: 1080px; }
+      [data-composition-id="c-developers"] .line .txt { font-size: 115px; font-weight: 600; letter-spacing: -0.013em; color: #fff; }
+    </style>
+
+    <script>
+      (() => {
+        const { F, track } = Kit;
+        const F0 = 336;
+        const root = document.querySelector('[data-composition-id="c-developers"]');
+        const $ = (s) => root.querySelector(s);
+
+        Promise.all([document.fonts.load('500 148px "Inter"', "Developers Spend"), document.fonts.load('600 115px "Inter"', "hours dealing with")]).then(() => {
+          const tl = gsap.timeline({ paused: true });
+          const t = (el, prop, samples) => track(tl, el, prop, samples, F0);
+          const blur = (el, samples) => t(el, "filter", samples.map(([f, v]) => [f, `blur(${v}px)`]));
+
+          /* "Developers" rushes in from the left, coasts, then accelerates away; "Spend" mirrors it from the right */
+          const dev = $(".w-dev"), spend = $(".w-spend");
+          Kit.at(dev, 0, 229); Kit.at(spend, 0, 968);
+          t(dev, "x", [[336, -520], [338, -313], [340, -165], [342, -51], [344, -15], [346, 20], [348, 55], [350, 82], [352, 102], [354, 119], [356, 132], [358, 142], [360, 150], [362, 156], [364, 161], [366, 164], [368, 166], [370, 170], [372, 174], [374, 179], [376, 184], [378, 191], [380, 200], [382, 211], [384, 225], [386, 245], [388, 278], [390, 330]]);
+          t(dev, "opacity", [[336, 0.5], [340, 0.8], [344, 1]]);
+          blur(dev, [[336, 14], [340, 10], [343, 5], [346, 0], [384, 0], [386, 2], [388, 5], [389, 8]]);
+          t(spend, "x", [[336, 1960], [338, 1720], [340, 1640], [342, 1592], [344, 1506], [346, 1443], [348, 1395], [350, 1358], [352, 1328], [354, 1306], [356, 1288], [358, 1273], [360, 1262], [362, 1254], [364, 1247], [366, 1243], [368, 1238], [370, 1233], [372, 1226], [374, 1218], [376, 1209], [378, 1197], [380, 1183], [382, 1165], [384, 1140], [386, 1106], [388, 1048], [390, 960]]);
+          t(spend, "opacity", [[338, 0.5], [342, 0.8], [345, 1]]);
+          blur(spend, [[338, 14], [342, 9], [345, 4], [347, 0], [384, 0], [386, 2], [388, 6], [389, 9]]);
+
+          tl.set([dev, spend], { opacity: 0 }, F(390 - F0));
+
+          /* "hours dealing with": each word slides in from the right, six frames apart, then the line lifts away */
+          const line = $(".line");
+          const slide = [[0, 144], [1, 95], [2, 69], [4, 45], [6, 31], [8, 22], [10, 15], [12, 10], [14, 7], [16, 4], [18, 2], [20, 1], [22, 0]];
+          [[$(".w-hours"), 506, 390], [$(".w-dealing"), 845, 396], [$(".w-with"), 1275, 402]].forEach(([el, left, f]) => {
+            Kit.at(el, left, 593);
+            t(el, "x", slide.map(([d, v]) => [f + d, v]));
+            t(el, "opacity", [[f, 0.55], [f + 1, 0.9], [f + 2, 1]]);
+            blur(el, [[f, 8], [f + 1, 4], [f + 2, 1], [f + 3, 0]]);
+          });
+          t(line, "y", [[416, 0], [417, -1], [418, -3], [420, -5], [422, -8], [424, -13], [426, -18], [428, -27], [430, -42], [432, -68], [433, -86]]);
+          t(line, "opacity", [[422, 1], [428, 0.85], [433, 0.6]]);
+          blur(line, [[422, 0], [426, 1], [430, 2.5], [433, 4]]);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["c-developers"] = tl;
+        });
+      })();
+    </script>
+  </div>
+</template>

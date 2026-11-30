@@ -1,0 +1,103 @@
+<template id="s3-template">
+  <div data-composition-id="s3" data-width="1920" data-height="1080" data-start="0" data-duration="2.4333">
+    <style>
+      [data-composition-id="s3"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="s3"] .sky { position: absolute; left: 0; top: 0; width: 1920px; height: 3200px;
+        background: linear-gradient(180deg, rgba(253,253,253,0) 0px, rgba(236,245,249,0.9) 120px, #cfe6f0 260px, #7fc4de 520px, #2f9fca 820px, #2399c4 1100px, #1f93c0 3200px); }
+      [data-composition-id="s3"] .cloud { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+      [data-composition-id="s3"] .group, [data-composition-id="s3"] .cards, [data-composition-id="s3"] .words { position: absolute; inset: 0; }
+      [data-composition-id="s3"] .headline { position: absolute; left: 811px; top: 362px; font: 500 118px/105px "Inter Tight", sans-serif;
+        letter-spacing: -0.045em; color: #033a5e; white-space: pre; }
+      [data-composition-id="s3"] .headline span { display: block; }
+      [data-composition-id="s3"] .card { position: absolute; border-radius: 22px; overflow: hidden; }
+      [data-composition-id="s3"] .card svg { display: block; width: 100%; height: 100%; }
+      [data-composition-id="s3"] .card-a { left: 305px; top: 312px; width: 393px; height: 312px; }
+      [data-composition-id="s3"] .card-b { left: 1188px; top: 568px; width: 373px; height: 297px; }
+      [data-composition-id="s3"] .fig { position: absolute; font: 400 30px/1 "Inter Tight", sans-serif; letter-spacing: -0.05em; color: #fdfdfd; white-space: pre; }
+      [data-composition-id="s3"] .glow { position: absolute; left: -40px; top: 620px; width: 2000px; height: 1400px; border-radius: 50%;
+        background: radial-gradient(closest-side, #fff 0%, rgba(255,255,255,0.97) 40%, rgba(255,255,255,0.6) 70%, rgba(255,255,255,0) 100%); opacity: 0; }
+      [data-composition-id="s3"] .white { position: absolute; inset: 0; background: #fdfdfd; opacity: 0; }
+    </style>
+    <div class="sky"></div>
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <!-- soft, lumpy edge for the cloud shapes -->
+        <filter id="s3-fluff" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="4" seed="7" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="110" xChannelSelector="R" yChannelSelector="G" result="d" />
+          <feGaussianBlur in="d" stdDeviation="16" />
+        </filter>
+        <linearGradient id="s3-shade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" /><stop offset="0.7" stop-color="#f1f3f4" /><stop offset="1" stop-color="#c9cdd1" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <!-- high bank: settles top-right -->
+    <svg class="cloud cloud-high" viewBox="0 0 1920 1080">
+      <g filter="url(#s3-fluff)" fill="url(#s3-shade)">
+        <ellipse cx="1240" cy="40" rx="560" ry="150" /><ellipse cx="1650" cy="150" rx="420" ry="190" /><ellipse cx="900" cy="-10" rx="330" ry="110" />
+        <ellipse cx="1480" cy="250" rx="260" ry="110" /><ellipse cx="1840" cy="330" rx="230" ry="150" /><ellipse cx="1080" cy="120" rx="250" ry="90" />
+      </g>
+    </svg>
+    <div class="group">
+      <div class="cards">
+      <div class="card card-a">
+        <!-- original illustration: a phone held up in front of blurred greenery -->
+        <svg viewBox="0 0 393 312">
+          <defs><linearGradient id="s3-ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c8f3a" /><stop offset="0.5" stop-color="#3f5a22" /><stop offset="1" stop-color="#22351a" /></linearGradient></defs>
+          <rect width="393" height="312" fill="url(#s3-ga)" />
+          <ellipse cx="70" cy="60" rx="120" ry="60" fill="#a7b25a" opacity="0.55" /><ellipse cx="330" cy="250" rx="130" ry="80" fill="#1b2a16" opacity="0.5" />
+          <g transform="rotate(-14 200 190)">
+            <rect x="118" y="36" width="168" height="330" rx="26" fill="#8fd9c6" /><rect x="126" y="44" width="152" height="314" rx="20" fill="#fff" />
+            <rect x="126" y="44" width="152" height="74" rx="20" fill="#e2463c" /><circle cx="158" cy="118" r="17" fill="#fff" /><circle cx="158" cy="118" r="12" fill="#f08a3c" />
+            <rect x="142" y="148" width="70" height="9" rx="4" fill="#1d2b3a" /><rect x="142" y="166" width="118" height="5" rx="2" fill="#b9c2cb" />
+            <rect x="142" y="178" width="104" height="5" rx="2" fill="#b9c2cb" /><rect x="142" y="190" width="88" height="5" rx="2" fill="#b9c2cb" />
+            <rect x="142" y="210" width="120" height="20" rx="10" fill="#0b97f6" /><rect x="142" y="250" width="60" height="6" rx="3" fill="#1d2b3a" />
+            <rect x="142" y="268" width="96" height="5" rx="2" fill="#b9c2cb" /><rect x="142" y="282" width="80" height="5" rx="2" fill="#b9c2cb" />
+          </g>
+          <path d="M268 150c26-8 52 8 62 40l22 122h-96l-18-70c-8-34 6-78 30-92z" fill="#e9b594" />
+        </svg>
+      </div>
+      <div class="card card-b">
+        <!-- original illustration: two people at a stall counter -->
+        <svg viewBox="0 0 373 297">
+          <rect width="373" height="297" fill="#efe9df" /><rect x="0" y="0" width="373" height="40" fill="#5b3a26" /><rect x="18" y="40" width="16" height="200" fill="#6a452e" />
+          <path d="M214 60c-10 30-10 52 0 70M232 56c12 26 14 46 6 68M224 58v70" stroke="#3f7a3a" stroke-width="6" fill="none" stroke-linecap="round" />
+          <rect x="0" y="196" width="373" height="26" fill="#4a2f1f" /><rect x="120" y="222" width="253" height="75" fill="#8fd6cf" />
+          <path d="M150 262c18-20 40-20 54 0s32 20 50 0 34-20 50 0" stroke="#e2463c" stroke-width="12" fill="none" stroke-linecap="round" />
+          <circle cx="116" cy="74" r="30" fill="#7a5238" /><circle cx="110" cy="42" r="20" fill="#241a14" />
+          <path d="M40 297c0-90 20-150 76-150 40 0 58 30 62 70l-40 12-6 68z" fill="#f6f1e6" /><path d="M150 206l52 6-6 16-50-4z" fill="#7a5238" />
+          <circle cx="282" cy="96" r="27" fill="#c98b62" /><path d="M254 96c0-30 14-44 30-44s28 12 28 40c-10-14-40-16-58 4z" fill="#2a1c15" />
+          <path d="M236 196c0-46 16-70 46-70s48 22 52 68z" fill="#9be05a" /><path d="M236 180l-40 24 8 12 44-18z" fill="#c98b62" />
+        </svg>
+      </div>
+      </div>
+      <div class="words">
+      <div class="headline"><span>skip</span><span>the</span><span class="w3">math</span></div>
+      <div class="fig" style="left:308px;top:380px" data-t="+56.00-78.43">+56.00-78.43</div>
+      <div class="fig" style="left:1008px;top:312px" data-t="5*345 / 45">5*345 / 45</div>
+      <div class="fig" style="left:1470px;top:648px" data-t="473/8 + 298">473/8 + 298</div>
+      <div class="fig" style="left:653px;top:761px" data-t="$899.00 + 18%">$899.00 + 18%</div>
+      </div>
+    </div>
+    <!-- low bank: settles bottom-left -->
+    <svg class="cloud cloud-low" viewBox="0 0 1920 1080">
+      <g filter="url(#s3-fluff)" fill="#ffffff">
+        <ellipse cx="330" cy="1010" rx="520" ry="210" /><ellipse cx="150" cy="880" rx="210" ry="170" /><ellipse cx="760" cy="1060" rx="520" ry="180" />
+        <ellipse cx="1180" cy="1110" rx="360" ry="110" /><ellipse cx="1840" cy="1090" rx="130" ry="70" /><ellipse cx="520" cy="900" rx="230" ry="120" />
+      </g>
+    </svg>
+    <!-- passing bank: crosses the frame once -->
+    <svg class="cloud cloud-pass" viewBox="0 0 1920 1080">
+      <g filter="url(#s3-fluff)" fill="url(#s3-shade)">
+        <ellipse cx="1100" cy="560" rx="620" ry="300" /><ellipse cx="1560" cy="420" rx="420" ry="260" /><ellipse cx="760" cy="700" rx="380" ry="200" />
+      </g>
+    </svg>
+    <div class="glow"></div>
+    <div class="white"></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s3"] = window.Film.s3();
+    </script>
+  </div>
+</template>

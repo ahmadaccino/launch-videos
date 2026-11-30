@@ -1,0 +1,1538 @@
+<template>
+  <style>
+    @font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/InterVariable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F7F9FD;
+      font-family: "Inter", sans-serif;
+    }
+    #scene1-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="scene1-hero"
+    data-width="1920"
+    data-height="1080"
+    data-layout-allow-overflow
+  >
+    <div
+      id="scene1-hero-stage"
+      class="clip"
+      data-start="0"
+      data-duration="9.7"
+      data-track-index="0"
+      data-layout-allow-overflow
+    >
+      <svg
+        id="scene1-svg"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1920 1080"
+        width="1920"
+        height="1080"
+      ></svg>
+    </div>
+  </div>
+  <script>
+(() => {
+  // src/lib/colors.ts
+  var COLORS = {
+    bgLight: "#F7F9FD",
+    bgWhite: "#FFFFFF",
+    green: "#0CA063",
+    greenDark: "#0B3B2B",
+    greenWallpaperTop: "#099259",
+    greenWallpaperBot: "#077F4D",
+    waveGreen: "#8CF07A",
+    black: "#000000",
+    ink: "#050608",
+    botEyeWhite: "#F4F6F4",
+    white: "#FFFFFF",
+    callRed: "#E83834",
+    callAcceptGreen: "#4CD964",
+    callSubtleGray: "#8E8E93",
+    avatarGray: "#989AA0",
+    macSidebarBg: "#FBFBFB",
+    macDivider: "#EBEBEB",
+    macSelectedRow: "#E5E5E5",
+    macSearchBg: "#F1F1F1",
+    macBubbleGray: "#EFEFEF",
+    macMutedText: "#8E8E93",
+    macDotRed: "#FF5F57",
+    macDotYellow: "#FEBC2E",
+    macDotGreen: "#28C840",
+    assistantBlue: "#26A4F3",
+    assistantGreen: "#16CF75",
+    quoteDarkLeft: "#0B192B",
+    quoteDarkRight: "#0B6644",
+    quoteAmountInk: "#171A24",
+    quoteSubtleLink: "#B6ECD2",
+    alloYellowTop: "#FFF78A",
+    alloYellowMid: "#FAE021",
+    alloYellowBot: "#F3CE15",
+    endDarkBase: "#03120B",
+    endGlowBright: "#2A7054",
+    endGlowMid: "#1B4E3B"
+  };
+
+  // src/lib/easings.ts
+  var FPS = 30;
+  var clamp = (v, min, max) => v < min ? min : v > max ? max : v;
+  var lerp = (a, b, t) => a + (b - a) * t;
+  var linear = (t) => t;
+  function cubicBezier(x1, y1, x2, y2) {
+    const cx = 3 * x1;
+    const bx = 3 * (x2 - x1) - cx;
+    const ax = 1 - cx - bx;
+    const cy = 3 * y1;
+    const by = 3 * (y2 - y1) - cy;
+    const ay = 1 - cy - by;
+    const sampleX = (u) => ((ax * u + bx) * u + cx) * u;
+    const sampleY = (u) => ((ay * u + by) * u + cy) * u;
+    const sampleDerivX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0)
+        return 0;
+      if (t >= 1)
+        return 1;
+      let u = t;
+      for (let i = 0;i < 6; i++) {
+        const xErr = sampleX(u) - t;
+        if (Math.abs(xErr) < 0.000001)
+          break;
+        const d = sampleDerivX(u);
+        if (Math.abs(d) < 0.000001)
+          break;
+        u -= xErr / d;
+      }
+      if (u < 0 || u > 1) {
+        let lo = 0;
+        let hi = 1;
+        u = t;
+        for (let i = 0;i < 14; i++) {
+          const x = sampleX(u);
+          if (Math.abs(x - t) < 0.000001)
+            break;
+          if (x < t)
+            lo = u;
+          else
+            hi = u;
+          u = 0.5 * (lo + hi);
+        }
+      }
+      return sampleY(u);
+    };
+  }
+  var ease = {
+    linear,
+    outQuad: cubicBezier(0.25, 0.46, 0.45, 0.94),
+    outCubic: cubicBezier(0.22, 1, 0.36, 1),
+    outQuart: cubicBezier(0.165, 0.84, 0.44, 1),
+    outQuint: cubicBezier(0.23, 1, 0.32, 1),
+    outExpo: cubicBezier(0.16, 1, 0.3, 1),
+    inQuad: cubicBezier(0.55, 0.085, 0.68, 0.53),
+    inCubic: cubicBezier(0.55, 0.055, 0.675, 0.19),
+    inQuart: cubicBezier(0.895, 0.03, 0.685, 0.22),
+    inExpo: cubicBezier(0.7, 0, 0.84, 0),
+    inOutQuad: cubicBezier(0.455, 0.03, 0.515, 0.955),
+    inOutCubic: cubicBezier(0.65, 0, 0.35, 1),
+    inOutQuart: cubicBezier(0.76, 0, 0.24, 1),
+    inOutQuint: cubicBezier(0.83, 0, 0.17, 1),
+    inOutExpo: cubicBezier(0.87, 0, 0.13, 1),
+    whip: cubicBezier(0.78, 0, 0.16, 1),
+    outBack: cubicBezier(0.34, 1.38, 0.64, 1),
+    outBackSoft: cubicBezier(0.34, 1.18, 0.64, 1),
+    pillExpand: cubicBezier(0.18, 0.98, 0.24, 1),
+    smooth: (t) => t * t * (3 - 2 * t)
+  };
+  function kf(frame, keys) {
+    if (keys.length === 0)
+      return 0;
+    const first = keys[0];
+    if (frame <= first.f)
+      return first.v;
+    const last = keys[keys.length - 1];
+    if (frame >= last.f)
+      return last.v;
+    for (let i = 0;i < keys.length - 1; i++) {
+      const a = keys[i];
+      const b = keys[i + 1];
+      if (frame >= a.f && frame <= b.f) {
+        if (b.f === a.f)
+          return b.v;
+        const u = (frame - a.f) / (b.f - a.f);
+        const e = b.ease ? b.ease(u) : u;
+        return a.v + (b.v - a.v) * e;
+      }
+    }
+    return last.v;
+  }
+  function seg(frame, f0, f1, v0, v1, easeFn = linear) {
+    if (frame <= f0)
+      return v0;
+    if (frame >= f1)
+      return v1;
+    return v0 + (v1 - v0) * easeFn((frame - f0) / (f1 - f0));
+  }
+
+  // src/lib/svg.ts
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs, children) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs)
+      setAttrs(el, attrs);
+    if (children) {
+      for (const c of children) {
+        if (typeof c === "string")
+          el.appendChild(document.createTextNode(c));
+        else
+          el.appendChild(c);
+      }
+    }
+    return el;
+  }
+  function setAttrs(el, attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, String(v));
+    }
+  }
+  function fmt(n) {
+    if (Math.abs(n) < 0.000001)
+      return "0";
+    return Number(n.toFixed(5)).toString();
+  }
+  function bindSceneTimeline(compositionId, durationSec, fps, renderAtFrame) {
+    const tl = gsap.timeline({ paused: true });
+    const proxy = { t: 0 };
+    tl.to(proxy, {
+      t: durationSec,
+      duration: durationSec,
+      ease: "none",
+      onUpdate: () => {
+        renderAtFrame(proxy.t * fps, proxy.t);
+      }
+    }, 0);
+    const win = window;
+    win.__timelines = win.__timelines || {};
+    win.__timelines[compositionId] = tl;
+    renderAtFrame(0, 0);
+    return tl;
+  }
+
+  // src/lib/vectors/allo.ts
+  function sparklePath(cx, cy, r, innerRatio = 0.24) {
+    const ir = r * innerRatio;
+    return [
+      `M ${fmt(cx)} ${fmt(cy - r)}`,
+      `Q ${fmt(cx + ir * 0.4)} ${fmt(cy - ir * 0.4)}, ${fmt(cx + r)} ${fmt(cy)}`,
+      `Q ${fmt(cx + ir * 0.4)} ${fmt(cy + ir * 0.4)}, ${fmt(cx)} ${fmt(cy + r)}`,
+      `Q ${fmt(cx - ir * 0.4)} ${fmt(cy + ir * 0.4)}, ${fmt(cx - r)} ${fmt(cy)}`,
+      `Q ${fmt(cx - ir * 0.4)} ${fmt(cy - ir * 0.4)}, ${fmt(cx)} ${fmt(cy - r)}`,
+      "Z"
+    ].join(" ");
+  }
+  function createAlloGlyphGroup(fillColor) {
+    const g = svgEl("g", { fill: fillColor });
+    const handset = svgEl("path", {
+      d: [
+        "M 55 46",
+        "C 61 42, 68 44, 72 51",
+        "L 83 71",
+        "C 86 77, 85 84, 79 88",
+        "L 73 92",
+        "C 71 94, 70 98, 72 102",
+        "C 78 113, 88 123, 99 129",
+        "C 103 131, 107 130, 109 127",
+        "L 113 121",
+        "C 117 116, 124 115, 130 118",
+        "L 150 129",
+        "C 157 133, 159 140, 154 146",
+        "L 145 157",
+        "C 138 164, 127 166, 116 163",
+        "C 85 154, 52 121, 41 88",
+        "C 37 76, 40 62, 47 54",
+        "Z"
+      ].join(" ")
+    });
+    const spMain = svgEl("path", { d: sparklePath(122, 72, 22, 0.25) });
+    const spTopRight = svgEl("path", { d: sparklePath(149, 53, 8.5, 0.28) });
+    const spLowRight = svgEl("path", { d: sparklePath(149, 91, 9.5, 0.28) });
+    g.append(handset, spMain, spTopRight, spLowRight);
+    return g;
+  }
+
+  // src/lib/vectors/grokbot.ts
+  function pillPath(cx, cy, w, h, r) {
+    const hw = w / 2;
+    const hh = h / 2;
+    const cr = Math.min(r, hw, hh);
+    const x0 = cx - hw;
+    const y0 = cy - hh;
+    return [
+      `M ${fmt(x0 + cr)} ${fmt(y0)}`,
+      `L ${fmt(x0 + w - cr)} ${fmt(y0)}`,
+      `A ${fmt(cr)} ${fmt(cr)} 0 0 1 ${fmt(x0 + w)} ${fmt(y0 + cr)}`,
+      `L ${fmt(x0 + w)} ${fmt(y0 + h - cr)}`,
+      `A ${fmt(cr)} ${fmt(cr)} 0 0 1 ${fmt(x0 + w - cr)} ${fmt(y0 + h)}`,
+      `L ${fmt(x0 + cr)} ${fmt(y0 + h)}`,
+      `A ${fmt(cr)} ${fmt(cr)} 0 0 1 ${fmt(x0)} ${fmt(y0 + h - cr)}`,
+      `L ${fmt(x0)} ${fmt(y0 + cr)}`,
+      `A ${fmt(cr)} ${fmt(cr)} 0 0 1 ${fmt(x0 + cr)} ${fmt(y0)}`,
+      "Z"
+    ].join(" ");
+  }
+
+  class GrokBotRig {
+    root;
+    headTransform;
+    backPhones;
+    headbandBack;
+    farCup;
+    headCircle;
+    eyesGroup;
+    eyeLeft;
+    eyeRight;
+    frontPhones;
+    headbandFront;
+    nearCup;
+    micStem;
+    micCapsule;
+    detachedPhones;
+    detBand;
+    detLeftCup;
+    detRightCup;
+    detMicStem;
+    detMicCapsule;
+    constructor(parent, idPrefix = "bot") {
+      this.root = svgEl("g", { id: `${idPrefix}-root` });
+      this.headTransform = svgEl("g", { id: `${idPrefix}-head-xform` });
+      this.backPhones = svgEl("g", { id: `${idPrefix}-hp-back` });
+      this.headbandBack = svgEl("path", {
+        fill: "none",
+        stroke: COLORS.green,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round"
+      });
+      this.farCup = svgEl("ellipse", { fill: COLORS.green });
+      this.backPhones.append(this.farCup, this.headbandBack);
+      this.headCircle = svgEl("circle", { cx: 0, cy: 0, r: 100, fill: COLORS.black });
+      this.eyesGroup = svgEl("g", { id: `${idPrefix}-eyes` });
+      this.eyeLeft = svgEl("path", { fill: COLORS.botEyeWhite });
+      this.eyeRight = svgEl("path", { fill: COLORS.botEyeWhite });
+      this.eyesGroup.append(this.eyeLeft, this.eyeRight);
+      this.frontPhones = svgEl("g", { id: `${idPrefix}-hp-front` });
+      this.headbandFront = svgEl("path", {
+        fill: "none",
+        stroke: COLORS.green,
+        "stroke-linecap": "round"
+      });
+      this.nearCup = svgEl("path", { fill: COLORS.green });
+      this.micStem = svgEl("path", {
+        fill: "none",
+        stroke: COLORS.green,
+        "stroke-linecap": "round"
+      });
+      this.micCapsule = svgEl("ellipse", { fill: COLORS.green });
+      this.frontPhones.append(this.headbandFront, this.micStem, this.nearCup, this.micCapsule);
+      this.headTransform.append(this.backPhones, this.headCircle, this.eyesGroup, this.frontPhones);
+      this.detachedPhones = svgEl("g", { id: `${idPrefix}-hp-detached`, opacity: 0 });
+      this.detBand = svgEl("path", {
+        fill: "none",
+        stroke: COLORS.green,
+        "stroke-width": 17,
+        "stroke-linecap": "round"
+      });
+      this.detRightCup = svgEl("ellipse", {
+        fill: COLORS.green,
+        cx: 101,
+        cy: 6,
+        rx: 25,
+        ry: 42,
+        transform: "rotate(-6 101 6)"
+      });
+      this.detLeftCup = svgEl("path", { fill: COLORS.green });
+      this.detMicStem = svgEl("path", {
+        fill: "none",
+        stroke: COLORS.green,
+        "stroke-width": 8.5,
+        "stroke-linecap": "round"
+      });
+      this.detMicCapsule = svgEl("ellipse", { fill: COLORS.green });
+      this.detachedPhones.append(this.detRightCup, this.detBand, this.detMicStem, this.detLeftCup, this.detMicCapsule);
+      this.buildDetachedGeometry();
+      this.root.append(this.headTransform, this.detachedPhones);
+      parent.appendChild(this.root);
+    }
+    buildDetachedGeometry() {
+      this.detBand.setAttribute("d", "M -88 12 C -90 -106, 90 -106, 88 12");
+      this.detBand.setAttribute("stroke-width", "19");
+      this.detLeftCup.setAttribute("d", this.earcupPath(-88, 22, 24, 42, -8));
+      setAttrs(this.detRightCup, {
+        cx: 87,
+        cy: 16,
+        rx: 22,
+        ry: 38,
+        transform: "rotate(6 87 16)"
+      });
+      this.detMicStem.setAttribute("d", "M -72 32 Q -54 58 -24 54");
+      setAttrs(this.detMicCapsule, {
+        cx: -16,
+        cy: 52,
+        rx: 18,
+        ry: 11.5,
+        transform: "rotate(6 -16 52)"
+      });
+    }
+    earcupPath(cx, cy, rx, ry, tiltDeg) {
+      const rad = tiltDeg * Math.PI / 180;
+      const c = Math.cos(rad);
+      const s = Math.sin(rad);
+      const pt = (lx, ly) => `${fmt(cx + lx * c - ly * s)} ${fmt(cy + lx * s + ly * c)}`;
+      const k = 0.58;
+      const kInner = 0.52;
+      return [
+        `M ${pt(0, -ry)}`,
+        `C ${pt(rx * kInner, -ry)}, ${pt(rx, -ry * kInner)}, ${pt(rx, 0)}`,
+        `C ${pt(rx, ry * kInner)}, ${pt(rx * kInner, ry)}, ${pt(0, ry)}`,
+        `C ${pt(-rx * k, ry)}, ${pt(-rx * 1.06, ry * k)}, ${pt(-rx * 1.06, 0)}`,
+        `C ${pt(-rx * 1.06, -ry * k)}, ${pt(-rx * k, -ry)}, ${pt(0, -ry)}`,
+        "Z"
+      ].join(" ");
+    }
+    update(state) {
+      const opacity = state.opacity ?? 1;
+      this.root.setAttribute("opacity", fmt(opacity));
+      if (opacity <= 0.001)
+        return;
+      const s = state.radius / 100;
+      const sx = s * (state.scaleX ?? 1);
+      const sy = s * (state.scaleY ?? 1);
+      const rot = state.rotation ?? 0;
+      this.headTransform.setAttribute("transform", `translate(${fmt(state.x)} ${fmt(state.y)}) rotate(${fmt(rot)}) scale(${fmt(sx)} ${fmt(sy)})`);
+      const headFill = state.inverted ? COLORS.white : COLORS.black;
+      const eyeFill = state.inverted ? COLORS.black : COLORS.botEyeWhite;
+      this.headCircle.setAttribute("fill", headFill);
+      this.eyeLeft.setAttribute("fill", eyeFill);
+      this.eyeRight.setAttribute("fill", eyeFill);
+      const eyesVis = state.eyesVisible ?? true;
+      const eyeOpen = clamp(state.eyeOpen ?? 1, 0.06, 1.3);
+      const eyeHScale = state.eyeHeightScale ?? 1;
+      const eyeRoll = state.eyeRollDeg ?? 0;
+      const yaw = state.yaw;
+      const pitch = state.pitch;
+      if (!eyesVis) {
+        this.eyesGroup.setAttribute("opacity", "0");
+      } else {
+        this.eyesGroup.setAttribute("opacity", "1");
+        this.eyesGroup.setAttribute("transform", eyeRoll ? `rotate(${fmt(eyeRoll)})` : "");
+        const halfSep = 0.285;
+        const baseW = 26;
+        const baseH = 44 * eyeHScale * eyeOpen;
+        const baseCornerR = Math.min(12.2, baseW * 0.46, baseH * 0.46);
+        const renderEye = (el, offsetAngle) => {
+          const theta = yaw + offsetAngle;
+          const cosT = Math.cos(theta);
+          const sinT = Math.sin(theta);
+          const cosP = Math.cos(pitch);
+          const sinP = Math.sin(pitch);
+          if (cosT < 0.08) {
+            el.setAttribute("opacity", "0");
+            return;
+          }
+          const edgeFade = clamp((cosT - 0.08) / 0.18, 0, 1);
+          el.setAttribute("opacity", fmt(edgeFade));
+          const faceR = 86;
+          const ex = faceR * sinT * cosP;
+          const ey = faceR * sinP - 4;
+          const foreshortenX = Math.max(0.28, Math.pow(cosT, 0.55));
+          const foreshortenY = Math.max(0.55, Math.pow(cosP, 0.4));
+          const w = baseW * foreshortenX;
+          const h = Math.max(4.5, baseH * foreshortenY);
+          const cr = Math.min(baseCornerR * foreshortenX, w * 0.48, h * 0.48);
+          const tilt = -yaw * 17 + sinT * sinP * 14;
+          el.setAttribute("d", pillPath(0, 0, w, h, cr));
+          el.setAttribute("transform", `translate(${fmt(ex)} ${fmt(ey)}) rotate(${fmt(tilt)})`);
+        };
+        renderEye(this.eyeLeft, -halfSep);
+        renderEye(this.eyeRight, halfSep);
+      }
+      const hp = state.headphones;
+      if (!hp.visible) {
+        this.backPhones.setAttribute("opacity", "0");
+        this.frontPhones.setAttribute("opacity", "0");
+        this.detachedPhones.setAttribute("opacity", "0");
+        return;
+      }
+      const hpOp = hp.opacity ?? 1;
+      if (!hp.attached) {
+        this.backPhones.setAttribute("opacity", "0");
+        this.frontPhones.setAttribute("opacity", "0");
+        this.detachedPhones.setAttribute("opacity", fmt(hpOp));
+        const wx = hp.worldX ?? state.x;
+        const wy = hp.worldY ?? state.y - 200;
+        const ws = hp.worldScale ?? s;
+        const wr = hp.worldRot ?? 0;
+        this.detachedPhones.setAttribute("transform", `translate(${fmt(wx)} ${fmt(wy)}) rotate(${fmt(wr)}) scale(${fmt(ws)})`);
+        return;
+      }
+      this.detachedPhones.setAttribute("opacity", "0");
+      this.backPhones.setAttribute("opacity", fmt(hpOp));
+      this.frontPhones.setAttribute("opacity", fmt(hpOp));
+      const wrap = clamp(hp.wrapProgress ?? 1, 0, 1);
+      const dropY = hp.dropOffsetY ?? 0;
+      const hpTilt = hp.tiltDeg ?? 0;
+      const phiL = yaw - Math.PI / 2;
+      const phiR = yaw + Math.PI / 2;
+      const earR = 97;
+      const pitchShiftY = -pitch * 20;
+      const xL = earR * Math.sin(phiL);
+      const zL = Math.cos(phiL);
+      const xR = earR * Math.sin(phiR);
+      const zR = Math.cos(phiR);
+      const yL = 16 + zL * 16 + pitchShiftY + dropY;
+      const yR = 6 + zR * 14 + pitchShiftY + dropY;
+      const crownX = lerp(xL, xR, 0.5) * 0.3;
+      const crownY = -112 - Math.abs(Math.sin(yaw)) * 4 + pitchShiftY * 0.4 + dropY;
+      const bandWidth = lerp(16, 21.5, wrap);
+      const archSpan = Math.max(6, Math.abs(xR - xL));
+      const ctrlSpread = Math.max(0.08, archSpan / 196);
+      const bandD = `M ${fmt(xL)} ${fmt(yL - 10)} ` + `C ${fmt(xL - 7 * ctrlSpread)} ${fmt(crownY + 12)}, ${fmt(crownX - 64 * ctrlSpread)} ${fmt(crownY)}, ${fmt(crownX)} ${fmt(crownY)} ` + `C ${fmt(crownX + 64 * ctrlSpread)} ${fmt(crownY)}, ${fmt(xR + 7 * ctrlSpread)} ${fmt(crownY + 12)}, ${fmt(xR)} ${fmt(yR - 10)}`;
+      const hpXform = hpTilt ? `rotate(${fmt(hpTilt)})` : "";
+      this.backPhones.setAttribute("transform", hpXform);
+      this.frontPhones.setAttribute("transform", hpXform);
+      const cupScale = wrap < 1 ? lerp(0.15, 1, wrap) : 1;
+      setAttrs(this.headbandBack, {
+        d: bandD,
+        "stroke-width": fmt(bandWidth * cupScale),
+        opacity: wrap > 0.05 ? "1" : "0"
+      });
+      if (zL > 0.68) {
+        const frontBandD = `M ${fmt(xL)} ${fmt(yL - 14)} C ${fmt(xL)} ${fmt(crownY + 26)}, ${fmt(crownX)} ${fmt(crownY + 4)}, ${fmt(crownX)} ${fmt(crownY)}`;
+        setAttrs(this.headbandFront, {
+          d: frontBandD,
+          "stroke-width": fmt(bandWidth * 0.65 * cupScale),
+          opacity: fmt(clamp((zL - 0.68) / 0.22, 0, 1))
+        });
+      } else {
+        this.headbandFront.setAttribute("opacity", "0");
+      }
+      const farVis = zR < 0.15 && Math.abs(xR) > 36;
+      if (farVis) {
+        const rxFar = lerp(18, 29, clamp(Math.abs(xR) / 97, 0, 1)) * cupScale;
+        const ryFar = 45 * cupScale;
+        setAttrs(this.farCup, {
+          cx: fmt(xR * 0.99),
+          cy: fmt(yR),
+          rx: fmt(rxFar),
+          ry: fmt(ryFar),
+          transform: `rotate(${fmt(-6 - yaw * 8)} ${fmt(xR * 0.99)} ${fmt(yR)})`,
+          opacity: fmt(clamp((Math.abs(xR) - 36) / 24, 0, 1))
+        });
+      } else {
+        this.farCup.setAttribute("opacity", "0");
+      }
+      const profileFactor = clamp((Math.abs(yaw) - 1) / 0.55, 0, 1);
+      const nearRx = lerp(lerp(29, 34, clamp(Math.max(0, zL), 0, 1)), 22, profileFactor) * cupScale;
+      const nearRy = lerp(lerp(48, 52, clamp(Math.max(0, zL), 0, 1)), 40, profileFactor) * cupScale;
+      const nearTilt = -6 + zL * 5;
+      this.nearCup.setAttribute("d", this.earcupPath(xL, yL, nearRx, nearRy, nearTilt));
+      this.nearCup.setAttribute("opacity", wrap > 0.05 ? "1" : "0");
+      const micVis = wrap > 0.35 && zL > -0.35 && Math.abs(yaw) < 1.15;
+      if (micVis) {
+        const profileFade = clamp((1.15 - Math.abs(yaw)) / 0.3, 0, 1);
+        const micFade = clamp((wrap - 0.35) / 0.45, 0, 1) * clamp((zL + 0.35) / 0.3, 0, 1) * profileFade;
+        const mouthAngle = yaw - 0.16;
+        const micX = 82 * Math.sin(mouthAngle);
+        const micY = 48 + Math.max(0, pitch * 26) + Math.min(0, pitchShiftY * 0.45) + dropY;
+        const startX = xL + nearRx * 0.48;
+        const startY = yL + nearRy * 0.36;
+        const ctrlX = lerp(startX, micX, 0.45);
+        const ctrlY = Math.max(startY, micY) + 12;
+        setAttrs(this.micStem, {
+          d: `M ${fmt(startX)} ${fmt(startY)} Q ${fmt(ctrlX)} ${fmt(ctrlY)} ${fmt(micX)} ${fmt(micY)}`,
+          "stroke-width": fmt(8.5 * cupScale),
+          opacity: fmt(micFade)
+        });
+        const capRx = lerp(18, 23, clamp(Math.cos(mouthAngle), 0.3, 1)) * cupScale;
+        const capRy = 14 * cupScale;
+        const capAngle = 4 - yaw * 10;
+        setAttrs(this.micCapsule, {
+          cx: fmt(micX),
+          cy: fmt(micY),
+          rx: fmt(capRx),
+          ry: fmt(capRy),
+          transform: `rotate(${fmt(capAngle)} ${fmt(micX)} ${fmt(micY)})`,
+          opacity: fmt(micFade)
+        });
+      } else {
+        this.micStem.setAttribute("opacity", "0");
+        this.micCapsule.setAttribute("opacity", "0");
+      }
+    }
+  }
+
+  // src/lib/vectors/iphone.ts
+  class IphoneVectorRig {
+    root;
+    statusBar;
+    bannerGroup;
+    bannerBg;
+    greyAvatar;
+    botAvatarGroup;
+    botAvatarRig;
+    labelTop;
+    labelMain;
+    redBtnGroup;
+    greenBtnGroup;
+    waveGroup;
+    waveBars = [];
+    constructor(parent, defs) {
+      this.root = svgEl("g", { id: "iphone-rig" });
+      const clipId = "iphone-screen-clip";
+      const screenClip = svgEl("clipPath", { id: clipId }, [
+        svgEl("rect", { x: 66, y: 65, width: 1282, height: 1500, rx: 168 })
+      ]);
+      const bezelGrad = svgEl("linearGradient", { id: "bezel-rim", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, [
+        svgEl("stop", { offset: "0%", "stop-color": "#6C7076" }),
+        svgEl("stop", { offset: "3%", "stop-color": "#383B40" }),
+        svgEl("stop", { offset: "8%", "stop-color": "#1E2024" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#18191D" })
+      ]);
+      const wallGrad = svgEl("linearGradient", { id: "ios-wall", x1: "0%", y1: "0%", x2: "10%", y2: "100%" }, [
+        svgEl("stop", { offset: "0%", "stop-color": "#0A935A" }),
+        svgEl("stop", { offset: "50%", "stop-color": "#0A8E58" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#08824F" })
+      ]);
+      const ftGrad = svgEl("linearGradient", { id: "ios-ft-g", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, [
+        svgEl("stop", { offset: "0%", "stop-color": "#5BF073" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#20C843" })
+      ]);
+      const mailGrad = svgEl("linearGradient", { id: "ios-mail-g", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, [
+        svgEl("stop", { offset: "0%", "stop-color": "#58B9FF" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#1972F4" })
+      ]);
+      const camBgGrad = svgEl("linearGradient", { id: "ios-cam-bg", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, [
+        svgEl("stop", { offset: "0%", "stop-color": "#D7D9DD" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#A8ABB2" })
+      ]);
+      const camLensGrad = svgEl("radialGradient", { id: "ios-cam-lens", cx: "42%", cy: "38%", r: "58%" }, [
+        svgEl("stop", { offset: "0%", "stop-color": "#1A325C" }),
+        svgEl("stop", { offset: "38%", "stop-color": "#0B162C" }),
+        svgEl("stop", { offset: "70%", "stop-color": "#13294E" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#050912" })
+      ]);
+      const camGlintGrad = svgEl("radialGradient", { id: "ios-cam-glint", cx: "50%", cy: "50%", r: "50%" }, [
+        svgEl("stop", { offset: "0%", "stop-color": "#A7DCFF", "stop-opacity": "0.95" }),
+        svgEl("stop", { offset: "50%", "stop-color": "#4588F5", "stop-opacity": "0.55" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#1E3A8A", "stop-opacity": "0" })
+      ]);
+      const notesYellow = svgEl("linearGradient", { id: "ios-notes-y", x1: "0%", y1: "0%", x2: "0%", y2: "100%" }, [
+        svgEl("stop", { offset: "0%", "stop-color": "#FDE14A" }),
+        svgEl("stop", { offset: "100%", "stop-color": "#F6C922" })
+      ]);
+      defs.append(screenClip, bezelGrad, wallGrad, ftGrad, mailGrad, camBgGrad, camLensGrad, camGlintGrad, notesYellow);
+      const chassis = svgEl("g", { id: "iphone-chassis" });
+      chassis.append(svgEl("rect", { x: -8, y: 690, width: 10, height: 112, rx: 4, fill: "#3A3C42" }), svgEl("rect", { x: -8, y: 865, width: 10, height: 210, rx: 4, fill: "#3A3C42" }), svgEl("rect", { x: 0, y: 0, width: 1414, height: 1620, rx: 236, fill: "url(#bezel-rim)" }), svgEl("rect", {
+        x: 4,
+        y: 4,
+        width: 1406,
+        height: 1612,
+        rx: 232,
+        fill: "none",
+        stroke: "rgba(255,255,255,0.22)",
+        "stroke-width": 4
+      }), svgEl("rect", { x: 18, y: 18, width: 1378, height: 1584, rx: 218, fill: "#050608" }), svgEl("rect", { x: 552, y: 18, width: 310, height: 12, rx: 6, fill: "#23252A" }), svgEl("rect", { x: 1118, y: 0, width: 22, height: 16, fill: "#2E3036" }));
+      const screen = svgEl("g", { "clip-path": `url(#${clipId})` });
+      screen.appendChild(svgEl("rect", { x: 66, y: 65, width: 1282, height: 1500, fill: "url(#ios-wall)" }));
+      const iconsGroup = svgEl("g", { id: "iphone-icons" });
+      iconsGroup.append(this.makeFaceTimeIcon(156, 355), this.makeCalendarIcon(454, 355), this.makePhotosIcon(752, 355), this.makeCameraIcon(1052, 355), this.makeMailIcon(156, 628), this.makeNotesIcon(454, 628), this.makeRemindersIcon(752, 628), this.makeClockIcon(1052, 628));
+      screen.appendChild(iconsGroup);
+      this.statusBar = svgEl("g", { id: "iphone-statusbar" });
+      const timeTxt = svgEl("text", {
+        x: 245,
+        y: 168,
+        fill: COLORS.white,
+        "font-family": "Inter, sans-serif",
+        "font-size": 46,
+        "font-weight": 600,
+        "text-anchor": "middle"
+      });
+      timeTxt.textContent = "9:41";
+      const sig = svgEl("g", { transform: "translate(1060 134)", fill: COLORS.white }, [
+        svgEl("rect", { x: 0, y: 20, width: 9, height: 14, rx: 2.5 }),
+        svgEl("rect", { x: 14, y: 14, width: 9, height: 20, rx: 2.5 }),
+        svgEl("rect", { x: 28, y: 7, width: 9, height: 27, rx: 2.5 }),
+        svgEl("rect", { x: 42, y: 0, width: 9, height: 34, rx: 2.5 })
+      ]);
+      const wifi = svgEl("g", { transform: "translate(1132 135)", fill: "none", stroke: COLORS.white, "stroke-linecap": "round" }, [
+        svgEl("path", { d: "M 2 12 A 28 28 0 0 1 42 12", "stroke-width": 4.8 }),
+        svgEl("path", { d: "M 9 20 A 18 18 0 0 1 35 20", "stroke-width": 4.8 }),
+        svgEl("circle", { cx: 22, cy: 30, r: 4, fill: COLORS.white, stroke: "none" })
+      ]);
+      const batt = svgEl("g", { transform: "translate(1194 134)" }, [
+        svgEl("rect", { x: 0, y: 2, width: 64, height: 32, rx: 9, fill: "none", stroke: "rgba(255,255,255,0.5)", "stroke-width": 3.5 }),
+        svgEl("rect", { x: 5, y: 7, width: 54, height: 22, rx: 5, fill: COLORS.white }),
+        svgEl("path", { d: "M 69 12 L 69 24", stroke: "rgba(255,255,255,0.55)", "stroke-width": 4.5, "stroke-linecap": "round" })
+      ]);
+      this.statusBar.append(timeTxt, sig, wifi, batt);
+      screen.appendChild(this.statusBar);
+      this.bannerBg = svgEl("rect", {
+        id: "iphone-banner-bg",
+        x: 538,
+        y: 108,
+        width: 354,
+        height: 100,
+        rx: 50,
+        fill: COLORS.black
+      });
+      this.greyAvatar = svgEl("g", { id: "iphone-grey-avatar", transform: "translate(250 224)" }, [
+        svgEl("circle", { cx: 0, cy: 0, r: 72, fill: COLORS.avatarGray }),
+        svgEl("circle", { cx: 0, cy: -15, r: 24, fill: COLORS.white }),
+        svgEl("path", { d: "M -48 48 C -38 18, 38 18, 48 48 A 72 72 0 0 1 -48 48 Z", fill: COLORS.white })
+      ]);
+      this.botAvatarGroup = svgEl("g", { id: "iphone-bot-avatar", opacity: 0 });
+      this.botAvatarRig = new GrokBotRig(this.botAvatarGroup, "banner-bot");
+      this.labelTop = svgEl("text", {
+        x: 363,
+        y: 214,
+        fill: COLORS.callSubtleGray,
+        "font-family": "Inter, sans-serif",
+        "font-size": 38,
+        "font-weight": 500,
+        "letter-spacing": "-0.02em"
+      });
+      this.labelTop.textContent = "mobile";
+      this.labelMain = svgEl("text", {
+        x: 363,
+        y: 274,
+        fill: COLORS.white,
+        "font-family": "Inter, sans-serif",
+        "font-size": 50,
+        "font-weight": 480,
+        "letter-spacing": "-0.025em"
+      });
+      this.labelMain.textContent = "Gonzalo Rascon";
+      this.waveGroup = svgEl("g", { id: "iphone-wave", opacity: 0 });
+      const barCount = 13;
+      const barW = 9;
+      const barGap = 14.5;
+      const waveStartX = 948 - (barCount - 1) * barGap / 2;
+      for (let i = 0;i < barCount; i++) {
+        const bx = waveStartX + i * barGap - barW / 2;
+        const bar = svgEl("rect", {
+          x: fmt(bx),
+          y: 220,
+          width: barW,
+          height: 20,
+          rx: barW / 2,
+          fill: COLORS.waveGreen
+        });
+        this.waveBars.push(bar);
+        this.waveGroup.appendChild(bar);
+      }
+      this.redBtnGroup = svgEl("g", { id: "iphone-red-btn" }, [
+        svgEl("circle", { cx: 0, cy: 0, r: 73, fill: COLORS.callRed }),
+        svgEl("path", {
+          d: "M -36 10 C -39 4, -36 -5, -27 -10 C -11 -18, 11 -18, 27 -10 C 36 -5, 39 4, 36 10 L 31 15 C 27 18, 21 17, 17 13 L 14 7 C 13 4, 11 2, 7 2 L -7 2 C -11 2, -13 4, -14 7 L -17 13 C -21 17, -27 18, -31 15 Z",
+          fill: COLORS.white
+        })
+      ]);
+      this.greenBtnGroup = svgEl("g", { id: "iphone-green-btn" }, [
+        svgEl("circle", { cx: 0, cy: 0, r: 73, fill: COLORS.callAcceptGreen }),
+        svgEl("path", {
+          d: "M -21 -29 C -16 -32, -10 -30, -7 -24 L 0 -10 C 2 -6, 1 -1, -3 2 L -7 5 C -8 7, -8 10, -6 13 C -1 20, 6 25, 13 28 C 16 29, 19 28, 21 26 L 24 21 C 27 17, 32 16, 36 19 L 47 26 C 52 29, 53 35, 49 40 L 42 48 C 36 53, 27 54, 18 51 C -6 43, -29 20, -37 -4 C -40 -13, -38 -23, -32 -29 Z",
+          fill: COLORS.white,
+          transform: "translate(-5 -11) scale(0.86)"
+        })
+      ]);
+      this.bannerGroup = svgEl("g", { id: "iphone-banner-group" });
+      this.bannerGroup.append(this.bannerBg, this.greyAvatar, this.botAvatarGroup, this.labelTop, this.labelMain, this.waveGroup, this.redBtnGroup, this.greenBtnGroup);
+      screen.appendChild(this.bannerGroup);
+      this.root.append(chassis, screen);
+      parent.appendChild(this.root);
+    }
+    iconBase(x, y, fill) {
+      const sc = 208 / 236;
+      const g = svgEl("g", { transform: `translate(${x} ${y}) scale(${fmt(sc)})` });
+      g.appendChild(svgEl("rect", { x: 0, y: 0, width: 236, height: 236, rx: 56, fill }));
+      return g;
+    }
+    makeFaceTimeIcon(x, y) {
+      const g = this.iconBase(x, y, "url(#ios-ft-g)");
+      g.append(svgEl("rect", { x: 40, y: 66, width: 112, height: 104, rx: 22, fill: "rgba(255,255,255,0.92)" }), svgEl("path", {
+        d: "M 156 101 L 194 75 C 199 72, 205 75, 205 81 L 205 155 C 205 161, 199 164, 194 161 L 156 135 Z",
+        fill: "rgba(255,255,255,0.88)"
+      }));
+      return g;
+    }
+    makeCalendarIcon(x, y) {
+      const g = this.iconBase(x, y, COLORS.white);
+      const day = svgEl("text", {
+        x: 118,
+        y: 66,
+        fill: "#E53935",
+        "font-family": "Inter, sans-serif",
+        "font-size": 44,
+        "font-weight": 600,
+        "text-anchor": "middle"
+      });
+      day.textContent = "Tue";
+      const num = svgEl("text", {
+        x: 118,
+        y: 196,
+        fill: "#1C1C1E",
+        "font-family": "Inter, sans-serif",
+        "font-size": 146,
+        "font-weight": 400,
+        "text-anchor": "middle"
+      });
+      num.textContent = "1";
+      g.append(day, num);
+      return g;
+    }
+    makePhotosIcon(x, y) {
+      const g = this.iconBase(x, y, COLORS.white);
+      const colors = [
+        "#FF8A00",
+        "#FFD000",
+        "#8CD91E",
+        "#23C48E",
+        "#2B94F8",
+        "#6B5CE7",
+        "#D946EF",
+        "#FF3B5C"
+      ];
+      const flower = svgEl("g", { transform: "translate(118 118)" });
+      colors.forEach((col, i) => {
+        const deg = i * 45;
+        flower.appendChild(svgEl("rect", {
+          x: -23,
+          y: -92,
+          width: 46,
+          height: 82,
+          rx: 23,
+          fill: col,
+          opacity: "0.82",
+          transform: `rotate(${deg})`
+        }));
+      });
+      g.appendChild(flower);
+      return g;
+    }
+    makeCameraIcon(x, y) {
+      const g = this.iconBase(x, y, "url(#ios-cam-bg)");
+      g.append(svgEl("circle", { cx: 118, cy: 118, r: 94, fill: "#5B5E65" }), svgEl("circle", { cx: 118, cy: 118, r: 85, fill: "#181A1F" }), svgEl("circle", { cx: 118, cy: 118, r: 68, fill: "url(#ios-cam-lens)", stroke: "#2D3648", "stroke-width": 4 }), svgEl("circle", { cx: 118, cy: 118, r: 44, fill: "#070C17", stroke: "#244780", "stroke-width": 3 }), svgEl("circle", { cx: 102, cy: 102, r: 22, fill: "url(#ios-cam-glint)" }), svgEl("circle", { cx: 141, cy: 138, r: 16, fill: "url(#ios-cam-glint)", opacity: "0.7" }), svgEl("circle", { cx: 101, cy: 99, r: 6, fill: "#FFFFFF", opacity: "0.85" }));
+      return g;
+    }
+    makeMailIcon(x, y) {
+      const g = this.iconBase(x, y, "url(#ios-mail-g)");
+      g.append(svgEl("rect", { x: 34, y: 58, width: 168, height: 120, rx: 14, fill: "rgba(255,255,255,0.92)" }), svgEl("path", {
+        d: "M 39 65 L 118 128 L 197 65",
+        fill: "none",
+        stroke: "#90C7FF",
+        "stroke-width": 6,
+        "stroke-linejoin": "round"
+      }), svgEl("path", {
+        d: "M 42 172 L 94 118 M 194 172 L 142 118",
+        fill: "none",
+        stroke: "#AED8FF",
+        "stroke-width": 4.5
+      }));
+      return g;
+    }
+    makeNotesIcon(x, y) {
+      const g = this.iconBase(x, y, "#FBFBFD");
+      const clip = svgEl("clipPath", { id: "notes-clip" }, [
+        svgEl("rect", { x: 0, y: 0, width: 236, height: 236, rx: 54 })
+      ]);
+      const inner = svgEl("g", { "clip-path": "url(#notes-clip)" }, [
+        svgEl("rect", { x: 0, y: 0, width: 236, height: 54, fill: "url(#ios-notes-y)" }),
+        svgEl("line", { x1: 0, y1: 66, x2: 236, y2: 66, stroke: "#CFCFD4", "stroke-width": 5, "stroke-dasharray": "6 10" }),
+        svgEl("line", { x1: 28, y1: 112, x2: 208, y2: 112, stroke: "#E5E5EA", "stroke-width": 4 }),
+        svgEl("line", { x1: 28, y1: 158, x2: 208, y2: 158, stroke: "#E5E5EA", "stroke-width": 4 }),
+        svgEl("line", { x1: 28, y1: 202, x2: 208, y2: 202, stroke: "#E5E5EA", "stroke-width": 4 })
+      ]);
+      g.append(clip, inner);
+      return g;
+    }
+    makeRemindersIcon(x, y) {
+      const g = this.iconBase(x, y, COLORS.white);
+      const rows = [
+        [62, "#2F80ED", "#93C5FD"],
+        [118, "#EF4444", "#FCA5A5"],
+        [174, "#F59E0B", "#FCD34D"]
+      ];
+      for (const [ry, col, ring] of rows) {
+        g.append(svgEl("circle", { cx: 52, cy: ry, r: 19, fill: ring, opacity: "0.55" }), svgEl("circle", { cx: 52, cy: ry, r: 12, fill: col }), svgEl("line", { x1: 86, y1: ry, x2: 200, y2: ry, stroke: "#D1D1D6", "stroke-width": 5, "stroke-linecap": "round" }));
+      }
+      return g;
+    }
+    makeClockIcon(x, y) {
+      const g = this.iconBase(x, y, COLORS.white);
+      const cx = 118;
+      const cy = 118;
+      for (let i = 0;i < 60; i++) {
+        const ang = i * 6 * Math.PI / 180;
+        const major = i % 5 === 0;
+        const r1 = major ? 80 : 88;
+        const r2 = 104;
+        g.appendChild(svgEl("line", {
+          x1: fmt(cx + Math.sin(ang) * r1),
+          y1: fmt(cy - Math.cos(ang) * r1),
+          x2: fmt(cx + Math.sin(ang) * r2),
+          y2: fmt(cy - Math.cos(ang) * r2),
+          stroke: major ? "#2C2C2E" : "#C7C7CC",
+          "stroke-width": major ? 4 : 2.2,
+          "stroke-linecap": "round"
+        }));
+      }
+      const nums = [
+        ["12", cx, 66],
+        ["3", 174, 130],
+        ["6", cx, 192],
+        ["9", 62, 130]
+      ];
+      for (const [label, nx, ny] of nums) {
+        const t = svgEl("text", {
+          x: nx,
+          y: ny,
+          fill: "#1C1C1E",
+          "font-family": "Inter, sans-serif",
+          "font-size": 34,
+          "font-weight": 500,
+          "text-anchor": "middle"
+        });
+        t.textContent = label;
+        g.appendChild(t);
+      }
+      g.append(svgEl("line", { x1: cx, y1: cy, x2: 78, y2: 88, stroke: "#1C1C1E", "stroke-width": 8.5, "stroke-linecap": "round" }), svgEl("line", { x1: cx, y1: cy, x2: 176, y2: 74, stroke: "#1C1C1E", "stroke-width": 7.5, "stroke-linecap": "round" }), svgEl("line", { x1: cx, y1: cy - 22, x2: cx, y2: 202, stroke: "#FF9500", "stroke-width": 4.2, "stroke-linecap": "round" }), svgEl("circle", { cx, cy, r: 8, fill: "#1C1C1E" }), svgEl("circle", { cx, cy, r: 4, fill: "#FF9500" }));
+      return g;
+    }
+    setPosition(topY, scale = 1) {
+      const x = 959 - 707 * scale;
+      this.root.setAttribute("transform", `translate(${fmt(x)} ${fmt(topY)}) scale(${fmt(scale)})`);
+    }
+    updateBanner(s) {
+      const e = clamp(s.expand, 0, 1);
+      const bs = clamp(s.bannerScale, 0.5, 1.1);
+      this.statusBar.setAttribute("opacity", fmt(clamp(1 - e * 2.5, 0, 1)));
+      this.bannerGroup.setAttribute("transform", `translate(707 104) scale(${fmt(bs)}) translate(-707 -104)`);
+      const bx = lerp(530, 76, e);
+      const by = lerp(108, 75, e);
+      const bw = lerp(354, 1260, e);
+      const bh = lerp(100, 280, e);
+      const br = lerp(50, 140, e);
+      setAttrs(this.bannerBg, {
+        x: fmt(bx),
+        y: fmt(by),
+        width: fmt(bw),
+        height: fmt(bh),
+        rx: fmt(br)
+      });
+      const contentOp = clamp((e - 0.35) / 0.45, 0, 1);
+      const landed = clamp(s.botLanded, 0, 1);
+      this.greyAvatar.setAttribute("opacity", fmt(contentOp * (1 - landed)));
+      this.botAvatarGroup.setAttribute("opacity", fmt(contentOp * landed));
+      if (landed > 0.01) {
+        this.botAvatarRig.update({
+          x: 250,
+          y: 229,
+          radius: 71.5 * s.botAvatarScale,
+          yaw: s.botYaw,
+          pitch: s.botPitch,
+          eyeOpen: s.botEyeOpen,
+          eyeHeightScale: 0.96,
+          inverted: true,
+          headphones: {
+            visible: true,
+            attached: true,
+            wrapProgress: 1
+          }
+        });
+      }
+      const tm = clamp(s.textMorph, 0, 1);
+      const morphText = (from, to, p) => {
+        if (p <= 0.01)
+          return from;
+        if (p >= 0.99)
+          return to;
+        const maxLen = Math.max(from.length, to.length);
+        const cut = Math.floor(p * (maxLen + 2));
+        let out = "";
+        for (let i = 0;i < maxLen; i++) {
+          if (i < cut - 1) {
+            out += to[i] ?? "";
+          } else if (i === cut - 1) {
+            out += to[i] ?? " ";
+          } else {
+            out += from[i] ?? "";
+          }
+        }
+        return out;
+      };
+      this.labelTop.textContent = morphText("mobile", "Grok Bot", tm);
+      this.labelMain.textContent = morphText("Gonzalo Rascon", "Forwarding Call", tm);
+      this.labelTop.setAttribute("opacity", fmt(contentOp));
+      this.labelMain.setAttribute("opacity", fmt(contentOp));
+      const am = clamp(s.activeMorph, 0, 1);
+      const redX = lerp(982, 1175, am);
+      this.redBtnGroup.setAttribute("transform", `translate(${fmt(redX)} 230)`);
+      this.redBtnGroup.setAttribute("opacity", fmt(contentOp));
+      const greenScale = clamp(1 - am * 1.4, 0, 1);
+      this.greenBtnGroup.setAttribute("transform", `translate(1175 230) scale(${fmt(greenScale)})`);
+      this.greenBtnGroup.setAttribute("opacity", fmt(contentOp * greenScale));
+      const waveReveal = clamp((am - 0.08) / 0.55, 0, 1);
+      this.waveGroup.setAttribute("opacity", fmt(contentOp * waveReveal));
+      if (waveReveal > 0.01) {
+        const t = s.frame / 30;
+        const envWeights = [0.42, 0.78, 0.95, 0.88, 0.62, 0.68, 0.56, 0.44, 0.22, 0.72, 0.88, 0.68, 0.55];
+        for (let i = 0;i < this.waveBars.length; i++) {
+          const bar = this.waveBars[i];
+          const w0 = envWeights[i] ?? 0.5;
+          const osc = 0.52 + 0.28 * Math.sin(t * 14.5 + i * 1.35) + 0.2 * Math.cos(t * 21 - i * 0.92);
+          const h = Math.max(9, 98 * w0 * osc * waveReveal);
+          setAttrs(bar, {
+            y: fmt(230 - h / 2),
+            height: fmt(h)
+          });
+        }
+      }
+    }
+  }
+
+  // src/scenes/scene1-hero.ts
+  var DURATION_SEC = 291 / FPS;
+  function initScene1() {
+    const stage = document.getElementById("scene1-svg");
+    if (!stage)
+      return;
+    const defs = svgEl("defs");
+    stage.appendChild(defs);
+    stage.appendChild(svgEl("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: COLORS.bgLight }));
+    const givePhoneGroup = svgEl("g", { id: "s1-give-phone" });
+    const makeTextLine = (x, y, size, anchor = "start") => svgEl("text", {
+      x,
+      y,
+      fill: COLORS.black,
+      "font-family": "Inter, sans-serif",
+      "font-size": size,
+      "font-weight": 560,
+      "letter-spacing": "-0.04em",
+      "text-anchor": anchor
+    });
+    const makeSpan = (text) => {
+      const sp = svgEl("tspan", { opacity: 0 });
+      sp.textContent = text;
+      return sp;
+    };
+    const wGive = makeSpan("Give");
+    const wYour1 = makeSpan(" your");
+    const lineGiveYour = makeTextLine(770, 569, 96, "end");
+    lineGiveYour.append(wGive, wYour1);
+    const wA = makeSpan("a");
+    const wPhone = makeSpan(" phone");
+    const lineAPhone = makeTextLine(1184, 569, 96, "start");
+    lineAPhone.append(wA, wPhone);
+    givePhoneGroup.append(lineGiveYour, lineAPhone);
+    const ownNumberGroup = svgEl("g", { id: "s1-own-number" });
+    const wIts = makeSpan("Its");
+    const wOwn = makeSpan(" own");
+    const lineItsOwn = makeTextLine(0, 355, 84, "end");
+    lineItsOwn.append(wIts, wOwn);
+    const itsOwnLeft = svgEl("g", { id: "s1-its-own-left" }, [lineItsOwn]);
+    const wNumber = makeSpan("number");
+    const lineNumber = makeTextLine(0, 355, 84, "start");
+    lineNumber.append(wNumber);
+    const numberRight = svgEl("g", { id: "s1-number-right" }, [lineNumber]);
+    const pillGroup = svgEl("g", { id: "s1-phone-pill", opacity: 0 });
+    const pillClipId = "s1-pill-clip";
+    const pillClipRect = svgEl("rect", { x: 938, y: 333, width: 0, height: 0, rx: 56 });
+    defs.appendChild(svgEl("clipPath", { id: pillClipId }, [pillClipRect]));
+    const pillRect = svgEl("rect", {
+      x: 938,
+      y: 333,
+      width: 0,
+      height: 0,
+      rx: 56,
+      fill: COLORS.green
+    });
+    const pillInner = svgEl("g", { "clip-path": `url(#${pillClipId})` });
+    const pillIconWrap = svgEl("g", { transform: "translate(788 302) scale(0.31)" });
+    pillIconWrap.appendChild(createAlloGlyphGroup(COLORS.white));
+    pillInner.appendChild(pillIconWrap);
+    const pillDots = [];
+    for (let i = 0;i < 10; i++) {
+      const dot = svgEl("circle", {
+        cx: fmt(868 + i * 23.5),
+        cy: 333,
+        r: 6.4,
+        fill: COLORS.white,
+        opacity: 0
+      });
+      pillDots.push(dot);
+      pillInner.appendChild(dot);
+    }
+    pillGroup.append(pillRect, pillInner);
+    ownNumberGroup.append(itsOwnLeft, numberRight, pillGroup);
+    const answersGroup = svgEl("g", { id: "s1-answers" });
+    const wAnswers = makeSpan("Answers");
+    const wYour2 = makeSpan(" your");
+    const wCalls = makeSpan(" calls");
+    const lineAnswers = makeTextLine(548, 341, 95, "start");
+    lineAnswers.setAttribute("letter-spacing", "-0.032em");
+    lineAnswers.append(wAnswers, wYour2, wCalls);
+    answersGroup.append(lineAnswers);
+    stage.append(givePhoneGroup, ownNumberGroup, answersGroup);
+    const iphone = new IphoneVectorRig(stage, defs);
+    iphone.setPosition(1200, 1);
+    const bot = new GrokBotRig(stage, "s1-bot");
+    const botXKeys = [
+      { f: 0, v: 2040 },
+      { f: 3, v: 1808, ease: ease.outQuad },
+      { f: 5, v: 1502, ease: ease.inOutQuad },
+      { f: 6, v: 1198, ease: ease.linear },
+      { f: 7, v: 893, ease: ease.linear },
+      { f: 8, v: 689, ease: ease.outQuad },
+      { f: 9, v: 594, ease: ease.outQuad },
+      { f: 10, v: 610, ease: ease.inOutQuad },
+      { f: 11, v: 709, ease: ease.inOutQuad },
+      { f: 12, v: 831, ease: ease.inOutQuad },
+      { f: 13, v: 917, ease: ease.outQuad },
+      { f: 15, v: 956, ease: ease.outCubic },
+      { f: 19, v: 960, ease: ease.outQuad },
+      { f: 51, v: 960 },
+      { f: 58, v: 933, ease: ease.inOutCubic },
+      { f: 65, v: 931 },
+      { f: 67, v: 954, ease: ease.inQuad },
+      { f: 68, v: 1008, ease: ease.outCubic },
+      { f: 70, v: 1016, ease: ease.outQuad },
+      { f: 77, v: 987, ease: ease.inOutCubic },
+      { f: 86, v: 976, ease: ease.inOutQuad },
+      { f: 94, v: 960, ease: ease.outCubic },
+      { f: 126, v: 960 },
+      { f: 135, v: 944, ease: ease.inOutQuad },
+      { f: 153, v: 934, ease: ease.inOutQuad },
+      { f: 165, v: 950, ease: ease.inOutCubic },
+      { f: 181, v: 954, ease: ease.linear },
+      { f: 187, v: 1009, ease: ease.inQuad },
+      { f: 192, v: 1191, ease: ease.outQuad },
+      { f: 194, v: 1215, ease: ease.outQuad },
+      { f: 204, v: 1137, ease: ease.inOutQuad },
+      { f: 212, v: 1047, ease: ease.inQuad },
+      { f: 216, v: 930, ease: ease.inQuad },
+      { f: 220, v: 714, ease: ease.inQuad },
+      { f: 222.5, v: 495, ease: ease.inCubic }
+    ];
+    const botYKeys = [
+      { f: 0, v: -40 },
+      { f: 4, v: 78, ease: ease.outQuad },
+      { f: 6, v: 133, ease: ease.inQuad },
+      { f: 7, v: 251, ease: ease.linear },
+      { f: 8, v: 427, ease: ease.linear },
+      { f: 9, v: 590, ease: ease.outQuad },
+      { f: 10, v: 685, ease: ease.outQuad },
+      { f: 11, v: 717, ease: ease.outQuad },
+      { f: 12, v: 687, ease: ease.inQuad },
+      { f: 13, v: 599, ease: ease.outQuad },
+      { f: 15, v: 472, ease: ease.outCubic },
+      { f: 19, v: 405, ease: ease.outCubic },
+      { f: 24, v: 406.5 },
+      { f: 26, v: 450, ease: ease.inQuad },
+      { f: 27, v: 514, ease: ease.linear },
+      { f: 28, v: 540, ease: ease.outQuad },
+      { f: 31, v: 571, ease: ease.outQuad },
+      { f: 38, v: 528, ease: ease.inOutQuad },
+      { f: 46, v: 544, ease: ease.inOutQuad },
+      { f: 52, v: 536, ease: ease.inOutQuad },
+      { f: 58, v: 459, ease: ease.inOutCubic },
+      { f: 63, v: 453 },
+      { f: 67, v: 515, ease: ease.inQuad },
+      { f: 70, v: 584, ease: ease.outCubic },
+      { f: 77, v: 544, ease: ease.inOutCubic },
+      { f: 84, v: 558, ease: ease.inOutQuad },
+      { f: 94, v: 554, ease: ease.outQuad },
+      { f: 113, v: 555 },
+      { f: 121, v: 702, ease: ease.inOutQuad },
+      { f: 128, v: 790, ease: ease.outCubic },
+      { f: 153, v: 781, ease: ease.inOutQuad },
+      { f: 164, v: 702, ease: ease.inOutCubic },
+      { f: 174, v: 678, ease: ease.outCubic },
+      { f: 184, v: 668, ease: ease.inOutQuad },
+      { f: 189, v: 678, ease: ease.inOutQuad },
+      { f: 192, v: 612, ease: ease.outQuad },
+      { f: 194, v: 492, ease: ease.outQuad },
+      { f: 198, v: 380, ease: ease.outCubic },
+      { f: 204, v: 328, ease: ease.outCubic },
+      { f: 214, v: 289, ease: ease.inOutQuad },
+      { f: 218, v: 291, ease: ease.linear },
+      { f: 220, v: 308, ease: ease.inQuad },
+      { f: 222.5, v: 452, ease: ease.inQuad }
+    ];
+    const botRadiusKeys = [
+      { f: 0, v: 180 },
+      { f: 5, v: 160, ease: ease.linear },
+      { f: 7, v: 135, ease: ease.outQuad },
+      { f: 9, v: 94, ease: ease.outQuad },
+      { f: 11, v: 89, ease: ease.outQuad },
+      { f: 66, v: 90 },
+      { f: 67, v: 94, ease: ease.inQuad },
+      { f: 68, v: 147, ease: ease.outCubic },
+      { f: 71, v: 164, ease: ease.outCubic },
+      { f: 77, v: 161, ease: ease.inOutQuad },
+      { f: 84, v: 126, ease: ease.inOutCubic },
+      { f: 92, v: 108, ease: ease.outCubic },
+      { f: 114, v: 108 },
+      { f: 126, v: 135, ease: ease.inOutCubic },
+      { f: 214, v: 135 },
+      { f: 220, v: 102, ease: ease.inQuad },
+      { f: 222.5, v: 86, ease: ease.inQuad }
+    ];
+    const iphoneYKeys = [
+      { f: 186, v: 1120 },
+      { f: 188, v: 1016, ease: ease.outQuad },
+      { f: 190, v: 873, ease: ease.outQuad },
+      { f: 192, v: 785, ease: ease.outQuad },
+      { f: 194, v: 738, ease: ease.outQuad },
+      { f: 196, v: 710, ease: ease.outQuad },
+      { f: 198, v: 693, ease: ease.linear },
+      { f: 200, v: 683, ease: ease.linear },
+      { f: 204, v: 670, ease: ease.linear },
+      { f: 208, v: 657, ease: ease.linear },
+      { f: 212, v: 638, ease: ease.linear },
+      { f: 215, v: 608, ease: ease.inQuad },
+      { f: 217, v: 570, ease: ease.linear },
+      { f: 218, v: 537, ease: ease.linear },
+      { f: 219, v: 483, ease: ease.linear },
+      { f: 220, v: 412, ease: ease.linear },
+      { f: 221, v: 360, ease: ease.linear },
+      { f: 222, v: 326, ease: ease.linear },
+      { f: 223, v: 301, ease: ease.linear },
+      { f: 224, v: 281, ease: ease.linear },
+      { f: 226, v: 252, ease: ease.linear },
+      { f: 228, v: 231, ease: ease.linear },
+      { f: 230, v: 216, ease: ease.linear },
+      { f: 232, v: 203, ease: ease.linear },
+      { f: 235, v: 189, ease: ease.linear },
+      { f: 240, v: 175, ease: ease.linear },
+      { f: 245, v: 166, ease: ease.linear },
+      { f: 249, v: 158, ease: ease.linear },
+      { f: 251, v: 164, ease: ease.linear },
+      { f: 253, v: 176, ease: ease.linear },
+      { f: 255, v: 198, ease: ease.linear },
+      { f: 257, v: 240, ease: ease.linear },
+      { f: 258, v: 275, ease: ease.linear },
+      { f: 259, v: 323, ease: ease.linear },
+      { f: 260, v: 372, ease: ease.linear },
+      { f: 261, v: 413, ease: ease.linear },
+      { f: 262, v: 441, ease: ease.linear },
+      { f: 263, v: 463, ease: ease.linear },
+      { f: 264, v: 480, ease: ease.linear },
+      { f: 266, v: 503, ease: ease.linear },
+      { f: 268, v: 519, ease: ease.linear },
+      { f: 270, v: 529, ease: ease.linear },
+      { f: 273, v: 538, ease: ease.linear },
+      { f: 276, v: 541, ease: ease.linear },
+      { f: 280, v: 539, ease: ease.linear },
+      { f: 284, v: 527, ease: ease.linear },
+      { f: 287, v: 506, ease: ease.linear },
+      { f: 290, v: 460, ease: ease.linear }
+    ];
+    const hpWorldXKeys = [
+      { f: 46, v: 1354 },
+      { f: 48, v: 1238, ease: ease.outQuad },
+      { f: 52, v: 1023, ease: ease.outCubic },
+      { f: 57, v: 896, ease: ease.outCubic },
+      { f: 62, v: 837, ease: ease.inOutQuad },
+      { f: 66, v: 790, ease: ease.inOutQuad },
+      { f: 67, v: 880, ease: ease.inQuad }
+    ];
+    const hpWorldYKeys = [
+      { f: 46, v: 118 },
+      { f: 51, v: 215, ease: ease.outCubic },
+      { f: 60, v: 155, ease: ease.inOutQuad },
+      { f: 64, v: 201, ease: ease.inQuad },
+      { f: 66, v: 328, ease: ease.inQuad },
+      { f: 67, v: 485, ease: ease.inQuad }
+    ];
+    const hpWorldScaleKeys = [
+      { f: 45, v: 0.01 },
+      { f: 46, v: 0.08, ease: ease.outQuad },
+      { f: 50, v: 0.68, ease: ease.outCubic },
+      { f: 55, v: 0.88, ease: ease.outCubic },
+      { f: 66, v: 0.9, ease: ease.linear },
+      { f: 67, v: 0.98, ease: ease.inQuad }
+    ];
+    const hpWorldRotKeys = [
+      { f: 46, v: 26 },
+      { f: 53, v: 8, ease: ease.outCubic },
+      { f: 60, v: -14, ease: ease.inOutQuad },
+      { f: 65, v: -24, ease: ease.inOutQuad },
+      { f: 67, v: -8, ease: ease.inQuad }
+    ];
+    function renderFrame(f) {
+      const bx = kf(f, botXKeys);
+      const by = kf(f, botYKeys);
+      const br = kf(f, botRadiusKeys);
+      let scaleX = 1;
+      let scaleY = 1;
+      let rot = 0;
+      if (f < 15) {
+        const stretch = kf(f, [
+          { f: 1, v: 1.45 },
+          { f: 5, v: 1.48, ease: ease.linear },
+          { f: 7, v: 1.28, ease: ease.outQuad },
+          { f: 11, v: 1.24, ease: ease.inOutQuad },
+          { f: 14, v: 1.04, ease: ease.outCubic },
+          { f: 15, v: 1, ease: ease.outQuad }
+        ]);
+        scaleX = stretch;
+        scaleY = 1 / Math.sqrt(stretch);
+        rot = kf(f, [
+          { f: 2, v: -12 },
+          { f: 6, v: -36, ease: ease.inOutQuad },
+          { f: 8, v: -55, ease: ease.inOutQuad },
+          { f: 10, v: -15, ease: ease.inOutQuad },
+          { f: 12, v: -38, ease: ease.inOutQuad },
+          { f: 14, v: -80, ease: ease.outQuad },
+          { f: 15, v: 0, ease: ease.outQuad }
+        ]);
+      } else if (f >= 24 && f <= 33) {
+        scaleY = kf(f, [
+          { f: 24, v: 1 },
+          { f: 26.5, v: 1.13, ease: ease.inQuad },
+          { f: 28, v: 0.96, ease: ease.outQuad },
+          { f: 30, v: 1.02, ease: ease.inOutQuad },
+          { f: 33, v: 1, ease: ease.outQuad }
+        ]);
+        scaleX = 1 / Math.sqrt(scaleY);
+      } else if (f >= 67.5 && f <= 76) {
+        rot = kf(f, [
+          { f: 67.5, v: -8 },
+          { f: 70, v: -5, ease: ease.outQuad },
+          { f: 76, v: 0, ease: ease.outCubic }
+        ]);
+      } else if (f >= 216 && f <= 223) {
+        rot = seg(f, 216, 222.5, 0, -24, ease.inQuad);
+      }
+      let eyeRollDeg = 0;
+      if (f >= 7 && f < 26.5) {
+        eyeRollDeg = kf(f, [
+          { f: 7, v: -20 },
+          { f: 10, v: -35, ease: ease.linear },
+          { f: 14, v: 12, ease: ease.inOutQuad },
+          { f: 16, v: 95, ease: ease.inOutQuad },
+          { f: 19, v: 165, ease: ease.outQuad },
+          { f: 23, v: 210, ease: ease.linear },
+          { f: 26.5, v: 360, ease: ease.inOutCubic }
+        ]);
+      }
+      const yaw = kf(f, [
+        { f: 0, v: 0 },
+        { f: 46, v: 0 },
+        { f: 56, v: -0.08, ease: ease.inOutQuad },
+        { f: 65, v: -0.15, ease: ease.inOutQuad },
+        { f: 68, v: 0.36, ease: ease.outCubic },
+        { f: 78, v: 0.44, ease: ease.inOutQuad },
+        { f: 96, v: 0.36, ease: ease.inOutCubic },
+        { f: 115, v: 0.32, ease: ease.inOutQuad },
+        { f: 128, v: 0.02, ease: ease.inOutCubic },
+        { f: 178, v: 0 },
+        { f: 192, v: -0.06, ease: ease.inOutQuad },
+        { f: 204, v: -0.12, ease: ease.inOutQuad },
+        { f: 215, v: 0.08, ease: ease.inOutQuad },
+        { f: 222, v: 0.2, ease: ease.outQuad }
+      ]);
+      const pitch = kf(f, [
+        { f: 0, v: 0.05 },
+        { f: 25, v: 0.05 },
+        { f: 50, v: 0.02 },
+        { f: 57, v: -0.52, ease: ease.inOutCubic },
+        { f: 65, v: -0.58, ease: ease.linear },
+        { f: 68, v: -0.15, ease: ease.outCubic },
+        { f: 78, v: -0.18, ease: ease.inOutQuad },
+        { f: 96, v: -0.08, ease: ease.inOutCubic },
+        { f: 124, v: -0.35, ease: ease.inOutCubic },
+        { f: 152, v: -0.38, ease: ease.linear },
+        { f: 159, v: -0.62, ease: ease.outCubic },
+        { f: 184, v: -0.52, ease: ease.inOutQuad },
+        { f: 194, v: 0.25, ease: ease.inOutCubic },
+        { f: 205, v: 0.56, ease: ease.outCubic },
+        { f: 214, v: 0.48, ease: ease.inOutQuad },
+        { f: 222, v: 0.25, ease: ease.outQuad }
+      ]);
+      const blinkAt = (center, halfDur = 2.2) => {
+        const d = Math.abs(f - center);
+        if (d >= halfDur)
+          return 1;
+        const u = d / halfDur;
+        return lerp(0.11, 1, ease.inOutQuad(u));
+      };
+      const eyeOpen = Math.min(blinkAt(51, 2.3), blinkAt(77, 2), blinkAt(156, 2), blinkAt(205, 2));
+      const eyeHeightScale = kf(f, [
+        { f: 0, v: 1 },
+        { f: 66, v: 1 },
+        { f: 69, v: 0.84, ease: ease.outQuad },
+        { f: 88, v: 0.96, ease: ease.inOutQuad },
+        { f: 150, v: 0.94 }
+      ]);
+      const hpAttached = f >= 67.6;
+      const hpVisible = f >= 46;
+      const hpDropOffset = hpAttached ? kf(f, [
+        { f: 67.6, v: -26 },
+        { f: 69.5, v: 6, ease: ease.outCubic },
+        { f: 73, v: 0, ease: ease.outQuad }
+      ]) : 0;
+      const botVisible = f < 222.8;
+      const botState = {
+        x: bx,
+        y: by,
+        radius: br,
+        scaleX,
+        scaleY,
+        rotation: rot,
+        yaw,
+        pitch,
+        eyeOpen,
+        eyeHeightScale,
+        eyeRollDeg,
+        eyesVisible: f >= 3,
+        inverted: false,
+        opacity: botVisible ? 1 : 0,
+        headphones: {
+          visible: hpVisible,
+          attached: hpAttached,
+          worldX: kf(f, hpWorldXKeys),
+          worldY: kf(f, hpWorldYKeys),
+          worldScale: kf(f, hpWorldScaleKeys),
+          worldRot: kf(f, hpWorldRotKeys),
+          dropOffsetY: hpDropOffset,
+          opacity: hpVisible ? 1 : 0
+        }
+      };
+      bot.update(botState);
+      wGive.setAttribute("opacity", f >= 83 && f < 123 ? "1" : "0");
+      wYour1.setAttribute("opacity", f >= 86 && f < 125 ? "1" : "0");
+      wA.setAttribute("opacity", f >= 90 && f < 128 ? "1" : "0");
+      wPhone.setAttribute("opacity", f >= 92 && f < 128 ? "1" : "0");
+      if (f >= 121 && f < 129) {
+        const dyL = seg(f, 121, 125, 0, -14, ease.inQuad);
+        const dyR = seg(f, 124, 128, 0, -14, ease.inQuad);
+        lineGiveYour.setAttribute("transform", `translate(0 ${fmt(dyL)})`);
+        lineAPhone.setAttribute("transform", `translate(0 ${fmt(dyR)})`);
+      } else {
+        lineGiveYour.setAttribute("transform", "");
+        lineAPhone.setAttribute("transform", "");
+      }
+      const ownExitY = seg(f, 183.5, 188.8, 0, -480, ease.inQuad);
+      const ownOpacity = f >= 129 && f < 188.8 ? 1 : 0;
+      ownNumberGroup.setAttribute("opacity", fmt(ownOpacity));
+      ownNumberGroup.setAttribute("transform", `translate(0 ${fmt(ownExitY)})`);
+      wIts.setAttribute("opacity", f >= 129 ? "1" : "0");
+      wOwn.setAttribute("opacity", f >= 133 ? "1" : "0");
+      wNumber.setAttribute("opacity", f >= 137 ? "1" : "0");
+      const pillW = kf(f, [
+        { f: 151.2, v: 0 },
+        { f: 155, v: 49, ease: ease.outQuad },
+        { f: 162, v: 341, ease: ease.outCubic },
+        { f: 171, v: 381, ease: ease.outQuad }
+      ]);
+      const pillH = kf(f, [
+        { f: 151.2, v: 0 },
+        { f: 155, v: 49, ease: ease.outQuad },
+        { f: 161.5, v: 111, ease: ease.outCubic }
+      ]);
+      const pillExpandFrac = clamp(pillW / 381, 0, 1);
+      const leftRightEdgeX = lerp(928, 718, pillExpandFrac);
+      const rightLeftEdgeX = lerp(950, 1164, pillExpandFrac);
+      itsOwnLeft.setAttribute("transform", `translate(${fmt(leftRightEdgeX)} 0)`);
+      numberRight.setAttribute("transform", `translate(${fmt(rightLeftEdgeX)} 0)`);
+      if (pillW > 0.5) {
+        const pcx = 938;
+        const pcy = 333;
+        const px = pcx - pillW / 2;
+        const py = pcy - pillH / 2;
+        const pr = pillH / 2;
+        pillGroup.setAttribute("opacity", "1");
+        setAttrs(pillRect, { x: fmt(px), y: fmt(py), width: fmt(pillW), height: fmt(pillH), rx: fmt(pr) });
+        setAttrs(pillClipRect, { x: fmt(px), y: fmt(py), width: fmt(pillW), height: fmt(pillH), rx: fmt(pr) });
+        const iconOp = seg(f, 155.5, 158, 0, 1, ease.outQuad);
+        pillIconWrap.setAttribute("opacity", fmt(iconOp));
+        for (let i = 0;i < pillDots.length; i++) {
+          const dotStart = 156.5 + i * 0.72;
+          const dotOp = seg(f, dotStart, dotStart + 1.5, 0, 1, ease.outQuad);
+          pillDots[i].setAttribute("opacity", fmt(dotOp));
+        }
+      } else {
+        pillGroup.setAttribute("opacity", "0");
+      }
+      const phoneY = kf(f, iphoneYKeys);
+      iphone.root.setAttribute("opacity", f >= 186 ? "1" : "0");
+      if (f >= 186) {
+        iphone.setPosition(phoneY, 1);
+        const bannerExpand = seg(f, 197.5, 202.5, 0, 1, ease.outCubic);
+        const bannerScale = kf(f, [
+          { f: 197, v: 0.82 },
+          { f: 201, v: 0.88, ease: ease.outQuad },
+          { f: 205, v: 1, ease: ease.outCubic }
+        ]);
+        const botLanded = f >= 222.8 ? 1 : 0;
+        const botAvatarScale = kf(f, [
+          { f: 222.5, v: 0.78 },
+          { f: 224.5, v: 1.07, ease: ease.outBackSoft },
+          { f: 227.5, v: 1, ease: ease.outQuad }
+        ]);
+        const textMorph = seg(f, 229, 241.5, 0, 1, ease.inOutQuad);
+        const activeMorph = seg(f, 229, 235.5, 0, 1, ease.inOutCubic);
+        const bannerYaw = kf(f, [
+          { f: 223, v: 0.25 },
+          { f: 235, v: 0.36, ease: ease.inOutQuad },
+          { f: 265, v: 0.32, ease: ease.inOutQuad },
+          { f: 285, v: 0.38, ease: ease.inOutQuad }
+        ]);
+        const bannerPitch = kf(f, [
+          { f: 223, v: -0.05 },
+          { f: 245, v: -0.14, ease: ease.inOutQuad },
+          { f: 270, v: -0.1, ease: ease.inOutQuad }
+        ]);
+        const bannerBlink = Math.min(blinkAt(246, 2), blinkAt(278, 2));
+        iphone.updateBanner({
+          expand: bannerExpand,
+          bannerScale,
+          botLanded,
+          botAvatarScale,
+          textMorph,
+          activeMorph,
+          frame: f,
+          botYaw: bannerYaw,
+          botPitch: bannerPitch,
+          botEyeOpen: bannerBlink
+        });
+      }
+      wAnswers.setAttribute("opacity", f >= 260 ? "1" : "0");
+      wYour2.setAttribute("opacity", f >= 263 ? "1" : "0");
+      wCalls.setAttribute("opacity", f >= 266 ? "1" : "0");
+      const ansExitY = seg(f, 283, 290, 0, -24, ease.inQuad);
+      answersGroup.setAttribute("transform", `translate(0 ${fmt(ansExitY)})`);
+    }
+    bindSceneTimeline("scene1-hero", DURATION_SEC, FPS, (localFrame) => {
+      renderFrame(localFrame);
+    });
+  }
+  initScene1();
+})();
+
+  </script>
+</template>

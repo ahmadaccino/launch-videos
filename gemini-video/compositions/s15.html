@@ -1,0 +1,184 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #s15-cam {
+      position: absolute;
+      left: 959px;
+      top: 554.5px;
+      width: 0;
+      height: 0;
+    }
+    #s15-halo {
+      position: absolute;
+      left: -662px;
+      top: -108px;
+      width: 1324px;
+      height: 216px;
+      border-radius: 44px;
+      background: conic-gradient(from var(--rot, 0deg), #ff3fa4, #7a4bff, #2f7bf4, #24d27a, #e8e040, #ff7a2f, #ff3fa4);
+      filter: blur(20px);
+    }
+    #s15-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1296px;
+      height: 188px;
+      margin: -94px 0 0 -648px;
+      border-radius: 30px;
+      overflow: hidden;
+      font-family: "Google Sans", sans-serif;
+      box-shadow: 0 0 0 2px rgba(120, 140, 255, 0);
+    }
+    #s15-card > div,
+    #s15-card svg {
+      position: absolute;
+    }
+    #s15-rb,
+    #s15-white {
+      inset: 0;
+    }
+    #s15-white {
+      background: #fff;
+    }
+    #s15-btn-t {
+      inset: 0;
+      text-align: center;
+      white-space: nowrap;
+      color: #fff;
+      font-size: 34px;
+    }
+    .s15-t1 {
+      left: 177.5px;
+      width: 800px;
+      top: 30.7px;
+      text-align: center;
+      font-size: 45.6px;
+      line-height: 45.6px;
+      color: #1c1c1e;
+      white-space: nowrap;
+    }
+    .s15-t2 {
+      left: 177.5px;
+      width: 800px;
+      top: 105.2px;
+      text-align: center;
+      font-size: 39px;
+      line-height: 39px;
+      color: #6f7073;
+      white-space: nowrap;
+    }
+    #s15-cap {
+      position: absolute;
+      left: -700px;
+      top: 156px;
+      width: 1400px;
+      text-align: center;
+      font-size: 41px;
+      line-height: 41px;
+      white-space: nowrap;
+    }
+    #s15-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s15" data-width="1920" data-height="1080">
+    <div id="s15-stage" class="clip gv-fill" data-start="0" data-duration="4.12" data-track-index="1" data-layout-allow-overflow>
+      <div id="s15-stars" class="gv-fill"></div>
+      <div id="s15-cam">
+        <div id="s15-halo"></div>
+        <div id="s15-card">
+          <div id="s15-rb"></div>
+          <div id="s15-white"></div>
+          <div id="s15-btn-t">Generate voice</div>
+          <svg id="s15-wave" style="left: 57px; top: 70px" width="44" height="48" viewBox="-22 -24 44 48"><path d="M-16 -3V3M-8 -11V11M0 -21V21M8 -13V13M16 -3V3" stroke="#555" stroke-width="3.6" stroke-linecap="round" /></svg>
+          <div id="s15-t1" class="s15-t1">Brandon Jones</div>
+          <div id="s15-t2" class="s15-t2">0:03</div>
+          <div id="s15-acts" style="left: 0; top: 0">
+            <svg style="left: 1050px; top: 55.5px" width="77" height="77" viewBox="-38.5 -38.5 77 77"><circle r="37" fill="none" stroke="#d8d8d8" stroke-width="1.8" /><path id="s15-play" d="M-8 -13L13 0L-8 13Z" fill="none" stroke="#1d1d1d" stroke-width="3.4" stroke-linejoin="round" /><path id="s15-pause" d="M-7 -14V14M7 -14V14" stroke="#1d1d1d" stroke-width="5" /></svg>
+            <svg style="left: 1184px; top: 74px" width="36" height="40" viewBox="0 0 36 40"><path d="M2 8h32M12 8V3h12v5M6 8v29h24V8M14 14v17M22 14v17" fill="none" stroke="#1f1f1f" stroke-width="3.4" stroke-linejoin="round" /></svg>
+          </div>
+        </div>
+        <div id="s15-cap"></div>
+      </div>
+      <div id="s15-cursor"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 2203, f = GV.clock(S);
+      const q = (s) => document.querySelector(s);
+      GV.stars(q("#s15-stars"), 61, 50, "#e6ecff");
+
+      /* ── the button swells in two jumps into the card; colour rings run outward from the pointer ── */
+      const SZ = [[2203, 301, 73, 26], [2204, 347, 84, 28], [2205, 371, 91, 30], [2206, 382, 98, 32], [2207, 396, 102, 34], [2208, 564, 119, 38], [2209, 571, 120, 38], [2210, 585, 121, 38], [2211, 592, 123, 38], [2212, 599, 123, 38], [2213, 606, 123, 38], [2214, 1233, 179, 30], [2215, 1244, 182, 30], [2216, 1250, 183, 30], [2218, 1261, 184, 30], [2220, 1280, 186, 30], [2222, 1296, 188, 30]];
+      const HC = [[2205, 185], [2206, 185], [2207, 190], [2208, 195], [2209, 205], [2210, 220], [2211, 265], [2212, 280], [2213, 310], [2214, 318], [2215, 322], [2216, 345], [2217, 400], [2218, 415], [2222, 430]];
+      const HE = [[2205, 225], [2206, 240], [2207, 275], [2208, 335], [2209, 350], [2210, 358], [2211, 370], [2212, 385], [2213, 398], [2214, 585], [2215, 590], [2216, 610], [2217, 632], [2218, 660], [2222, 690]];
+      const LIT = [[2203, 50], [2214, 50], [2216, 54], [2217, 62], [2218, 72], [2219, 80], [2220, 88], [2221, 94], [2222, 100]];
+      const EDGE = [[2213, 2000], [2214, 700], [2215, 780], [2216, 820], [2217, 860], [2218, 900], [2219, 960], [2220, 1040], [2221, 1150], [2222, 2000]];
+      const card = q("#s15-card"), rb = q("#s15-rb"), bt = q("#s15-btn-t");
+      const pick = (i) => SZ.map((k) => [k[0], k[i]]);
+      GV.drive(tl, 0, f(2326), (t) => {
+        const fr = f.fr(t), w = GV.at(pick(1), fr), h = GV.at(pick(2), fr);
+        card.style.width = w + "px"; card.style.height = h + "px"; card.style.margin = -h / 2 + "px 0 0 " + -w / 2 + "px";
+        card.style.borderRadius = GV.at(pick(3), fr) + "px";
+        bt.style.lineHeight = h + "px";
+        if (fr > 2223) return;
+        const li = GV.at(LIT, fr).toFixed(0);
+        let bg;
+        if (fr < 2204.5) { const a = fr < 2203.5 ? 150 : 170; bg = "linear-gradient(to right, hsl(" + a + " 80% 44%), hsl(" + (a + 45) + " 80% 46%))"; }
+        else {
+          const hc = GV.at(HC, fr), he = GV.at(HE, fr), R = fr < 2213.5 ? w * 0.56 : 640, stops = [];
+          for (let i = 0; i <= 8; i++) stops.push("hsl(" + (hc + ((he - hc) * i) / 8).toFixed(0) + " 96% " + li + "%) " + ((R * i) / 8).toFixed(0) + "px");
+          bg = "radial-gradient(circle at 50% 100%, " + stops.join(",") + ")";
+        }
+        rb.style.background = bg;
+        const e = GV.at(EDGE, fr);
+        const m = e > 1900 ? "none" : "linear-gradient(to right, #000 " + (e - 80).toFixed(0) + "px, transparent " + (e + 330).toFixed(0) + "px)";
+        rb.style.webkitMaskImage = m; rb.style.maskImage = m;
+      });
+      GV.keys(tl, "#s15-btn-t", "opacity", [[2203, 1], [2205, 1], [2206, 0]], f);
+      GV.keys(tl, "#s15-white", "opacity", [[2203, 0], [2219, 0], [2220, 0.3], [2221, 0.65], [2222, 1]], f);
+      GV.keys(tl, "#s15-card", "boxShadow", [[2203, "0 0 26px 2px rgba(40,200,190,0.45), 0 0 0 2px rgba(120,140,255,0)"], [2206, "0 0 30px 4px rgba(40,120,255,0.5), 0 0 0 2px rgba(120,140,255,0)"], [2209, "0 0 34px 6px rgba(240,40,140,0.5), 0 0 0 2px rgba(120,140,255,0)"], [2213, "0 0 34px 6px rgba(250,120,30,0.45), 0 0 0 2px rgba(120,140,255,0)"], [2214, "0 0 30px 2px rgba(60,120,255,0.35), 0 0 0 2px rgba(120,140,255,0.55)"], [2220, "0 0 30px 2px rgba(200,120,255,0.3), 0 0 0 2px rgba(150,150,255,0.5)"], [2224, "0 0 0px 0px rgba(255,255,255,0), 0 0 0 2px rgba(200,200,220,0.6)"]], f);
+
+      /* ── what the card holds arrives piece by piece ── */
+      const arrive = (sel, a) => {
+        GV.keys(tl, sel, "opacity", [[2203, 0], [a - 1, 0], [a, 1]], f);
+        tl.fromTo(sel, { y: 24 }, { y: 0, duration: GV.frames(9), ease: "power3.out", immediateRender: false }, f(a));
+      };
+      GV.keys(tl, "#s15-wave", "opacity", [[2203, 0], [2215, 0], [2217, 1]], f);
+      arrive("#s15-t1", 2222); arrive("#s15-t2", 2229); arrive("#s15-acts", 2232);
+      GV.keys(tl, "#s15-play", "opacity", [[2203, 1], [2247, 1], [2248, 0]], f);
+      GV.keys(tl, "#s15-pause", "opacity", [[2203, 0], [2247, 0], [2248, 1]], f);
+
+      /* ── halo and the slow push in ── */
+      GV.keys(tl, "#s15-halo", "opacity", [[2203, 0], [2218, 0], [2224, 0.5], [2232, 0.62]], f);
+      GV.keys(tl, "#s15-halo", "--rot", [[2203, "0deg"], [2326, "520deg"]], f);
+      const W = [[2222, 1292], [2224, 1299], [2226, 1305], [2228, 1309], [2230, 1315], [2232, 1319], [2234, 1325], [2236, 1331], [2238, 1335], [2240, 1341], [2244, 1351], [2248, 1362], [2252, 1373], [2256, 1383], [2260, 1393], [2264, 1403], [2268, 1411], [2272, 1419], [2276, 1425], [2280, 1433], [2284, 1443], [2288, 1453], [2292, 1465], [2296, 1476], [2300, 1487], [2304, 1499], [2308, 1509], [2310, 1514], [2312, 1521], [2314, 1529], [2315, 1535], [2316, 1543], [2317, 1551], [2318, 1560], [2319, 1574], [2320, 1590], [2321, 1611], [2322, 1639], [2323, 1675], [2324, 1725], [2325, 1804], [2326, 1930]];
+      GV.keys(tl, "#s15-cam", "scale", [[2203, 1]].concat(W.map((k) => [k[0], k[1] / 1296])), f);
+      GV.keys(tl, "#s15-cam", "x", [[2203, -9], [2207, -11], [2214, -9], [2222, -1], [2240, 0]], f);
+      GV.keys(tl, "#s15-cam", "y", [[2203, -7], [2206, -5], [2214, -3], [2222, 0]], f);
+
+      /* ── caption ── */
+      GV.karaoke(tl, q("#s15-cap"), [["It's", 2257], ["time.", 2260], ["Let's", 2288], ["proceed.", 2304]], f, { dim: "rgba(255,255,255,0.33)", dur: 0.08 });
+      GV.keys(tl, "#s15-cap", "opacity", [[2203, 0], [2250, 0], [2255, 1]], f);
+      GV.keys(tl, "#s15-cap", "y", [[2203, 45], [2254, 45], [2256, 40], [2258, 35], [2260, 31], [2262, 27], [2264, 24], [2266, 20], [2270, 15], [2274, 11], [2278, 7], [2284, 4], [2290, 2], [2296, 0]], f);
+
+      /* ── pointer leaves as the card opens ── */
+      q("#s15-cursor").innerHTML = GV.cursor();
+      GV.cursorKeys(tl, "#s15-cursor", [[2203, 997, 595, 0.67, 18], [2204, 1005, 603, 0.745], [2205, 1011, 607, 0.767], [2206, 1018, 611, 0.79], [2207, 1026, 613, 0.8], [2208, 1037, 616, 0.81], [2209, 1051, 619, 0.82], [2210, 1069, 623, 0.83], [2211, 1091, 627, 0.83], [2212, 1122, 632, 0.84], [2213, 1163, 638, 0.845], [2214, 1220, 646, 0.85], [2215, 1311, 660, 0.86], [2216, 1471, 682], [2217, 1668, 710], [2218, 1789, 728], [2219, 1863, 738], [2220, 1925, 746], [2222, 2040, 760]], f);
+
+      window.__timelines["s15"] = tl;
+    })();
+  </script>
+</template>

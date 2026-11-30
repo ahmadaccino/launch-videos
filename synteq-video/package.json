@@ -1,0 +1,22 @@
+{
+  "name": "synteq-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "hyperframes preview",
+    "check": "hyperframes check",
+    "lint": "hyperframes lint",
+    "render": "hyperframes render --fps 60 --output renders/synteq.mp4",
+    "diff": "hyperframes diff reference/film.mp4 renders/synteq.mp4",
+    "logos": "bun tools/build-logos.ts"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "@fontsource-variable/outfit": "5.2.8",
+    "gsap": "3.15.1",
+    "hyperframes": "0.9.85",
+    "puppeteer-core": "25.10.0",
+    "simple-icons": "16.38.1"
+  }
+}

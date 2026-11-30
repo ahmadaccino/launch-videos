@@ -1,0 +1,84 @@
+<template id="s1-template">
+  <div data-composition-id="s1" data-width="1920" data-height="1080" data-start="0" data-duration="2.2667">
+    <style>
+      [data-composition-id="s1"] { position: absolute; inset: 0; overflow: hidden; }
+      [data-composition-id="s1"] svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+      [data-composition-id="s1"] .word { position: absolute; inset: 0; font: 500 139.6px/1 "Lexend", sans-serif; letter-spacing: 0; color: #0b97f6; }
+      [data-composition-id="s1"] .word span { position: absolute; top: 460px; white-space: pre; }
+      [data-composition-id="s1"] .field { position: absolute; inset: 0; }
+      [data-composition-id="s1"] .line { position: absolute; left: 545px; top: 487px; font: 500 86.2px/1 "Lexend", sans-serif; color: #fdfdfd; white-space: pre; }
+      [data-composition-id="s1"] .line span { opacity: 0; }
+      [data-composition-id="s1"] .tall { position: absolute; left: 234px; top: 0; width: 297px; height: 437px; overflow: hidden;
+        background: linear-gradient(180deg, #2aa4f8, #b9defb); }
+      [data-composition-id="s1"] .tall i { display: block; height: 126px; margin-top: -4px; text-align: right; padding-right: 8px; white-space: pre;
+        font: normal 400 168px/126px "Inter Tight", sans-serif; letter-spacing: -0.04em; color: #fdfdfd; }
+      [data-composition-id="s1"] .tall i.flip { transform: scaleY(-1); }
+      [data-composition-id="s1"] .wide { position: absolute; left: 1149px; top: 675px; width: 900px; height: 131px; overflow: hidden;
+        background: linear-gradient(90deg, #f4faff, #9fd3fb 22%, #0b97f6 62%); }
+      [data-composition-id="s1"] .wide i { display: block; padding-left: 22px; white-space: pre;
+        font: normal 400 122px/131px "Inter Tight", sans-serif; letter-spacing: -0.03em; color: #fdfdfd; }
+      [data-composition-id="s1"] .blip { position: absolute; left: 0; top: 0; width: 56px; height: 56px; background: #fdfdfd; visibility: hidden; }
+      [data-composition-id="s1"] .w-split { right: 950.5px; }
+      [data-composition-id="s1"] .w-ting { left: 969.5px; }
+    </style>
+    <div class="field">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="s1-g-bow" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-3000" y2="4000">
+          <stop offset="0" stop-color="#0b97f6" stop-opacity="0" />
+          <stop offset="0.34" stop-color="#0b97f6" />
+          <stop offset="0.67" stop-color="#0b97f6" />
+          <stop offset="1" stop-color="#0b97f6" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="s1-g-upper" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-420" y2="370">
+          <stop offset="0" stop-color="#0b97f6" stop-opacity="0" />
+          <stop offset="1" stop-color="#0b97f6" />
+        </linearGradient>
+        <linearGradient id="s1-g-lower" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="700" y2="1325">
+          <stop offset="0" stop-color="#0b97f6" />
+          <stop offset="1" stop-color="#0b97f6" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="s1-g-flap" gradientUnits="userSpaceOnUse" x1="960" y1="0" x2="960" y2="538">
+          <stop offset="0" stop-color="#0b97f6" stop-opacity="0" />
+          <stop offset="0.8" stop-color="#0b97f6" />
+        </linearGradient>
+        <linearGradient id="s1-g-bar" gradientUnits="userSpaceOnUse" x1="960" y1="0" x2="960" y2="1080">
+          <stop offset="0" stop-color="#0b97f6" stop-opacity="0" /><stop offset="0.36" stop-color="#0b97f6" />
+          <stop offset="0.64" stop-color="#0b97f6" /><stop offset="1" stop-color="#0b97f6" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="s1-g-a" gradientUnits="userSpaceOnUse" x1="960" y1="0" x2="960" y2="1080">
+          <stop offset="0" stop-color="#0b97f6" stop-opacity="0" /><stop offset="0.36" stop-color="#0b97f6" />
+          <stop offset="0.6" stop-color="#0b97f6" /><stop offset="1" stop-color="#0b97f6" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="s1-g-b" gradientUnits="userSpaceOnUse" x1="960" y1="0" x2="960" y2="1080">
+          <stop offset="0" stop-color="#0b97f6" stop-opacity="0" /><stop offset="0.4" stop-color="#0b97f6" />
+          <stop offset="0.62" stop-color="#0b97f6" /><stop offset="1" stop-color="#0b97f6" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="s1-g-c" gradientUnits="userSpaceOnUse" x1="960" y1="0" x2="960" y2="1080">
+          <stop offset="0" stop-color="#0b97f6" stop-opacity="0" /><stop offset="0.42" stop-color="#0b97f6" />
+          <stop offset="0.58" stop-color="#0b97f6" /><stop offset="1" stop-color="#0b97f6" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <polygon class="base" fill="#0b97f6" />
+      <polygon class="bow" fill="url(#s1-g-bow)" />
+      <polygon class="bar" fill="url(#s1-g-bar)" />
+      <polygon class="blade-b" fill="url(#s1-g-b)" />
+      <polygon class="blade-a" fill="url(#s1-g-a)" />
+      <polygon class="blade-c" fill="url(#s1-g-c)" />
+      <polygon class="lower" fill="url(#s1-g-lower)" />
+      <polygon class="upper" fill="url(#s1-g-upper)" />
+      <polygon class="flap" fill="url(#s1-g-flap)" />
+    </svg>
+    <div class="line"><span>was</span> <span>never</span> <span>this</span> <span>easy</span></div>
+    <div class="tall"><i>$47</i><i class="flip">$47</i><i>$47</i><i class="flip">$47</i></div>
+    <div class="wide"><i>$6776$$6776</i></div>
+    <div class="blip"></div><div class="blip"></div><div class="blip"></div><div class="blip"></div><div class="blip"></div><div class="blip"></div>
+    <div class="blip"></div><div class="blip"></div><div class="blip"></div><div class="blip"></div><div class="blip"></div><div class="blip"></div>
+    </div>
+    <div class="word"><span class="w-split">split</span><span class="w-ting">ting</span></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s1"] = window.Film.s1();
+    </script>
+  </div>
+</template>

@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #s04-glow {
+      background:
+        radial-gradient(700px 900px at 0% 50%, rgba(34, 181, 86, 0.95), rgba(12, 87, 28, 0.42) 55%, transparent 100%),
+        radial-gradient(700px 900px at 100% 50%, rgba(190, 152, 22, 0.95), rgba(120, 90, 8, 0.42) 55%, transparent 100%);
+    }
+    #s04-wave {
+      position: absolute;
+      left: 962px;
+      top: 539px;
+    }
+    #s04-pill {
+      position: absolute;
+      left: 962px;
+      top: 539px;
+      width: 0;
+      height: 0;
+    }
+    #s04-pill i {
+      position: absolute;
+      left: -745px;
+      top: -34px;
+      width: 1490px;
+      height: 68px;
+      border-radius: 34px;
+      background: linear-gradient(to right, #2ec04a, #9ad917 50%, #c8a00c);
+      box-shadow: inset 0 0 0 4px rgba(230, 255, 140, 0.55);
+      display: block;
+    }
+    .s04-edge {
+      position: absolute;
+      top: 300px;
+      height: 480px;
+      width: 300px;
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+    }
+    #s04-edge-l {
+      left: 0;
+      -webkit-mask-image: linear-gradient(to right, #000 30%, transparent);
+      mask-image: linear-gradient(to right, #000 30%, transparent);
+    }
+    #s04-edge-r {
+      right: 0;
+      -webkit-mask-image: linear-gradient(to left, #000 30%, transparent);
+      mask-image: linear-gradient(to left, #000 30%, transparent);
+    }
+    #s04-cap {
+      position: absolute;
+      left: 700px;
+      top: 721px;
+      line-height: 64px;
+      font-size: 46.5px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      color: transparent;
+      background-image: linear-gradient(to right, #fff calc(var(--k, 0px) - 26px), rgba(255, 255, 255, 0.34) var(--k, 0px));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div id="s04-stage" class="clip gv-fill" data-start="0" data-duration="2.0" data-track-index="1" data-layout-allow-overflow>
+      <div id="s04-glow" class="gv-fill"></div>
+      <div id="s04-stars" class="gv-fill"></div>
+      <div id="s04-wave-wrap" class="gv-fill"><div id="s04-wave"></div></div>
+      <div id="s04-pill"><i id="s04-pill-i"></i></div>
+      <div id="s04-edge-l" class="s04-edge"></div>
+      <div id="s04-edge-r" class="s04-edge"></div>
+      <div id="s04-cap-wrap" class="gv-fill"><div id="s04-cap">Let's hear them in action.</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 222, f = GV.clock(S);
+      GV.stars(document.querySelector("#s04-stars"), 23, 40, "#e8ffd0");
+
+      // the spread letters collapse into one capsule, which stretches into a line and breaks into dots
+      GV.keys(tl, "#s04-pill-i", "scaleX", [[222, 0.05], [223, 0.07], [224, 0.1], [225, 0.66], [226, 1], [227, 1.12]], f);
+      GV.keys(tl, "#s04-pill-i", "scaleY", [[222, 1.3], [224, 1], [225, 0.81], [226, 0.75], [227, 0.68]], f);
+      GV.keys(tl, "#s04-pill", "opacity", [[222, 0], [223, 0.6], [224, 1], [226, 1], [227, 0]], f);
+
+      const wave = GV.wave(document.querySelector("#s04-wave"), { n: 45, id: "s04wav" });
+      const PITCH = [[226, 58], [227, 61], [228, 70.5], [229, 78.5], [230, 86], [231, 92], [232, 96], [234, 104], [236, 110], [238, 115], [244, 115], [246, 111], [248, 96.5], [250, 83.5], [252, 73], [254, 68], [256, 64], [258, 61], [260, 59.5], [262, 58.5], [264, 58], [266, 56.5], [268, 56], [270, 53], [272, 50], [274, 46], [276, 42], [278, 38], [280, 30]];
+      const W = [[226, 48], [227, 46], [228, 43], [229, 41], [230, 39], [231, 38], [232, 36], [234, 34], [236, 32], [238, 31], [240, 30], [242, 29], [244, 28], [274, 26], [276, 21], [277, 17], [278, 16], [279, 12], [280, 10]];
+      const MAX = [[227, 256], [280, 256]];
+      // height of the tallest bars per frame from f227, measured
+      const LEVEL = [18,21,36,59,78,83,82,78,77,78,85,93,99,99,96,85,64,41,29,32,44,55,57,52,48,46,41,35,40,52,67,76,74,68,63,65,72,70,65,60,57,57,67,84,96,97,92,84,75,65,53,46,47,31].map((v, i) => [227 + i, v / 99]);
+      const REACH = [[227, 0.6], [228, 1.6], [229, 3], [230, 4.5], [232, 8], [236, 12], [240, 16], [248, 22]];
+      const COUNT = [[226, 12], [227, 22], [272, 22], [274, 17], [276, 15], [277, 14], [278, 11], [279, 7.6], [280, 2.6], [281, 0]];
+      GV.drive(tl, 0, f(281), (t) => {
+        const fr = f.fr(t);
+        wave.render({ frame: fr, pitch: GV.at(PITCH, fr), w: GV.at(W, fr), max: GV.at(MAX, fr), reach: GV.at(REACH, fr), count: GV.at(COUNT, fr), spread: 0.12, level: (x) => GV.at(LEVEL, x) });
+      });
+      GV.keys(tl, "#s04-wave-wrap", "opacity", [[222, 0], [226, 0], [227, 1]], f);
+      GV.keys(tl, "#s04-wave-wrap", "filter", [[222, "blur(0px)"], [274, "blur(0px)"], [278, "blur(3px)"], [281, "blur(8px)"]], f);
+
+      // caption: lit by a sweep that follows the voice
+      GV.keys(tl, "#s04-cap", "--k", [[222, "0px"], [226, "4px"], [228, "100px"], [236, "126px"], [242, "206px"], [244, "228px"], [246, "254px"], [248, "280px"], [250, "307px"], [252, "346px"], [254, "346px"], [256, "367px"], [260, "393px"], [262, "393px"], [264, "471px"], [268, "476px"], [270, "479px"], [274, "560px"]], f);
+      GV.keys(tl, "#s04-cap-wrap", "opacity", [[222, 0], [225, 0], [228, 1], [276, 1], [279, 0.5], [281, 0]], f);
+      GV.keys(tl, "#s04-cap-wrap", "filter", [[222, "blur(6px)"], [228, "blur(0px)"], [276, "blur(0px)"], [281, "blur(8px)"]], f);
+
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,112 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #010603;
+      overflow: hidden;
+    }
+    #s17-bg {
+      background:
+        radial-gradient(ellipse 1500px 520px at 50% -6%, rgba(16, 200, 92, 1) 0%, rgba(13, 150, 68, 0.8) 40%, rgba(8, 80, 38, 0) 100%),
+        radial-gradient(ellipse 560px 900px at -4% 26%, rgba(14, 150, 68, 0.85), rgba(8, 80, 36, 0.35) 55%, transparent 100%),
+        radial-gradient(ellipse 560px 900px at 104% 26%, rgba(13, 150, 68, 0.85), rgba(8, 80, 36, 0.35) 55%, transparent 100%),
+        linear-gradient(to top, rgba(7, 84, 38, 0.95), rgba(5, 52, 24, 0.5) 18%, transparent 40%);
+    }
+    #s17-sphere {
+      position: absolute;
+      left: 960px;
+      top: 380px;
+    }
+    #s17-cap {
+      position: absolute;
+      left: 511px;
+      top: 668px;
+      width: 1100px;
+      font-size: 44.7px;
+      line-height: 68px;
+      white-space: nowrap;
+    }
+    #s17-cap span {
+      white-space: pre;
+    }
+    #s17-dot {
+      position: absolute;
+      left: 460px;
+      top: 684px;
+      width: 34px;
+      height: 25px;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, #0ddc44 20%, #a8cf0a 90%);
+      box-shadow: 0 0 14px 2px rgba(40, 230, 70, 0.55);
+    }
+    #s17-capblur {
+      position: absolute;
+      left: 0;
+      top: 620px;
+      width: 1920px;
+      height: 400px;
+    }
+    #s17-capblur i {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 400px;
+      display: block;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 110px);
+      mask-image: linear-gradient(to bottom, transparent, #000 110px);
+    }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1920" data-height="1080">
+    <div id="s17-stage" class="clip gv-fill" data-start="0" data-duration="8.02" data-track-index="1" data-layout-allow-overflow>
+      <div id="s17-bg" class="gv-fill"></div>
+      <div id="s17-stars" class="gv-fill"></div>
+      <div id="s17-swrap" class="gv-fill"><div id="s17-sphere"></div></div>
+      <div id="s17-capwrap" class="gv-fill">
+        <div id="s17-dot"></div>
+        <div id="s17-cap"></div>
+        <div id="s17-capblur"><i></i></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 2358, f = GV.clock(S);
+      const q = (s) => document.querySelector(s);
+      GV.stars(q("#s17-stars"), 97, 70, "#c8ffe0");
+      GV.keys(tl, "#s17-bg", "opacity", [[2358, 1], [2572, 1], [2584, 1.0]], f);
+
+      /* ── sphere: comes up out of the flash, speaks, swells back into the next one ── */
+      const sph = GV.sphere(q("#s17-sphere"), { R: 222, id: "s17sph" });
+      GV.keys(tl, "#s17-sphere", "y", [[2358, 620], [2360, 340], [2362, 240], [2364, 182], [2366, 154], [2368, 128], [2370, 102], [2372, 69], [2374, 54], [2376, 34], [2378, 21], [2380, 11], [2384, 2], [2388, 0], [2572, 0], [2576, 4], [2580, 21], [2584, 58], [2588, 112], [2592, 190], [2596, 330]], f);
+      GV.keys(tl, "#s17-sphere", "scale", [[2358, 1.7], [2360, 1.24], [2362, 1.14], [2364, 1.11], [2368, 1.065], [2372, 1.03], [2376, 1.008], [2380, 1], [2572, 1], [2576, 1.03], [2580, 1.13], [2584, 1.28], [2588, 1.78], [2592, 2.4], [2596, 3.2]], f);
+      GV.keys(tl, "#s17-swrap", "filter", [[2358, "blur(26px)"], [2360, "blur(15px)"], [2362, "blur(9px)"], [2364, "blur(5px)"], [2366, "blur(2px)"], [2368, "blur(0px)"], [2578, "blur(0px)"], [2582, "blur(3px)"], [2586, "blur(8px)"], [2590, "blur(14px)"], [2594, "blur(24px)"]], f);
+      GV.keys(tl, "#s17-swrap", "opacity", [[2358, 0.3], [2360, 0.8], [2362, 1]], f);
+      // how hard the voice is working it, measured per frame from f2388 as the area the lit dots cover
+      const ACT = [0,17,99,99,97,92,81,83,91,99,99,92,82,61,59,59,50,40,26,14,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,57,99,99,99,99,99,82,80,99,91,68,60,74,96,79,69,91,99,99,99,95,72,58,57,51,40,29,21,16,15,13,11,23,33,21,16,11,7,5,4,3,3,3,2,2,2,2,1,2,1,0,2,4,6,7,6,13,46,99,99,99,99,99,99,99,99,99,99,99,99,99,90,76,57,34,32,27,18,80,99,80,43,48,43,30,70,99,99,99,99,99,99,99,84,74,70,58,40,29,25,22,56,63,67,69,89,78,59,39,23,14,12,45,57,39,26,63,71,77,65,62,51,42,37,33,31,24,25,21,20,17,14,8,5,2,1,1,1,0,0,0,0,0,0,0,0,0,0,2,4,5,8,9,11,13,16].map((v, i) => [2388 + i, v / 99]);
+      GV.drive(tl, 0, f(2598), (t) => {
+        const fr = f.fr(t), act = fr < 2388 ? GV.at([[2360, 0.5], [2372, 0.35], [2388, 0]], fr) : fr > 2578 ? GV.at([[2578, 0.16], [2584, 0.6], [2590, 0.8]], fr) : GV.at(ACT, fr);
+        sph.render({ phase: t * 1.15, wave: act, top: "#39f24a", mid: "#4be43a", bottom: "#d8c818" });
+      });
+
+      /* ── the paragraph: lit word by word as it is read ── */
+      GV.karaoke(tl, q("#s17-cap"), [
+        ["For", 2399], ["a", 2401], ["moment,", 2407], ["the", 2434], ["house", 2448], ["was", 2461], ["still.", 2473], ["Then", 2495], ["warm", 2509], ["\n"],
+        ["light", 2523], ["spilled", 2541], ["beneath", 2548], ["the", 2555], ["door.", 2555], ["I", null], ["reached", null], ["for", null], ["the", null], ["\n"],
+        ["handle.", null], ["From", null], ["the", null], ["other", null], ["side,", null], ["a", null], ["familiar", null], ["voice", null], ["\n"],
+        ["laughed,", null], ["“We’ve", null], ["been", null], ["waiting", null], ["for", null], ["you!", null],
+      ], f, { dim: "rgba(215,240,225,0.3)", lit: "#ffffff", dur: 0.07 });
+      GV.keys(tl, "#s17-capwrap", "opacity", [[2358, 0], [2372, 0], [2376, 0.25], [2380, 0.55], [2386, 0.85], [2392, 1], [2562, 1], [2568, 0.9], [2574, 0.6], [2580, 0.2], [2584, 0]], f);
+      GV.keys(tl, "#s17-capwrap", "filter", [[2358, "blur(14px)"], [2374, "blur(12px)"], [2378, "blur(7px)"], [2382, "blur(3px)"], [2386, "blur(1px)"], [2389, "blur(0px)"], [2566, "blur(0px)"], [2570, "blur(4px)"], [2574, "blur(9px)"], [2580, "blur(14px)"]], f);
+      GV.keys(tl, "#s17-capwrap", "y", [[2358, 12], [2374, 12], [2380, 6], [2386, 2], [2392, 0], [2560, 0], [2566, 1], [2572, 5], [2578, 14], [2584, 30]], f);
+      // going out, the blur climbs the paragraph from its last line
+      GV.keys(tl, "#s17-capblur", "y", [[2358, 440], [2554, 440], [2556, 300], [2558, 220], [2560, 150], [2562, 100], [2564, 60], [2568, 0], [2572, -60]], f);
+
+      window.__timelines["s17"] = tl;
+    })();
+  </script>
+</template>

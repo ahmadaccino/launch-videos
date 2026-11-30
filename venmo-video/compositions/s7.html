@@ -1,0 +1,27 @@
+<template id="s7-template">
+  <div data-composition-id="s7" data-width="1920" data-height="1080" data-start="0" data-duration="1.95">
+    <style>
+      [data-composition-id="s7"] { position: absolute; inset: 0; overflow: hidden; background: #fdfdfd; }
+      /* the wordmark is set as type; if you hold the official artwork, replace this element with it */
+      [data-composition-id="s7"] .mark { position: absolute; left: 0; right: 0; top: 478px; text-align: center; font: italic 800 118px/1 "Inter Tight", sans-serif;
+        letter-spacing: -0.03em; color: #1790ee; opacity: 0; }
+      [data-composition-id="s7"] .face { position: absolute; left: 0; top: 0; width: 98px; height: 98px; border-radius: 50%; overflow: hidden; }
+      [data-composition-id="s7"] .face svg { width: 100%; height: 100%; display: block; }
+    </style>
+    <div class="mark">venmo</div>
+    <!-- flat original portraits stand in for photography: swap each <svg> for your own <img> -->
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#d9b48a" /><circle cx="50" cy="44" r="22" fill="#6b4a36" /><path d="M28 40c0-18 10-26 22-26s22 8 22 26c-6-10-14-12-22-12s-16 2-22 12z" fill="#17110e" /><path d="M10 100c2-26 18-36 40-36s38 10 40 36z" fill="#e9e3d8" /></svg></div>
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e8c9a4" /><circle cx="50" cy="45" r="21" fill="#e6b995" /><path d="M29 44c0-16 9-24 21-24s21 8 21 24c-5-8-13-11-21-11s-16 3-21 11z" fill="#3b2a1e" /><path d="M12 100c2-24 16-34 38-34s36 10 38 34z" fill="#9db7d1" /></svg></div>
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#5b7fc4" /><circle cx="50" cy="46" r="20" fill="#dcae8b" /><path d="M30 46c-2-18 8-28 20-28s22 10 20 28c-4-8-12-12-20-12s-16 4-20 12z" fill="#2a2320" /><path d="M12 100c2-24 16-34 38-34s36 10 38 34z" fill="#2c3f6b" /></svg></div>
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#3b3836" /><circle cx="50" cy="46" r="20" fill="#e9c3a2" /><path d="M30 44c0-16 9-24 20-24s20 8 20 24c-5-9-12-11-20-11s-15 2-20 11z" fill="#14100e" /><path d="M12 100c2-24 16-34 38-34s36 10 38 34z" fill="#f2efe9" /></svg></div>
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#c9cdd2" /><circle cx="50" cy="46" r="20" fill="#efcdb2" /><path d="M28 60c-4-26 6-42 22-42s26 16 22 42c-2-16-10-28-22-28s-20 12-22 28z" fill="#1b1512" /><path d="M12 100c2-24 16-34 38-34s36 10 38 34z" fill="#23262b" /></svg></div>
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#2a9aa6" /><circle cx="50" cy="46" r="20" fill="#d8a783" /><path d="M30 44c0-16 9-24 20-24s20 8 20 24c-5-9-12-11-20-11s-15 2-20 11z" fill="#2b1d15" /><path d="M12 100c2-24 16-34 38-34s36 10 38 34z" fill="#1d2a30" /></svg></div>
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#a9a39c" /><circle cx="50" cy="46" r="20" fill="#e3b79a" /><path d="M30 44c0-16 9-24 20-24s20 8 20 24c-5-9-12-11-20-11s-15 2-20 11z" fill="#6b3f2a" /><path d="M12 100c2-24 16-34 38-34s36 10 38 34z" fill="#b5483e" /></svg></div>
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#e8c9a4" /><circle cx="50" cy="45" r="21" fill="#e6b995" /><path d="M29 44c0-16 9-24 21-24s21 8 21 24c-5-8-13-11-21-11s-16 3-21 11z" fill="#3b2a1e" /><path d="M12 100c2-24 16-34 38-34s36 10 38 34z" fill="#9db7d1" /></svg></div>
+    <div class="face"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#3b3836" /><circle cx="50" cy="46" r="20" fill="#e9c3a2" /><path d="M30 44c0-16 9-24 20-24s20 8 20 24c-5-9-12-11-20-11s-15 2-20 11z" fill="#14100e" /><path d="M12 100c2-24 16-34 38-34s36 10 38 34z" fill="#f2efe9" /></svg></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s7"] = window.Film.s7();
+    </script>
+  </div>
+</template>

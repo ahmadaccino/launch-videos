@@ -1,0 +1,56 @@
+<!-- 34.017s - 36.417s (frames 2041-2185)  the payoff shot: seven dots open around the swimmer and blink out one by one, then the wordmark lands.
+     The footage is a plate cut from the reference (assets/video/l-pool.mp4) with the dots and wordmark removed. -->
+<template id="l-pool-template">
+  <div data-composition-id="l-pool" data-width="1920" data-height="1080">
+    <div class="scene">
+      <video id="l-plate" class="plate" src="assets/video/l-pool.mp4" data-start="0" data-duration="2.4" data-track-index="0" muted playsinline></video>
+      <div class="abs dots"></div>
+      <div class="abs logo"></div>
+    </div>
+
+    <style>
+      [data-composition-id="l-pool"] .scene { background: #0b6f8f; }
+      [data-composition-id="l-pool"] .plate { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      [data-composition-id="l-pool"] .dots { width: 1920px; height: 1080px; }
+      [data-composition-id="l-pool"] .dots i { position: absolute; left: -25px; top: -25px; width: 50px; height: 50px; border-radius: 50%; background: #fff; }
+      [data-composition-id="l-pool"] .logo { left: 717.3px; top: 474.3px; width: 487.4px; transform-origin: 50% 50%; visibility: hidden; }
+      [data-composition-id="l-pool"] .logo svg { display: block; width: 100%; }
+    </style>
+
+    <script>
+      (() => {
+        const { F, sample } = Kit;
+        const F0 = 2041, END = 2185;
+        const root = document.querySelector('[data-composition-id="l-pool"]');
+        const $ = (s) => root.querySelector(s);
+        const at = (f) => F(f - F0);
+        const tl = gsap.timeline({ paused: true });
+
+        /* dots: resting centre, and the frame each one blinks out */
+        const C = { x: 962, y: 541 };
+        const DOTS = [[1012, 188, 2086], [724, 301, 2093], [1260, 383, 2100], [637, 552, 2088], [1287, 662, 2107], [749, 824, 2121], [1076, 879, 2114]];
+        const SPREAD = [[2041, 0.76], [2044, 0.86], [2050, 0.92], [2060, 0.96], [2070, 0.98], [2080, 1]];
+        const SIZE = [[2041, 0.74], [2044, 0.84], [2050, 0.92], [2060, 0.96], [2070, 0.985], [2080, 1]];
+        const layer = $(".dots");
+        const els = DOTS.map(() => { const d = document.createElement("i"); layer.appendChild(d); return d; });
+        Kit.perFrame(tl, F0, 2125, (f) => {
+          const k = sample(SPREAD, f), s = sample(SIZE, f);
+          els.forEach((el, i) => {
+            const [x, y, gone] = DOTS[i];
+            el.style.transform = `translate(${(C.x + (x - C.x) * k).toFixed(1)}px, ${(C.y + (y - C.y) * k).toFixed(1)}px) scale(${s.toFixed(3)})`;
+            el.style.visibility = f >= gone - 0.02 ? "hidden" : "visible";
+          });
+        });
+
+        /* wordmark: lands 6% large and settles */
+        const logo = $(".logo");
+        logo.innerHTML = Kit.logoSvg("#fff");
+        tl.set(logo, { visibility: "visible" }, at(2111));
+        Kit.track(tl, logo, "scale", [[2111, 1.061], [2114, 1.036], [2118, 1.023], [2125, 1.011], [2140, 1.002], [2160, 1]], F0);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["l-pool"] = tl;
+      })();
+    </script>
+  </div>
+</template>

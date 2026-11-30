@@ -1,0 +1,97 @@
+<!-- 11.133s - 12.267s (frames 668-736)  the Source Control panel slides up, the pointer lands on "GitHub" and presses it -->
+<template id="f-source-control-template">
+  <div data-composition-id="f-source-control" data-width="1920" data-height="1080">
+    <div class="scene paper">
+      <canvas class="speckle" width="1920" height="1080"></canvas>
+      <div class="abs cam">
+        <div class="abs panel">
+          <div class="abs head"></div>
+          <svg class="abs gear" viewBox="0 0 24 24" width="58" height="58"><path fill="#0b0b0b" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          <div class="abs btn">
+            <div class="abs sheen"></div>
+            <svg class="abs mark" viewBox="0 0 24 24" width="43" height="43"><path fill="#fff" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span class="abs label">GitHub</span>
+          </div>
+          <div class="txt title">Source Control</div>
+          <div class="txt branch">main</div>
+          <div class="txt tab on">Changes</div>
+          <div class="abs badge">5</div>
+          <div class="txt tab off">History</div>
+          <div class="abs row r1"><span class="check"></span><span class="file">app/page.ts</span><span class="st a">A</span></div>
+          <div class="abs row r2"><span class="check"></span><span class="file">components/Navbar.ts</span><span class="st m">M</span></div>
+        </div>
+        <div class="abs cursor"></div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="f-source-control"] .cam { width: 1920px; height: 1080px; transform-origin: 968px 1013px; }
+      [data-composition-id="f-source-control"] .panel { left: -40px; top: 446px; width: 1200px; height: 900px; background: #fbfaf6; border: 2px solid #e6e2dd; border-radius: 0 34px 0 0; box-shadow: 14px 6px 46px rgba(40, 30, 20, 0.09); }
+      [data-composition-id="f-source-control"] .panel > * { margin-left: 38px; margin-top: -448px; } /* children are placed in frame coordinates */
+      [data-composition-id="f-source-control"] .head { left: 0; top: 448px; width: 1158px; height: 198px; background: linear-gradient(90deg, #fbf6f0, #fcf5ed); border-bottom: 2px solid #e4e0db; border-radius: 0 32px 0 0; }
+      [data-composition-id="f-source-control"] .gear { left: 713px; top: 510px; }
+      [data-composition-id="f-source-control"] .btn { left: 820px; top: 495px; width: 301px; height: 99px; border-radius: 18px; background: #000; overflow: hidden; transform-origin: 50% 50%; }
+      [data-composition-id="f-source-control"] .sheen { inset: 0; background: linear-gradient(98deg, #8a8882 0%, #5c5b58 34%, #4a4a4a 70%, #474747 100%); opacity: 0; }
+      [data-composition-id="f-source-control"] .mark { left: 50px; top: 28px; }
+      [data-composition-id="f-source-control"] .label { left: 116px; top: 26px; font-size: 40px; line-height: 48px; font-weight: 500; letter-spacing: -0.01em; color: #fff; }
+      [data-composition-id="f-source-control"] .txt { color: #0d0d0d; }
+      [data-composition-id="f-source-control"] .title { font-size: 51px; font-weight: 500; letter-spacing: -0.025em; }
+      [data-composition-id="f-source-control"] .branch { font-size: 43px; letter-spacing: -0.01em; }
+      [data-composition-id="f-source-control"] .tab { font-size: 38.5px; letter-spacing: -0.015em; }
+      [data-composition-id="f-source-control"] .tab.on { font-weight: 500; }
+      [data-composition-id="f-source-control"] .tab.off { color: #6b7280; font-size: 37.5px; }
+      [data-composition-id="f-source-control"] .badge { left: 421px; top: 835px; width: 57px; height: 43px; border-radius: 22px; background: #e5e7eb; color: #1f2937; font-size: 33px; line-height: 43px; text-align: center; }
+      [data-composition-id="f-source-control"] .row { left: 240px; width: 880px; height: 60px; font-size: 43px; line-height: 60px; letter-spacing: -0.01em; color: #0d0d0d; }
+      [data-composition-id="f-source-control"] .r1 { top: 950px; }
+      [data-composition-id="f-source-control"] .r2 { top: 1047px; }
+      [data-composition-id="f-source-control"] .check { position: absolute; left: 0; top: 10px; width: 39px; height: 39px; border-radius: 9px; background: #1d74f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 39 39'%3E%3Cpath d='M10 20.5l6.5 6.5L29.5 13' fill='none' stroke='%23fff' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+      [data-composition-id="f-source-control"] .file { position: absolute; left: 127px; top: 0; white-space: nowrap; }
+      [data-composition-id="f-source-control"] .r2 .file { left: 119px; }
+      [data-composition-id="f-source-control"] .st { position: absolute; left: 818px; top: -22px; font-size: 43px; }
+      [data-composition-id="f-source-control"] .st.a { color: #2c9753; left: 820px; }
+      [data-composition-id="f-source-control"] .st.m { color: #e5852b; left: 815px; top: -19px; }
+      [data-composition-id="f-source-control"] .cursor { width: 63px; height: 76px; transform-origin: 31.5px 46px; }
+    </style>
+
+    <script>
+      (() => {
+        const { F, track } = Kit;
+        const F0 = 668;
+        const root = document.querySelector('[data-composition-id="f-source-control"]');
+        const $ = (s) => root.querySelector(s);
+
+        Promise.all([document.fonts.load('400 44px "Inter"', "app/page.ts"), document.fonts.load('500 55px "Inter"', "Source Control")]).then(() => {
+          const tl = gsap.timeline({ paused: true });
+          const t = (el, prop, samples) => track(tl, el, prop, samples, F0);
+          Kit.speckle(tl, $(".speckle"), { duration: F(736 - F0), seed: 31 });
+
+          Kit.at($(".title"), 237.5, 741); Kit.at($(".branch"), 920, 747); Kit.at($(".tab.on"), 244, 869); Kit.at($(".tab.off"), 519, 869);
+
+          /* panel: rises with an exponential settle, creeps, then the camera pushes in on the button */
+          const cam = $(".cam"), panel = $(".panel"), btn = $(".btn"), cur = $(".cursor");
+          t(panel, "y", [[668, 135], [669, 100], [670, 74], [671, 60], [672, 50], [674, 37], [676, 27], [678, 20], [680, 14], [682, 11], [684, 8], [686, 6], [688, 4], [690, 3], [692, 1], [694, 0], [720, -7], [736, -10]]);
+          t(panel, "filter", [[668, "blur(9px)"], [670, "blur(6px)"], [672, "blur(4px)"], [676, "blur(2px)"], [680, "blur(0.6px)"], [683, "blur(0px)"]]);
+          t(panel, "opacity", [[668, 0.85], [670, 1]]);
+          tl.fromTo(cam, { scale: 1 }, { scale: 1.05, duration: F(18), ease: "power2.in" }, F(719 - F0));
+          t(cam, "filter", [[731, "blur(0px)"], [733, "blur(1.5px)"], [735, "blur(4px)"]]);
+
+          /* press: the button dips to 90% and comes back, then greys out */
+          t(btn, "scale", [[694, 1], [696, 0.993], [698, 0.987], [700, 0.94], [702, 0.914], [704, 0.907], [706, 0.9], [712, 0.9], [714, 0.907], [716, 0.92], [718, 0.967], [720, 0.993], [722, 1]]);
+          t($(".sheen"), "opacity", [[704, 0], [708, 0.12], [716, 0.36], [724, 0.6], [730, 0.84], [734, 1]]);
+
+          /* pointer: tracked centroid, heading and press scale */
+          cur.innerHTML = Kit.cursorSvg("#d65035");
+          const c = (prop, samples, map = (v) => v) => t(cur, prop, samples.map(([f, v]) => [f, map(v)]));
+          c("x", [[668, 1269.5], [669, 1195], [670, 1141.6], [671, 1118], [672, 1100.4], [674, 1077.6], [676, 1063], [678, 1052.7], [680, 1045.1], [682, 1039.5], [684, 1035.1], [686, 1031.8], [688, 1029.1], [690, 1027.2], [692, 1025.6], [694, 1024.1], [696, 1020.4], [698, 1018.5], [700, 1017.7], [706, 1017.6], [708, 1017.8], [710, 1019.3], [712, 1020.8], [714, 1021.6], [718, 1022.5], [730, 1022.4], [735, 1021.3]], (v) => v - 31.5);
+          c("y", [[668, 1003.2], [669, 915], [670, 849.1], [671, 812], [672, 785.2], [674, 745.7], [676, 717], [678, 695], [680, 677.7], [682, 664.5], [684, 654.3], [686, 646.2], [688, 639.6], [690, 634.4], [692, 630.2], [694, 626.3], [696, 619.5], [698, 615.8], [700, 614], [702, 612.9], [706, 611.6], [708, 611.8], [710, 613.4], [712, 615.3], [714, 616.2], [718, 616.8], [726, 616.5], [732, 615.3], [735, 613.6]], (v) => v - 46);
+          c("rotation", [[668, -84], [670, -60.8], [672, -51.8], [674, -46.3], [676, -42.8], [678, -39.9], [680, -37.9], [682, -36.2], [684, -34.5], [686, -33.9], [690, -32.3], [694, -31.5], [698, -31.2], [735, -31.2]]);
+          c("scale", [[668, 1.6], [692, 1.6], [694, 1.57], [696, 1.4], [698, 1.32], [700, 1.29], [704, 1.275], [706, 1.275], [708, 1.3], [710, 1.38], [712, 1.46], [714, 1.5], [716, 1.535], [718, 1.555], [720, 1.57], [724, 1.585], [735, 1.57]]);
+          c("filter", [[668, "blur(8px)"], [670, "blur(5px)"], [673, "blur(2px)"], [676, "blur(0px)"]]);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["f-source-control"] = tl;
+        });
+      })();
+    </script>
+  </div>
+</template>

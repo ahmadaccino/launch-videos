@@ -1,0 +1,127 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"s1Word1","type":"string","label":"Intro First Word","default":"Introducing"},{"id":"s2Stat","type":"string","label":"Coupons Stat","default":"3M+"},{"id":"s3Stat","type":"string","label":"Stores Stat","default":"30,000+"},{"id":"s4Prompt","type":"string","label":"Agent Prompt","default":"What&#39;s the best Black Friday code for Nike running shoes this weekend?"},{"id":"brandName","type":"string","label":"Brand Name","default":"Firecrawl"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>Firecrawl Black Friday Launch</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #0a0a0a;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="19.25"
+      data-fps="60"
+      data-width="1280"
+      data-height="720"
+    >
+      <div
+        id="scene-1-intro"
+        class="clip"
+        data-composition-id="scene-1-intro"
+        data-composition-src="compositions/scene-1-intro.html"
+        data-start="0"
+        data-duration="3.35"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+        style="z-index: 1;"
+      ></div>
+      <div
+        id="scene-2-coupons"
+        class="clip"
+        data-composition-id="scene-2-coupons"
+        data-composition-src="compositions/scene-2-coupons.html"
+        data-start="3.35"
+        data-duration="3.35"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+        style="z-index: 2;"
+      ></div>
+      <div
+        id="scene-3-stores"
+        class="clip"
+        data-composition-id="scene-3-stores"
+        data-composition-src="compositions/scene-3-stores.html"
+        data-start="6.7"
+        data-duration="2.4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+        style="z-index: 3;"
+      ></div>
+      <div
+        id="scene-4-chat"
+        class="clip"
+        data-composition-id="scene-4-chat"
+        data-composition-src="compositions/scene-4-chat.html"
+        data-start="9.1"
+        data-duration="4.75"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+        style="z-index: 4;"
+      ></div>
+      <div
+        id="scene-5-plugin"
+        class="clip"
+        data-composition-id="scene-5-plugin"
+        data-composition-src="compositions/scene-5-plugin.html"
+        data-start="13.85"
+        data-duration="2.4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+        style="z-index: 5;"
+      ></div>
+      <div
+        id="scene-6-outro"
+        class="clip"
+        data-composition-id="scene-6-outro"
+        data-composition-src="compositions/scene-6-outro.html"
+        data-start="16.25"
+        data-duration="3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1280"
+        data-height="720"
+        style="z-index: 6;"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,238 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      overflow: hidden;
+    }
+    #s08-bg {
+      background:
+        radial-gradient(1500px 820px at 0% 100%, #d4a808 0%, #efa20a 22%, #f15f09 46%, rgba(238, 35, 84, 0.85) 68%, rgba(238, 35, 84, 0) 100%),
+        radial-gradient(1500px 560px at 0% 0%, #0f95f7 0%, rgba(57, 132, 246, 0.85) 40%, rgba(113, 97, 210, 0) 100%),
+        linear-gradient(to bottom, #7560cf 0%, #9c55b7 17%, #ba4399 33%, #d62f7a 50%, #ed1a5d 67%, #ed2353 83%, #ed1941 100%);
+    }
+    #s08-yel {
+      background: radial-gradient(1300px 700px at 62% 22%, #f6c00c 0%, rgba(246, 170, 12, 0.9) 40%, rgba(240, 90, 20, 0) 100%);
+    }
+    #s08-dark {
+      transform-origin: 0% 100%;
+      background: radial-gradient(1700px 1300px at 0% 100%, #000 0%, rgba(0, 0, 0, 0.92) 30%, rgba(0, 0, 0, 0.5) 62%, transparent 100%);
+    }
+    #s08-persp {
+      position: absolute;
+      inset: 0;
+      perspective: 2400px;
+      perspective-origin: 960px 540px;
+    }
+    #s08-tilt {
+      position: absolute;
+      inset: 0;
+      transform-origin: 960px 540px;
+    }
+    #s08-modal {
+      position: absolute;
+      left: 177px;
+      top: 0;
+      width: 1567px;
+      height: 1445px;
+      border-radius: 44px;
+      background: #000;
+      font-family: "Inter", sans-serif;
+      color: #dcdcdc;
+    }
+    .s08-l {
+      position: absolute;
+      left: 74px;
+      font-size: 52px;
+      line-height: 64px;
+      font-weight: 500;
+      color: #e6e6e6;
+      white-space: nowrap;
+    }
+    .s08-row {
+      position: absolute;
+      left: 74px;
+      width: 1420px;
+      height: 236px;
+      border-radius: 28px;
+      border: 2.5px solid #3a3a3a;
+    }
+    .s08-row.sel {
+      border: 6px solid #e4e4e4;
+    }
+    .s08-row .ico {
+      position: absolute;
+      left: 130px;
+      top: 118px;
+    }
+    .s08-row.sel .ico {
+      left: 126.500px;
+      top: 114.500px;
+    }
+    .s08-row b {
+      position: absolute;
+      left: 250px;
+      top: 44px;
+      font-size: 52.2px;
+      line-height: 66px;
+      font-weight: 500;
+      color: #e2e2e2;
+      white-space: nowrap;
+    }
+    .s08-row span {
+      position: absolute;
+      left: 248px;
+      top: 122px;
+      font-size: 42px;
+      line-height: 56px;
+      color: #8f8f8f;
+      white-space: nowrap;
+    }
+    .s08-row.sel b {
+      left: 246.500px;
+      top: 40.500px;
+    }
+    .s08-row.sel span {
+      left: 244.500px;
+      top: 118.500px;
+    }
+    .s08-row .play {
+      position: absolute;
+      right: 58px;
+      top: 71px;
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      background: #2b2b2b;
+    }
+    .s08-row.sel .play {
+      right: 54.500px;
+      top: 67.500px;
+    }
+    .s08-row .play svg {
+      position: absolute;
+      left: 31px;
+      top: 27px;
+    }
+    #s08-input {
+      position: absolute;
+      left: 71px;
+      top: 1064px;
+      width: 1426px;
+      height: 123px;
+      border-radius: 24px;
+      border: 2.5px solid #3c3c3c;
+      font-size: 50px;
+      line-height: 118px;
+      padding-left: 44px;
+      white-space: pre;
+    }
+    #s08-ph {
+      position: absolute;
+      left: 44px;
+      top: 0;
+      color: #5c5c5c;
+    }
+    #s08-save {
+      position: absolute;
+      left: 1140px;
+      top: 1259px;
+      width: 354px;
+      height: 113px;
+      border-radius: 40px;
+      background: #3a3a3a;
+      box-shadow: inset 0 0 0 2.5px rgba(255, 255, 255, 0.12);
+      font-size: 52px;
+      font-weight: 500;
+      line-height: 113px;
+      text-align: center;
+      color: #f4f4f4;
+    }
+    #s08-save-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 40px;
+      background: #fff;
+      box-shadow: inset 0 0 0 2.5px #9a9a9a;
+    }
+    #s08-save span {
+      position: relative;
+    }
+    #s08-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+    <div id="s08-stage" class="clip gv-fill" data-start="0" data-duration="3.34" data-track-index="1" data-layout-allow-overflow>
+      <div id="s08-bg" class="gv-fill"></div>
+      <div id="s08-yel" class="gv-fill"></div>
+      <div id="s08-dark" class="gv-fill"></div>
+      <div id="s08-persp">
+        <div id="s08-tilt">
+          <div id="s08-modal">
+            <div class="s08-l" style="top: 52px">Pick your favorite</div>
+            <div class="s08-row" style="top: 155px"><svg class="ico" id="s08-i1" width="150" height="150" viewBox="-75 -75 150 150" style="margin: -75px 0 0 -75px"></svg><b>Option 1</b><span>Ready to play</span><div class="play"><svg width="36" height="40" viewBox="0 0 36 40"><path d="M6 5L30 20L6 35Z" fill="none" stroke="#d0d0d0" stroke-width="3.6" stroke-linejoin="round" /></svg></div></div>
+            <div class="s08-row" style="top: 415px"><div class="ico" id="s08-i2"></div><b>Option 2</b><span>Ready to play</span><div class="play"><svg width="36" height="40" viewBox="0 0 36 40"><path d="M6 5L30 20L6 35Z" fill="none" stroke="#d0d0d0" stroke-width="3.6" stroke-linejoin="round" /></svg></div></div>
+            <div class="s08-row sel" style="top: 675px"><div class="ico" id="s08-i3"></div><b>Option 3</b><span>Ready to play</span><div class="play"><svg width="36" height="40" viewBox="0 0 36 40"><path d="M6 5L30 20L6 35Z" fill="none" stroke="#d0d0d0" stroke-width="3.6" stroke-linejoin="round" /></svg></div></div>
+            <div class="s08-l" style="top: 963px">Name your voice</div>
+            <div id="s08-input"><span id="s08-ph">e.g. Night Narrator</span><span id="s08-typed"></span></div>
+            <div id="s08-save"><div id="s08-save-fill"></div><span id="s08-save-t">Save voice</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="s08-cursor"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 895, f = GV.clock(S);
+      const q = (s) => document.querySelector(s);
+      q("#s08-cursor").innerHTML = GV.cursor();
+      q("#s08-i1").innerHTML = GV.dotRing(0, 0, 62, 26, 3.4, "#e8e8e8") + GV.dotRing(0, 0, 44, 18, 3.4, "#e8e8e8", 0.5) + GV.dotRing(0, 0, 26, 10, 3.4, "#e8e8e8");
+      const grey = { top: "#e2e2e2", mid: "#b8b8b8", bottom: "#7a7a7a" };
+      [2, 3].forEach((i) => GV.sphere(q("#s08-i" + i), { R: 60, id: "s08s" + i, dot: 1.5, arc: 9, step: 7, blur: 0.6, mirror: 0.5, tilt: 16, back: 0.3 }).render(Object.assign({ phase: i * 2, wave: 0.04 }, grey)));
+
+      /* ── the modal: rises tilted back, flattens while the camera keeps travelling down it, then leaves ── */
+      const TILT = [[895, 31], [896, 27], [897, 23], [898, 20], [900, 17], [904, 12.5], [908, 9], [912, 5.6], [920, 2.5], [928, 0.7], [936, 0], [976, 0], [984, -2], [988, -4], [992, -7]];
+      const SCALE = [[895, 0.91], [896, 0.96], [897, 0.99], [898, 1.012], [900, 1.035], [904, 1.045], [908, 1.041], [912, 1.03], [916, 1.02], [920, 1.014], [926, 1.007], [932, 1.003], [940, 1]];
+      // measured bottom edge of the selected row
+      const ROW = [[895, 1516], [896, 1311], [897, 1167], [898, 1051], [899, 965], [900, 893], [901, 831], [902, 777], [903, 729], [904, 686], [905, 647], [906, 612], [907, 580], [908, 551], [909, 524], [910, 499], [911, 476], [912, 455], [914, 417], [916, 385], [918, 356], [920, 332], [922, 310], [924, 292], [926, 276], [928, 262], [930, 250], [932, 240], [934, 231], [936, 224], [938, 218], [940, 214], [942, 211], [974, 211], [976, 203], [978, 190], [980, 170], [982, 142], [984, 99], [986, 37], [988, -63], [990, -190], [992, -344], [993, -470], [994, -640]];
+      const P = 2400, R = Math.PI / 180;
+      const top = ROW.map((k) => {
+        const th = GV.at(TILT, k[0]) * R, s = GV.at(SCALE, k[0]), Y = k[1] - 540;
+        return [k[0], 540 + (Y * P) / (P * Math.cos(th) + Y * Math.sin(th)) / s - 911];
+      });
+      GV.keys(tl, "#s08-modal", "y", top, f);
+      GV.keys(tl, "#s08-tilt", "rotationX", TILT, f);
+      GV.keys(tl, "#s08-tilt", "scale", SCALE, f);
+      GV.keys(tl, "#s08-tilt", "filter", [[895, "blur(9px)"], [896, "blur(7px)"], [897, "blur(4px)"], [898, "blur(2px)"], [900, "blur(0px)"]], f);
+
+      /* ── name it ── */
+      GV.keys(tl, "#s08-ph", "opacity", [[895, 1], [933, 1], [934, 0]], f);
+      GV.type(tl, q("#s08-typed"), [[933, ""], [934, "B"], [936, "Book"], [938, "Book nar"], [940, "Book narrator"]], f);
+      GV.keys(tl, "#s08-typed", "color", [[895, "#ffd866"], [938, "#ffd866"], [944, "#f4f4f4"]], f);
+      GV.keys(tl, "#s08-save-fill", "opacity", [[895, 0], [950, 0], [953, 0.5], [956, 1]], f);
+      GV.keys(tl, "#s08-save-t", "color", [[895, "#f4f4f4"], [950, "#f4f4f4"], [954, "#666666"], [957, "#0c0c0c"]], f);
+
+      /* ── the next scene's dark creeps in from the lower left ── */
+      GV.keys(tl, "#s08-yel", "opacity", [[895, 0], [984, 0], [988, 0.8], [990, 1]], f);
+      GV.keys(tl, "#s08-dark", "opacity", [[895, 0], [986, 0], [988, 0.3], [990, 0.8], [992, 1]], f);
+      GV.keys(tl, "#s08-dark", "scale", [[895, 0.3], [988, 0.3], [990, 0.55], [992, 0.75], [994, 1.1]], f);
+      GV.keys(tl, "#s08-yel", "scale", [[895, 1], [988, 1], [990, 1.3], [992, 2.4], [994, 3]], f);
+
+      /* ── cursor ── */
+      GV.cursorKeys(tl, "#s08-cursor", [
+        [895, 1900, 250, 1.0, 63], [897, 1760, 300], [899, 1640, 350], [901, 1540, 395, 1.04, 63], [903, 1483, 424, 1.0, 60], [905, 1434, 443, 1.05, 30], [907, 1393, 455, 1.1, 0], [909, 1358, 463, 1.15, -27], [911, 1328, 468, 1.2, -25], [913, 1303, 472, 1.22, -20], [915, 1281, 475], [917, 1262, 477, 1.24, -19], [919, 1245, 477], [921, 1231, 478], [923, 1219, 478, 1.22, -18], [925, 1208, 478], [927, 1199, 478, 1.2, -17], [929, 1192, 478], [931, 1188, 479, 1.18, -17], [933, 1187, 481], [935, 1189, 484, 1.18, -16], [937, 1196, 489, 1.18, -15], [939, 1208, 496, 1.17, -14], [941, 1229, 508, 1.18, -12], [943, 1262, 526, 1.19, -8], [945, 1310, 551, 1.22, -5], [947, 1361, 578, 1.23, 1], [949, 1401, 599, 1.25, 4], [951, 1430, 614, 1.25, 7], [953, 1451, 625, 1.26, 11], [955, 1467, 633, 1.26, 13], [957, 1479, 639, 1.26, 14], [959, 1489, 644], [961, 1497, 648], [963, 1503, 651, 1.26, 16], [965, 1508, 654, 1.27, 16],
+        [967, 1511, 656, 1.23, 16], [969, 1514, 659, 1.06, 13], [971, 1516, 660, 1.03, 9], [973, 1518, 660, 1.03, 9], [975, 1518, 660, 1.09, 10], [977, 1518, 659, 1.25, 17], [979, 1518, 659, 1.26, 17], [981, 1518, 659, 1.27, 17], [983, 1526, 663], [985, 1542, 669, 1.26, 19], [987, 1569, 680, 1.26, 24], [989, 1614, 699, 1.25, 30], [991, 1692, 732, 1.23, 38], [993, 1790, 780, 1.2, 46],
+      ], f);
+
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>
