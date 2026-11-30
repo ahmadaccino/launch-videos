@@ -1,0 +1,13 @@
+{
+  "name": "launch-videos",
+  "private": true,
+  "workspaces": [
+    "elevenlabs-reel",
+    "tsa-precheck",
+    "firecrawl-video",
+    "gemini-video",
+    "grokbot-video-2",
+    "synteq-video",
+    "venmo-video"
+  ]
+}

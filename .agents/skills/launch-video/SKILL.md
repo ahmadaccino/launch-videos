@@ -13,9 +13,11 @@ Work in the `launch-videos` repository (`github.com/ahmadaccino/launch-videos`, 
 | `tsa-precheck/` | The house example. Copy its structure; read its `README.md` first. |
 | `elevenlabs-reel/` | A top-tier reel recreated frame by frame: where the motion vocabulary comes from. |
 | `refs/` | Reference videos, already cut-detected and laid out as contact sheets. |
+| `*-video/` | HyperFrames rebuilds of other companies' launch films (Firecrawl, Gemini, Grok, Synteq, Venmo): more references to read, each with its reference video and its own `AGENTS.md`. Not the template for a house film. |
 | `tools/` | Read a video as stills, measure it, and check a render against it. |
 
-Load the `remotion-*` skills beside this one for Remotion API questions.
+Load the `remotion-*` skills beside this one for Remotion API questions. The repository is one Bun
+workspace: `bun install` at the root, then run a film's scripts from its folder.
 
 ## The rules
 

@@ -1,0 +1,3 @@
+[install]
+# One store at the root, each film sees only its own dependencies.
+linker = "isolated"
