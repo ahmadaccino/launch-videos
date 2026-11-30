@@ -1,0 +1,13 @@
+{
+  "name": "elevenlabs-reel",
+  "url": "https://x.com/NevFlynn/status/2120884820905804128",
+  "source": "source.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 158.123,
+  "frames": 4741,
+  "half": [960, 540],
+  "project": "elevenlabs-reel",
+  "composition": "Reel"
+}

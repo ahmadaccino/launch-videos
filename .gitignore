@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+.crush/
+__pycache__/
+*.pyc
+
+# Remotion scratch output is rebuilt; finished renders are kept.
+**/out/*
+!**/out/*.mp4
+**/out/seg.mp4
+
+# Extracted reference frames and caches: rebuild with `python3 tools/ref.py frames --ref NAME`.
+refs/*/frames/
+refs/*/diffs.npy

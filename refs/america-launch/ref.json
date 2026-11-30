@@ -1,0 +1,14 @@
+{
+  "name": "america-launch",
+  "url": "https://x.com/jamesallanayres/status/2107506533441380399",
+  "source": "source.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "duration": 13.0,
+  "frames": 780,
+  "half": [
+    960,
+    540
+  ]
+}
