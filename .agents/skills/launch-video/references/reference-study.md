@@ -36,24 +36,28 @@ keyframes off them. Work one passage at a time; a sheet of more than about 40 ti
 | What font size is that text? | `tw.py "the exact string" WEIGHT WIDTH_PX [font.ttf]` |
 | How does this photo card move? | `track.py NAME SRC_FRAME x,y,w,h START END --tex`, then `gen.py SCENE START END name:from:to ...` |
 
-Put measured values straight into `keys(f, [frames], [values])`. Author scenes in the
-reference's own frame numbers (`const f = useCurrentFrame() + SCENE_START`) so any keyframe
-can be checked against the same frame of the source.
+Put measured values straight into `S.keys(target, prop, [frames], [values])`. Keep the
+reference's own frame numbers in the scene's frame table so any keyframe can be checked against
+the same frame of the source.
 
 ## Compare
 
 ```bash
-tools/render.sh <project> <composition> 0 324
-python3 tools/sheet.py cmp 26 76 124 172 --ref <name> --cols 4      # reference above, render below
+bun run diff -- --at 2.4,5.1,9.0                 # in the film: project against its reference, no render
+bun run render && bun run diff -- ref/source.mp4 out/<film>.mp4      # every frame: SSIM, worst cells, cuts
+tools/frames.sh <film>                           # unpack the render at half scale
+python3 tools/sheet.py cmp 26 76 124 172 --ref <name> --project <film> --cols 4    # reference above, render below
 ```
 
-Fix what the pairs show, re-render the range, compare again. Two passes per scene is usual.
+`hyperframes diff` passes at mean SSIM 0.92, 5th percentile 0.85 and worst-cell 0.75; a faithful
+rebuild scores far higher (the TSA film: 0.996 mean against its Remotion master). Fix what the
+worst-moments sheet shows, render again, compare again.
 
 ## What transfers and what does not
 
 - Recreate type, vector shapes, gradients, UI and camera moves natively.
-- Photographs and footage cannot be redrawn: crop them with `tex.py` or leave the original
-  footage in place, labelled on screen (`elevenlabs-reel/src/lib/Reference.tsx`). Say which
+- Photographs and footage cannot be redrawn: crop them with `tex.py` or bring the original
+  footage in as a media clip, labelled on screen. Say which
   passages are which; never present footage as a recreation.
 - Reference material belongs to its owner. Study it; do not publish it.
 
@@ -62,7 +66,7 @@ Fix what the pairs show, re-render the range, compare again. Two passes per scen
 - Seeking ffmpeg to `n / fps` lands one frame late about a third of the time. The tools seek
   to `(n - 0.3) / fps`; do the same in any new script.
 - Formatters rewrite files: re-read before patching by string match.
-- Items on one Remotion `Track` cannot overlap; scenes that cross-dissolve need a second track,
-  and later tracks draw on top.
+- `bun run lint` does not run scene scripts. A scene with a script error renders as a frozen frame
+  after a five-second wait; `bun run check` reports it.
 - A tracked card's data only covers the frames where it is sharp. `gen.py` fills the rest from
   the motion of the other cards; entrances and exits are still authored by hand.

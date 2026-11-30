@@ -1,0 +1,99 @@
+# The kit
+
+`@launch/kit` (`packages/kit`) is the shared library. `packages/gallery` shows every piece and
+block: `cd packages/gallery && bun run dev`, or read `src/scenes/g0*.ts`. The kit holds moves, not
+looks: nothing in it has a colour, a font or a shape until a film gives it one.
+
+## How a film is written
+
+```
+<film>/
+  package.json            scripts (the same in every film) and the "launch" settings
+  src/film.ts             size, frame rate, scenes in order
+  src/brand.ts            the product's tokens, fonts, icons
+  src/geometry.ts         sizes measured off the product, shared by markup and timelines
+  src/scenes/s01-x.ts          markup and styles, with a frame table in the header comment
+  src/scenes/s01-x.runtime.ts  the timeline, in frames
+  assets/                 captures, fonts, vendor scripts
+  ref/                    what the film is matched against
+  index.html, compositions/    built from src/ by `bun run build`: do not edit
+```
+
+A scene's timeline (`tsa-precheck/src/scenes/s04-signoff.runtime.ts`):
+
+```ts
+import {createScene, drift, lift, pop, rise} from '@launch/kit';
+
+const S = createScene('s04-signoff', 30);
+rise(S, '#s04-line', {at: 0, dur: 16, y: 24, scale: 0.96});   // frames, not seconds
+lift(S, '#s04-line', {at: 44, dur: 12, y: -36, scale: 1.03});
+drift(S, '#s04-group', {from: 54, to: 145, amount: 0.035});
+pop(S, '#s04-mark', {at: 54, dur: 16, from: 0.9, blur: 12});
+S.done(145);                                                   // registers the timeline
+```
+
+| Call | Use |
+| --- | --- |
+| `S.tw(target, {prop: [from, to]}, a, b, ease)` | One move from frame `a` to `b`. Outside the range the property holds the nearer end. |
+| `S.keys(target, prop, frames, values, ease)` | One property through several keyframes. |
+| `S.at(frame, target, vars)` / `S.init(target, vars)` | A cut at a frame / a starting state. |
+| `S.state({...})` + `S.render(fn)` | Numbers that tweens drive and one function draws: for anything that is a combination of moves (a camera, a control turning into another, a value two elements share). |
+| `S.$(selector)` | The element, or an error naming the scene. |
+
+Use a direct tween when one move owns the property. Use `state` and `render` when two or more do
+(`tsa-precheck/src/scenes/s02-finder.runtime.ts` is the worked example). Element ids are prefixed
+with the scene id; a runtime file imports only `@launch/kit` and plain data modules.
+
+## Pieces
+
+| Piece | What it does |
+| --- | --- |
+| `pop` / `popOut` | Arrive out of a blur growing the last few percent; leave the same way. |
+| `rise` / `lift` | Text arriving from below; text leaving upward. |
+| `typeOn` | One element per character, each fading as the next starts. `cover: true` lifts covers off captured text. |
+| `press` | Dip and recover. |
+| `drift` | The creep under a hold. |
+| `crossfade` | Two stacked elements. Never two captures of the same thing. |
+| `camera` | A world element, a focus point and a zoom: `.to(a, b, {x, y, zoom})`, `.creep(a, b, amount)`, `.project(x, y)`. |
+| `softWipe` | A reveal with a feathered edge. |
+| `takeover` | A rounded box opens until it is the frame. |
+| `count` | A number rolling in place. |
+| `drawOn` | A path stroked on (`pathLength="1"`). |
+| `morphPath` | Between paths that share one command structure. For unrelated shapes, GSAP MorphSVGPlugin. |
+| `gradientDrift` | Moves a gradient plate's stops through CSS variables. |
+| `rippleRank` | The order a ripple from a point reaches a set of points. |
+
+## Blocks
+
+| Block | What it is | Markup helper |
+| --- | --- | --- |
+| `wordReveal` | A line arriving word by word: `blur`, `rise` or `ink`. | `splitWords(text, idPrefix)` |
+| `inlineSwap` | A sentence opens a gap and an object arrives in it. | wrap the object in a slot `<span>` |
+| `endCard` | The mark, then the line, then the hold. | |
+
+`@launch/kit/build` also has `html`, `css`, `splitChars`, `style` and `escapeHtml` for writing
+markup from data.
+
+## The same commands in every film
+
+```bash
+bun run dev        # build, then the HyperFrames preview
+bun run build      # src/ to index.html and compositions/
+bun run lint       # the contract, fast
+bun run check      # lint + runtime + layout + contrast: the gate
+bun run snapshot   # stills (-- --at 1.5,4 | --range 2,4 | --composition <id>)
+bun run render     # to the film's "launch.out"
+bun run diff       # against the film's "launch.ref" (-- --at ... for a project, or pass two videos)
+```
+
+`"launch"` in a film's `package.json` sets its HyperFrames release, frame rate, output, reference
+and build command. A new film: `bun packages/kit/src/cli.ts new <name>` at the repository root.
+
+## Adding to the kit
+
+- A move goes in when a second film needs it. Until then it lives in the film.
+- It takes frames and has defaults from measurement, every one an argument.
+- It carries no colour, font or copy.
+- It gets a scene in `packages/gallery`, and `bun run check` there must pass.
+- A whole named effect (a chart, a glitch, a caption style) is more likely in the HyperFrames
+  registry: search it first (`/hyperframes-registry`).

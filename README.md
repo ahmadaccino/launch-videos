@@ -5,28 +5,30 @@ tooling and agent skill for making the next one.
 
 ## Films
 
-| Film | Engine | What it is | Render |
-| --- | --- | --- | --- |
-| `tsa-precheck/` | Remotion | **The house example.** America.gov's TSA PreCheck provider-finder film: 22 s, silent, real product UI. | `out/TSA-PreCheck-Motion.mp4` |
-| `elevenlabs-reel/` | Remotion | Frame-matched recreation of the ElevenLabs brand reel (158 s), and the source of the motion vocabulary the TSA film borrows. | `out/reel-check.mp4` |
-| `firecrawl-video/` | HyperFrames | Firecrawl's Black Friday deal-search launch film, rebuilt against `ref/source.mp4` (19 s, 60 fps). | `out/firecrawl-launch.mp4` |
-| `gemini-video/` | HyperFrames | Google AI Studio's Gemini TTS launch film, rebuilt frame by frame against `reference/source.mp4` (92 s). | `out/gemini-video.mp4` |
-| `grokbot-video-2/` | HyperFrames | The Grok Bot and Allo launch video, rebuilt against `ref/reference.mp4` (20 s). | `out/grokbot-allo.mp4` |
-| `synteq-video/` | HyperFrames | The Synteq launch film, rebuilt frame-matched against `reference/film.mp4` (38.9 s, 60 fps). | `renders/synteq.mp4` |
-| `venmo-video/` | HyperFrames | A Venmo film rebuilt against `ref/source.mp4` (10.7 s, 60 fps). | `out/venmo.mp4` |
+Every film is a HyperFrames project with the same scripts (`bun run dev`, `build`, `lint`,
+`check`, `snapshot`, `render`, `diff`). `elevenlabs-reel` is the exception: it is still Remotion.
 
-Each HyperFrames film carries its own instructions (`AGENTS.md` or `CLAUDE.md`) and its own
-scripts (`bun run dev`, `check`, `render`, `diff`); `firecrawl-video` and `grokbot-video-2` also
-vendor the HyperFrames skill their scripts call.
+| Film | What it is | Render |
+| --- | --- | --- |
+| `tsa-precheck/` | **The house film.** America.gov's TSA PreCheck provider-finder film: 22 s, silent, real product UI. Built on `@launch/kit`. | `out/TSA-PreCheck-Motion.mp4` |
+| `firecrawl-video/` | Firecrawl's Black Friday deal-search launch film, rebuilt against `ref/source.mp4` (19 s, 60 fps). | `out/firecrawl-launch.mp4` |
+| `gemini-video/` | Google AI Studio's Gemini TTS launch film, rebuilt frame by frame against `ref/source.mp4` (92 s). | `out/gemini-video.mp4` |
+| `grokbot-video-2/` | The Grok Bot and Allo launch video, rebuilt against `ref/reference.mp4` (20 s). | `out/grokbot-allo.mp4` |
+| `synteq-video/` | The Synteq launch film, rebuilt frame-matched against `ref/film.mp4` (38.9 s, 60 fps). | `out/synteq.mp4` |
+| `venmo-video/` | A Venmo film rebuilt against `ref/source.mp4` (10.7 s, 60 fps). | `out/venmo.mp4` |
+| `elevenlabs-reel/` | Frame-matched recreation of the ElevenLabs brand reel (158 s). **Legacy Remotion**, not yet ported; kept as a reference. | `out/reel-check.mp4` |
 
 ## Everything else
 
 | Path | What it is |
 | --- | --- |
-| `refs/` | Reference videos for the Remotion films, with metadata, cuts, overview contact sheets and motion tracks. |
+| `packages/kit/` | `@launch/kit`: eases, a frame-authored timeline, motion pieces and blocks, the HyperFrames build, and the `lv` command every film's scripts call. |
+| `packages/gallery/` | Every piece and block of the kit in one short scene each: its examples and its render test. |
+| `refs/` | Eight reference videos with metadata, cut lists, overview contact sheets and motion tracks. |
 | `tools/` | Download a reference, read it as contact sheets, measure it to the pixel, track it, compare a render against it, and import a film folder. |
-| `.agents/skills/launch-video/` | The skill: how the house films are made and the feedback that shaped them. Start there. |
-| `.agents/skills/remotion-*` | Remotion's own skills (`remotion-dev/skills`, pinned in `skills-lock.json`). |
+| `.agents/skills/launch-video/` | The skill: the standard, the film breakdowns, the art-direction decisions and the kit. Start there. |
+| `.agents/skills/hyperframes*`, `media-use`, `reverse-any-video`, `style-sampling`, `remotion-to-hyperframes` | HyperFrames' own skills (`heygen-com/hyperframes`, pinned in `skills-lock.json`). |
+| `.agents/skills/remotion-*` | Remotion's skills, kept only while `elevenlabs-reel` is Remotion. |
 
 ## Setup
 
@@ -37,8 +39,8 @@ each film sees only its own dependencies.
 brew install ffmpeg yt-dlp                     # and bun
 pip install -r tools/requirements.txt          # opencv-python, numpy, pillow
 bun install                                    # once, at the root
-cd tsa-precheck && bun run studio              # every film keeps its own scripts
-bun run --filter venmo-video build             # or run a film's script from the root
+cd tsa-precheck && bun run dev                 # the same scripts in every film
+bun run --filter venmo-video render            # or run a film's script from the root
 ```
 
 Reference frames are not committed. After cloning, rebuild the ones you need:
@@ -49,26 +51,28 @@ python3 tools/ref.py frames --ref elevenlabs-reel
 
 ## A new film
 
-Read `.agents/skills/launch-video/SKILL.md`. In short: study the references as stills, write a
-beat sheet in frames, capture the real product UI, build scene by scene, and check every change
-in frames pulled from the render.
+Read `.agents/skills/launch-video/SKILL.md`. In short: study the references as stills, answer the
+art-direction questions, capture the real product UI, build scene by scene on the kit, and prove
+every change in frames.
 
 ```bash
-python3 tools/ref.py init <name> <url>                         # add a reference
-tools/render.sh <project> <composition> <start> <end>          # pull frames from your film
-python3 tools/sheet.py out <start> <end> <step> --project <project>
+bun packages/kit/src/cli.ts new <name> && bun install     # a starter film that already passes check
+cd <name> && bun run dev
+python3 tools/ref.py init <ref-name> <url>                 # add a reference to study
+bun run render && ../tools/frames.sh <name>                # then tools/sheet.py out ... --project <name>
 ```
 
 ## Adding or refreshing a film
 
 ```bash
-tools/import.sh ~/Documents/<film-folder>      # copy it in (or re-copy the latest) and add it to the workspace
+tools/import.sh ~/Documents/<film-folder>      # copy a film made elsewhere in, and add it to the workspace
 bun install
 ```
 
 It copies sources, assets, reference videos and finished renders, and leaves behind what is
-rebuilt: `node_modules`, engine caches, extracted reference frames, check frames, and the
-folder's own lockfile and `.gitignore`.
+rebuilt. Then give it the shared scripts and a `launch` block like the other films'. The five
+films imported so far have since been restructured here: re-importing one from its old folder
+would overwrite that.
 
 ## Keep this repository private
 
