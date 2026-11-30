@@ -1,0 +1,55 @@
+# Review feedback that set the house style
+
+From the TSA PreCheck provider-finder film (15 review rounds, 27 s presentation -> 22 s film).
+Quotes are the reviewer's, spelling tidied. Each note is a rule now; do not relearn it.
+The full session, round by round, is in `tsa-precheck/launch-video-transcript.md`.
+
+## Genre
+
+| Note | What was wrong | Rule |
+| --- | --- | --- |
+| "thats not at all close to the example i gave u ... u made a glorified presentation" | Numbered steps, headings and captions beside screenshots. | Follow the interaction with the camera. Let a tap, a word or a shape carry into the next shot. Study the references as stills first. |
+| "the transition from the zip code input to the zip code pill is atrociously bad and obvious" | Two different screenshots cross-faded: two sets of digits competing. | One control morphs into the next: the box closes around the digits, the label lifts away, the chevron arrives. |
+| "no need to start zoomed in on the iphone and then zoom out because right after that we zoom in regardless ... it should animate in and already at the position/zoom it is when we fully zoom out" | A redundant camera move. | Arrive already framed. Blur-fade to white, then fade the next subject up, ease out. |
+
+## Product fidelity
+
+| Note | What was wrong | Rule |
+| --- | --- | --- |
+| "ensure the font styles are the same as what we use ... any icons we use should be sourced from the icons we use ... the checkmarks for example is pretty off" | Medium where the product uses Regular; a text glyph for a drawn icon. | Read the weight off the live component. Embed the product's own SVG paths. |
+| "the prompt input padding and height and style and stuff does NOT match the real one ... the arrow up submit button should also be sized correctly" | A hand-built approximation. | Capture the real component and scale the capture as one piece. |
+| "the zip code input should use the same design as the real one in terms of the rounding, spacing, padding, text size, label" | Same. | Same, for every control that appears. |
+| "the fonts for these two elements as well as the text styling is wrong. also the spacing/design of the hours dropdown is wrong ... the size of the pill is not right i think it needs more width" | Pills drawn by eye. | Measure (size, weight, tracking, height, padding, gap) into JSON and draw from the numbers. |
+| "'Compare Enrollment Fees' should be sans as its smaller" / "its too large for the pill that its in" | Display face on small text; type not scaled to its container. | Small text is the UI sans at the weight of the element it sits in, with equal side padding. |
+| "behind the sheet is like a grey or low opacity white straight rectangle which fills the gap ... between the border radius corners of the sheet and the sides of the screen" | A partial backdrop capture. | Capture the full-frame layer that sits behind a rounded element. |
+
+## Edit
+
+| Note | What was wrong | Rule |
+| --- | --- | --- |
+| "showing the dropdown in it is unnecessary" / "the autocomplete type ahead thing ... no need for that in the intro" | Product behaviour that is not the story. | Cut it. Mask it if it comes with a capture. |
+| "remove all sound" | A score nobody asked for. | Silent unless asked. |
+
+## Motion
+
+| Note | What was wrong | Rule |
+| --- | --- | --- |
+| "the typing ... should be smoothly animated and typed way faster" | 1.5 s of typing, letters popping. | About 0.6 s, each letter fading in as the next starts. Keep the beat before send. |
+| "i can clearly see the line thats used to do the wipe animation ... it should be a fade wipe so it appears in and ease out" | A hard clip edge. | Soft gradient mask, eased out. |
+| "the animation from make appointment to the blue screen is really bad. you see the text during the fade out" | Label visible during a colour takeover. | The label goes under the button's own fill, the surroundings fall away, then the button opens out. |
+| "we should do an ease out fade up on the text" | Text appearing flat. | Text arrives: fade and rise, eased out. |
+| "wait dont decrease the kerning its fine" | A note withdrawn. | Restore exactly what was there. |
+
+## Pacing
+
+| Note | What was wrong | Rule |
+| --- | --- | --- |
+| "before going to make an appointment we should briefly hold on the sheet so we can see the info that it shows" | The camera left before the name, address and hours could be read. | Move in until the information fills the frame and hold about 1.3 s, still drifting, before the next action. |
+| "also at the end we should hold on that longer" | A 0.7 s end card. | Hold the closing lockup a little over 2 s. |
+
+## Process
+
+| Note | What happened | Rule |
+| --- | --- | --- |
+| "is it fixed? show me the latest video" | The file on disk was still the old render. | Say so. Never report a fix before the re-render exists and its frames have been looked at. |
+| "we should see what we can borrow from this example for this entire ad" | A better reference arrived mid-project. | Borrow its motion (morphs, blur-resolve entrances, drift, staggers), not its look. Keep the previous cut. |
