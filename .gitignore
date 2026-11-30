@@ -29,3 +29,6 @@ refs/*/diffs.npy
 */reference/mine/
 */reference/s/
 **/renders/_*
+*/ref/mine/
+*/ref/s/
+**/out/_*

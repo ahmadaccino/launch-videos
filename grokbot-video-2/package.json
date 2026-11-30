@@ -1,20 +1,29 @@
 {
   "name": "grokbot-video-2",
-  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun run src/build.ts",
-    "typecheck": "bunx tsc --noEmit",
-    "dev": "bun run build && node .agents/skills/hyperframes/scripts/plugin-cli.mjs --cli-version 0.9.85 preview",
-    "check": "bun run build && node .agents/skills/hyperframes/scripts/plugin-cli.mjs --cli-version 0.9.85 check --json",
-    "render": "bun run build && node .agents/skills/hyperframes/scripts/plugin-cli.mjs --cli-version 0.9.85 render --fps 30 -o out/grokbot-allo.mp4",
-    "diff": "bun run build && node .agents/skills/hyperframes/scripts/plugin-cli.mjs --cli-version 0.9.85 diff ref/reference.mp4 . --json"
+    "dev": "lv dev",
+    "build": "lv build",
+    "lint": "lv lint",
+    "check": "lv check",
+    "snapshot": "lv snapshot",
+    "render": "lv render",
+    "diff": "lv diff",
+    "typecheck": "tsc --noEmit"
+  },
+  "launch": {
+    "hyperframes": "0.9.85",
+    "fps": 30,
+    "out": "out/grokbot-allo.mp4",
+    "ref": "ref/reference.mp4",
+    "build": "bun src/build.ts"
   },
   "dependencies": {
     "gsap": "3.15.1"
   },
   "devDependencies": {
+    "@launch/kit": "workspace:*",
     "@types/bun": "1.4.5",
     "typescript": "5.9.3"
   }

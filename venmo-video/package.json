@@ -3,11 +3,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun build src/main.ts --outfile dist/main.js --format iife --target browser",
-    "watch": "bun build src/main.ts --outfile dist/main.js --format iife --target browser --watch",
-    "dev": "bun run build && bunx hyperframes@0.10.2 preview",
-    "check": "bun run build && bunx hyperframes@0.10.2 check",
-    "render": "bun run build && bunx hyperframes@0.10.2 render --fps 60 -o out/venmo.mp4"
+    "dev": "lv dev",
+    "build": "lv build",
+    "lint": "lv lint",
+    "check": "lv check",
+    "snapshot": "lv snapshot",
+    "render": "lv render",
+    "diff": "lv diff",
+    "watch": "bun build src/main.ts --outfile dist/main.js --format iife --target browser --watch"
+  },
+  "launch": {
+    "hyperframes": "0.10.2",
+    "fps": 60,
+    "out": "out/venmo.mp4",
+    "ref": "ref/source.mp4",
+    "build": "bun build src/main.ts --outfile dist/main.js --format iife --target browser"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.0",
@@ -19,6 +29,7 @@
     "gsap": "^3.15.1"
   },
   "devDependencies": {
+    "@launch/kit": "workspace:*",
     "puppeteer-core": "^25.19.0"
   }
 }

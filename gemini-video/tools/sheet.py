@@ -22,13 +22,13 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("start", type=int); p.add_argument("end", type=int); p.add_argument("step", type=int, nargs="?", default=1)
     p.add_argument("--cols", type=int, default=6); p.add_argument("--w", type=int, default=320)
-    p.add_argument("--roi"); p.add_argument("--video", default=os.path.join(ROOT, "reference/source.mp4"))
-    p.add_argument("--frames", default=os.path.join(ROOT, "reference/frames"))
+    p.add_argument("--roi"); p.add_argument("--video", default=os.path.join(ROOT, "ref/source.mp4"))
+    p.add_argument("--frames", default=os.path.join(ROOT, "ref/frames"))
     p.add_argument("-o", "--out", default=None)
     a = p.parse_args()
     ns = list(range(a.start, a.end + 1, a.step))
     roi = [int(v) for v in a.roi.split(",")] if a.roi else None
-    use_full = roi is not None or a.video != os.path.join(ROOT, "reference/source.mp4")
+    use_full = roi is not None or a.video != os.path.join(ROOT, "ref/source.mp4")
     tiles = []
     for n in ns:
         if use_full:
@@ -50,7 +50,7 @@ def main():
         label = f"{n} {n / FPS:.3f}"
         d.rectangle((x, y, x + 8 * len(label) + 4, y + 15), fill=(0, 0, 0))
         d.text((x + 2, y + 1), label, fill=(255, 255, 0), font=font)
-    out = a.out or os.path.join(ROOT, f"reference/sheets/s_{a.start}_{a.end}_{a.step}{'_roi' if roi else ''}.png")
+    out = a.out or os.path.join(ROOT, f"ref/sheets/s_{a.start}_{a.end}_{a.step}{'_roi' if roi else ''}.png")
     sheet.save(out); print(out, sheet.size)
 
 main()

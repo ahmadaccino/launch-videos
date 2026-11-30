@@ -10,8 +10,8 @@ breakdown layout with a section bar; only the film itself is rebuilt).
 bun install
 bun run dev        # hyperframes preview (blocks)
 bun run lint       # hyperframes lint
-bun run render     # renders/synteq.mp4 at 60 fps
-bun run diff       # SSIM / cuts / sound against reference/film.mp4 (needs the reference, see below)
+bun run render     # out/synteq.mp4 at 60 fps
+bun run diff       # SSIM / cuts / sound against ref/film.mp4 (needs the reference, see below)
 bun run logos      # regenerate assets/js/logos.js from simple-icons
 ```
 
@@ -24,16 +24,16 @@ bun run logos      # regenerate assets/js/logos.js from simple-icons
   geometry that is a function of the frame, `Kit.at` places text by ink-left and baseline, `Kit.speckle` draws the paper texture.
 - `assets/video/*.mp4`: plates cut from the reference for the photographic shots (screenshots collage, portraits, laptop, pool).
   Type, icons, cursor, dots, cards, UI and the wordmark are vectors drawn over them.
-- `reference/*.py`, `tools/`: the measuring and plate-building scripts (blob tracker, ease fitter, contact sheets, `build_*.py`).
+- `ref/*.py`, `tools/`: the measuring and plate-building scripts (blob tracker, ease fitter, contact sheets, `build_*.py`).
 
 ## Working on a shot
 
-1. Reference frames live in `reference/frames/NNNN.jpg` (not committed). Recreate them with
-   `yt-dlp -o reference/source.%(ext)s <post url>`, then crop `2682:1506:98:160`, scale to 1920x1080 as `reference/film.mp4`
-   and dump frames (see the top of `reference/plate.py` for the exact filter).
-2. `tools/shoot.sh START END` renders that frame range to `reference/mine/`; `python3 reference/cmp.py OUT START END STEP`
+1. Reference frames live in `ref/frames/NNNN.jpg` (not committed). Recreate them with
+   `yt-dlp -o ref/source.%(ext)s <post url>`, then crop `2682:1506:98:160`, scale to 1920x1080 as `ref/film.mp4`
+   and dump frames (see the top of `ref/plate.py` for the exact filter).
+2. `tools/shoot.sh START END` renders that frame range to `ref/mine/`; `python3 ref/cmp.py OUT START END STEP`
    builds a reference-over-render contact sheet. Look at the sheet before saying a shot matches.
-3. Colours read from frames must come from a BT.709 decode (`reference/plate.py`); ffmpeg's default JPEG path uses BT.601 and shifts reds.
+3. Colours read from frames must come from a BT.709 decode (`ref/plate.py`); ffmpeg's default JPEG path uses BT.601 and shifts reds.
 4. Frames 1404-1788 of the reference only change on a 16 fps grid; `j-thousands.html` plays its timeline back stepped to match.
 
 ## Rules

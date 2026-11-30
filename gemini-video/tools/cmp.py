@@ -12,7 +12,7 @@ FPS = 30000 / 1001
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def ref_frame(n):
-    out = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(n / FPS - 0.001, 0):.5f}", "-i", os.path.join(ROOT, "reference/source.mp4"),
+    out = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(n / FPS - 0.001, 0):.5f}", "-i", os.path.join(ROOT, "ref/source.mp4"),
                           "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True).stdout
     return Image.open(BytesIO(out)).convert("RGB")
 

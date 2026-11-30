@@ -3,13 +3,20 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "hyperframes preview",
-    "check": "hyperframes check",
-    "snapshot": "hyperframes snapshot",
-    "render": "hyperframes render -o out/gemini-video.mp4",
-    "diff": "hyperframes diff reference/source.mp4 ."
+    "dev": "lv dev",
+    "build": "lv build",
+    "lint": "lv lint",
+    "check": "lv check",
+    "snapshot": "lv snapshot",
+    "render": "lv render",
+    "diff": "lv diff"
+  },
+  "launch": {
+    "hyperframes": "0.9.83",
+    "out": "out/gemini-video.mp4",
+    "ref": "ref/source.mp4"
   },
   "devDependencies": {
-    "hyperframes": "0.9.83"
+    "@launch/kit": "workspace:*"
   }
 }

@@ -6,7 +6,7 @@ from io import BytesIO
 
 FPS = 30000 / 1001
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "reference/source.mp4")
+SRC = os.path.join(ROOT, "ref/source.mp4")
 
 def frames(a, b, video=SRC, w=1920, h=1080):
     """Yield (n, HxWx3 uint8) for native frames a..b inclusive, decoded in one ffmpeg pass."""

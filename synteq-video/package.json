@@ -3,19 +3,27 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "hyperframes preview",
-    "check": "hyperframes check",
-    "lint": "hyperframes lint",
-    "render": "hyperframes render --fps 60 --output renders/synteq.mp4",
-    "diff": "hyperframes diff reference/film.mp4 renders/synteq.mp4",
+    "dev": "lv dev",
+    "build": "lv build",
+    "lint": "lv lint",
+    "check": "lv check",
+    "snapshot": "lv snapshot",
+    "render": "lv render",
+    "diff": "lv diff",
     "logos": "bun tools/build-logos.ts"
+  },
+  "launch": {
+    "hyperframes": "0.9.85",
+    "fps": 60,
+    "out": "out/synteq.mp4",
+    "ref": "ref/film.mp4"
   },
   "devDependencies": {
     "@fontsource-variable/inter": "5.3.0",
     "@fontsource-variable/jetbrains-mono": "5.3.0",
     "@fontsource-variable/outfit": "5.2.8",
+    "@launch/kit": "workspace:*",
     "gsap": "3.15.1",
-    "hyperframes": "0.9.85",
     "puppeteer-core": "25.10.0",
     "simple-icons": "16.38.1"
   }
