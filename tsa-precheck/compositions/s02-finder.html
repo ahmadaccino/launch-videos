@@ -1,0 +1,725 @@
+<!-- Built from src/scenes/s02-finder.ts; edit the source, not this file. -->
+<template>
+  <style>
+    @font-face {
+      font-family: "Helvetica Now Text";
+      src: url("assets/fonts/helvetica-now-text-regular.woff2") format("woff2");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "Helvetica Now Text";
+      src: url("assets/fonts/helvetica-now-text-medium.woff2") format("woff2");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Rhymes Display";
+      src: url("assets/fonts/rhymes-display.woff2") format("woff2");
+      font-weight: 400;
+    }
+    /* The product's map markers are set in the system's Helvetica Neue. */
+    @font-face {
+      font-family: "Helvetica Neue";
+      src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium");
+      font-weight: 500;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s02-bg {
+      position: absolute;
+      inset: 0;
+      background: #002664;
+    }
+    #s02-mapclip {
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+    #s02-world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1680px;
+      height: 1050px;
+      transform-origin: 0 0;
+    }
+    #s02-map {
+      position: absolute;
+      display: block;
+      left: 0;
+      top: 0;
+      width: 1680px;
+      height: 1050px;
+    }
+    /* A price pin (.map-area-pill): 36px tall, 16px sides, navy; blue once selected. */
+    .s02-pin {
+      position: absolute;
+      height: 54px;
+      padding: 0 24px;
+      border-radius: 27px;
+      background: rgb(0, 38, 100);
+      box-shadow: 0 6px 18px rgba(0, 12, 31, 0.15);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      font-family: "Helvetica Now Text"; font-size: 24px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-feature-settings: "ss01" off, "ss07" on, "ss08" off; white-space: nowrap;
+      font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+      font-feature-settings: "case" 1;
+    }
+    #s02-ring {
+      position: absolute;
+      display: none;
+      left: 819.83935546875px;
+      top: 780.5903930664062px;
+      width: 117.09375px;
+      height: 54px;
+      translate: -50% -50%;
+      border-radius: 999px;
+      border: 2px solid #0066c5;
+    }
+    #s02-head {
+      position: absolute;
+      left: 0;
+      top: 265px;
+      width: 1920px;
+      text-align: center;
+      color: #ffffff;
+      font-family: "Rhymes Display"; font-size: 103px; font-weight: 400; letter-spacing: -0.05em; line-height: 1; font-feature-settings: "liga" 1, "clig" 1; white-space: nowrap;
+    }
+    /* A map filter pill, drawn the way the location pill is. */
+    #s02-hours {
+      position: absolute;
+      left: 362.5px;
+      top: 64px;
+      height: 110px;
+      padding: 0 40px 0 50px;
+      border-radius: 55px;
+      background: #ffffff;
+      box-shadow: 0 25px 100px rgba(1, 14, 36, 0.08);
+      color: #000c1f;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: "Helvetica Now Text"; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-feature-settings: "ss01" off, "ss07" on, "ss08" off; white-space: nowrap;
+    }
+    /* One control: the ZIP field at first, the map's location pill once it has closed in. */
+    #s02-zip {
+      position: absolute;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    #s02-zip-label {
+      position: absolute;
+      left: 68px;
+      top: 40px;
+      color: rgba(0, 12, 31, 0.65);
+      font-family: "Helvetica Now Text"; font-size: 48px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-feature-settings: "ss01" off, "ss07" on, "ss08" off; white-space: nowrap;
+      line-height: 1.5;
+    }
+    .s02-zip-value {
+      position: absolute;
+      color: #000c1f;
+      font-family: "Helvetica Now Text"; font-size: 16px; font-weight: 400; letter-spacing: -0.03em; line-height: 1; font-feature-settings: "ss01" off, "ss07" on, "ss08" off; white-space: nowrap;
+      line-height: 1.5;
+    }
+    #s02-zip-medium {
+      font-weight: 500;
+    }
+    #s02-zip-chevron {
+      position: absolute;
+      right: 40px;
+      color: #000c1f;
+    }
+    #s02-caption-row {
+      position: absolute;
+      left: 0;
+      top: 898px;
+      width: 1920px;
+      height: 110px;
+      display: flex;
+      justify-content: center;
+    }
+    #s02-caption {
+      height: 110px;
+      padding: 0 50px;
+      border-radius: 55px;
+      background: #ffffff;
+      box-shadow: 0 25px 100px rgba(1, 14, 36, 0.08);
+      color: #000c1f;
+      display: flex;
+      align-items: center;
+      font-family: "Helvetica Now Text"; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-feature-settings: "ss01" off, "ss07" on, "ss08" off; white-space: nowrap;
+    }
+    #s02-paper {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, #ffffff 4%, #f4f5f3 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="s02-finder" data-width="1920" data-height="1080">
+    <div id="s02-bg"></div>
+    <div id="s02-mapclip" data-layout-allow-overflow>
+      <div id="s02-world">
+        <img id="s02-map" src="assets/v3/map-wide.jpg" alt="" />
+        <div id="s02-pin-0" class="s02-pin" style="left:644.7175903320312px;top:553.1885986328125px">$84.95</div>
+        <div id="s02-pin-1" class="s02-pin" style="left:934.2864379882812px;top:545.3515625px">$84.95</div>
+        <div id="s02-pin-2" class="s02-pin" style="left:880.0324096679688px;top:639.7809448242188px">$84.95</div>
+        <div id="s02-pin-3" class="s02-pin" style="left:787.5277099609375px;top:445px">$79.75</div>
+        <div id="s02-pin-4" class="s02-pin" style="left:745.7135620117188px;top:635.4113159179688px">$79.75</div>
+        <div id="s02-pin-5" class="s02-pin" style="left:808.5390625px;top:729px">$79.75</div>
+        <div id="s02-pin-9" class="s02-pin" style="left:739.100341796875px;top:201.96478271484375px">$84.95</div>
+        <div id="s02-pin-10" class="s02-pin" style="left:863.9808959960938px;top:206.63677978515625px">$84.95</div>
+        <div id="s02-pin-11" class="s02-pin" style="left:725.2318725585938px;top:286.3685607910156px">$79.75</div>
+        <div id="s02-pin-12" class="s02-pin" style="left:819.83935546875px;top:780.5903930664062px;z-index:1">$84.95</div>
+        <div id="s02-pin-13" class="s02-pin" style="left:1676.2987060546875px;top:173.16456604003906px">$84.95</div>
+        <div id="s02-pin-14" class="s02-pin" style="left:1592.3814697265625px;top:49.38090515136719px">$84.95</div>
+        <div id="s02-pin-15" class="s02-pin" style="left:578.7459716796875px;top:30.09229850769043px">$79.75</div>
+        <div id="s02-ring"></div>
+      </div>
+    </div>
+    <div id="s02-head">Start with your ZIP.</div>
+    <div id="s02-hours">Hours <svg id="s02-hours-chevron" width="40" height="40" fill="none" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 12.23L4.71 6.94L3.29 8.35L10 15.06L16.71 8.35L15.29 6.94L10 12.23Z" fill="currentColor"></path></svg></div>
+    <div id="s02-zip">
+      <div id="s02-zip-label">ZIP code</div>
+      <div id="s02-zip-regular" class="s02-zip-value"><span id="s02-zr-0">2</span><span id="s02-zr-1">0</span><span id="s02-zr-2">0</span><span id="s02-zr-3">0</span><span id="s02-zr-4">1</span></div>
+      <div id="s02-zip-medium" class="s02-zip-value"><span id="s02-zm-0">2</span><span id="s02-zm-1">0</span><span id="s02-zm-2">0</span><span id="s02-zm-3">0</span><span id="s02-zm-4">1</span></div>
+      <svg id="s02-zip-chevron" width="40" height="40" fill="none" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 12.23L4.71 6.94L3.29 8.35L10 15.06L16.71 8.35L15.29 6.94L10 12.23Z" fill="currentColor"></path></svg>
+    </div>
+    <div id="s02-caption-row"><div id="s02-caption">Compare enrollment fees.</div></div>
+    <div id="s02-paper"></div>
+  </div>
+  <script>
+(() => {
+  // ../packages/kit/src/runtime/ease.ts
+  var bezier = (x1, y1, x2, y2) => {
+    if (x1 === y1 && x2 === y2) {
+      return (t) => t;
+    }
+    const SAMPLES = 11;
+    const STEP = 1 / (SAMPLES - 1);
+    const a = (p1, p2) => 1 - 3 * p2 + 3 * p1;
+    const b = (p1, p2) => 3 * p2 - 6 * p1;
+    const c = (p1) => 3 * p1;
+    const at = (t, p1, p2) => ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t;
+    const slope = (t, p1, p2) => 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1);
+    const table = new Float32Array(SAMPLES);
+    for (let i = 0;i < SAMPLES; i++) {
+      table[i] = at(i * STEP, x1, x2);
+    }
+    const solve = (x) => {
+      let start = 0;
+      let i = 1;
+      for (;i !== SAMPLES - 1 && table[i] <= x; i++) {
+        start += STEP;
+      }
+      i--;
+      const guess = start + (x - table[i]) / (table[i + 1] - table[i]) * STEP;
+      const s = slope(guess, x1, x2);
+      if (s >= 0.001) {
+        let t = guess;
+        for (let n = 0;n < 4; n++) {
+          const d = slope(t, x1, x2);
+          if (d === 0) {
+            return t;
+          }
+          t -= (at(t, x1, x2) - x) / d;
+        }
+        return t;
+      }
+      if (s === 0) {
+        return guess;
+      }
+      let lo = start;
+      let hi = start + STEP;
+      let t = 0;
+      for (let n = 0;n < 10; n++) {
+        t = lo + (hi - lo) / 2;
+        const dx = at(t, x1, x2) - x;
+        if (Math.abs(dx) <= 0.0000001) {
+          break;
+        }
+        if (dx > 0) {
+          hi = t;
+        } else {
+          lo = t;
+        }
+      }
+      return t;
+    };
+    return (x) => x <= 0 ? 0 : x >= 1 ? 1 : at(solve(x), y1, y2);
+  };
+  var ease = {
+    out: bezier(0.16, 1, 0.3, 1),
+    soft: bezier(0.33, 1, 0.68, 1),
+    inOut: bezier(0.65, 0, 0.35, 1),
+    whip: bezier(0.83, 0, 0.17, 1),
+    in: bezier(0.5, 0, 0.9, 0.4),
+    travel: bezier(0.68, 0, 0.2, 1),
+    linear: (t) => t,
+    quadOut: (t) => 1 - (1 - t) * (1 - t),
+    quint: bezier(0.22, 1, 0.36, 1),
+    drawer: bezier(0.32, 0.72, 0, 1)
+  };
+  // ../packages/kit/src/runtime/math.ts
+  var lerp = (a, b, t) => a + (b - a) * t;
+  var clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+  var span = (v, a, b) => clamp((v - a) / (b - a));
+  // ../packages/kit/src/runtime/scene.ts
+  var createScene = (id, fps = 30) => {
+    const tl = gsap.timeline({ paused: true });
+    const s = (frames) => frames / fps;
+    const seeded = new Set;
+    const renders = [];
+    let building = true;
+    const flush = () => {
+      if (!building) {
+        for (const render of renders) {
+          render();
+        }
+      }
+    };
+    const key = (target, prop) => `${typeof target === "string" ? target : objectId(target)}|${prop}`;
+    const seed = (target, from) => {
+      const fresh = {};
+      for (const prop of Object.keys(from)) {
+        if (!seeded.has(key(target, prop))) {
+          seeded.add(key(target, prop));
+          fresh[prop] = from[prop];
+        }
+      }
+      if (Object.keys(fresh).length) {
+        gsap.set(target, fresh);
+      }
+    };
+    const scene = {
+      id,
+      fps,
+      tl,
+      s,
+      $: (selector) => {
+        const el = document.querySelector(selector);
+        if (!el) {
+          throw new Error(`${id}: no element matches ${selector}`);
+        }
+        return el;
+      },
+      tw(target, props, from, to, easing = ease.out) {
+        const a = {};
+        const b = {};
+        for (const prop of Object.keys(props)) {
+          a[prop] = props[prop][0];
+          b[prop] = props[prop][1];
+        }
+        seed(target, a);
+        tl.fromTo(target, a, { ...b, duration: s(to - from), ease: easing, immediateRender: false }, s(from));
+        return scene;
+      },
+      keys(target, prop, frames, values, easing = ease.linear) {
+        for (let i = 0;i < frames.length - 1; i++) {
+          const e = typeof easing === "function" ? easing : easing[i];
+          scene.tw(target, { [prop]: [values[i], values[i + 1]] }, frames[i], frames[i + 1], e);
+        }
+        return scene;
+      },
+      init(target, vars) {
+        for (const prop of Object.keys(vars)) {
+          seeded.add(key(target, prop));
+        }
+        gsap.set(target, vars);
+        return scene;
+      },
+      at(frame, target, vars) {
+        tl.set(target, vars, s(frame));
+        return scene;
+      },
+      state(initial) {
+        const store = { ...initial };
+        const proxy = {};
+        for (const name of Object.keys(initial)) {
+          Object.defineProperty(proxy, name, {
+            enumerable: true,
+            get: () => store[name],
+            set: (value) => {
+              if (store[name] !== value) {
+                store[name] = value;
+                flush();
+              }
+            }
+          });
+        }
+        return proxy;
+      },
+      render(fn) {
+        renders.push(fn);
+        return scene;
+      },
+      done(frames) {
+        if (tl.duration() < s(frames)) {
+          tl.set({}, {}, s(frames));
+        }
+        building = false;
+        flush();
+        window.__timelines = window.__timelines || {};
+        window.__timelines[id] = tl;
+      }
+    };
+    return scene;
+  };
+  var ids = new WeakMap;
+  var nextId = 0;
+  var objectId = (target) => {
+    let n = ids.get(target);
+    if (n === undefined) {
+      n = ++nextId;
+      ids.set(target, n);
+    }
+    return `#${n}`;
+  };
+  // ../packages/kit/src/runtime/motion.ts
+  var pop = (S, el, o) => {
+    const { at, dur = 9, from = 0.86, blur = 14, easing = ease.out } = o;
+    S.tw(el, { opacity: [0, 1], scale: [from, 1], filter: [`blur(${blur}px)`, "blur(0px)"] }, at, at + dur, easing);
+    S.at(at + dur, el, { filter: "none" });
+  };
+  var popOut = (S, el, o) => {
+    const { at, dur = 6, to = 0.86, blur = 10, easing = ease.inOut } = o;
+    S.tw(el, { opacity: [1, 0], scale: [1, to], filter: ["blur(0px)", `blur(${blur}px)`] }, at, at + dur, easing);
+  };
+  var typeOn = (S, els, o) => {
+    const { at, per, fade = 3, cover = false, easing = ease.quadOut } = o;
+    els.forEach((el, i) => S.tw(el, { opacity: cover ? [1, 0] : [0, 1] }, at + i * per, at + i * per + fade, easing));
+  };
+  var rippleRank = (points, origin) => {
+    const order = points.map((p, i) => ({ i, d: Math.hypot(p.x - origin.x, p.y - origin.y) })).sort((a, b) => a.d - b.d).map(({ i }) => i);
+    return points.map((_, i) => order.indexOf(i));
+  };
+  // assets/composer.json
+  var composer_default = {
+    clip: {
+      x: 0,
+      y: 378,
+      width: 390,
+      height: 137
+    },
+    geo: {
+      outer: {
+        x: 16,
+        y: 394.796875,
+        w: 358,
+        h: 97
+      },
+      text: {
+        x: 21,
+        y: 8,
+        w: 316,
+        h: 40
+      },
+      button: {
+        x: 305,
+        y: 44,
+        w: 40,
+        h: 40
+      },
+      icon: {
+        x: 315,
+        y: 54,
+        w: 20,
+        h: 20
+      },
+      padding: "12px",
+      borderRadius: "32px"
+    },
+    q: "How do I apply for TSA PreCheck?"
+  };
+  // assets/v3/phone.json
+  var phone_default = {
+    viewport: {
+      w: 390,
+      h: 844
+    },
+    sheet: {
+      x: 0,
+      y: 448,
+      w: 390,
+      h: 396
+    },
+    book: {
+      x: 24,
+      y: 764,
+      w: 342,
+      h: 56
+    },
+    pin: {
+      x: 145.17852783203125,
+      y: 559.6117553710938,
+      w: 78.0625,
+      h: 36
+    }
+  };
+
+  // assets/v3/pins.json
+  var pins_default = [
+    {
+      x: 644.7175903320313,
+      y: 553.1885986328125,
+      price: "$84.95",
+      name: "Show Staples - Falls Church, VA · CLEAR on map"
+    },
+    {
+      x: 934.2864379882813,
+      y: 545.3515625,
+      price: "$84.95",
+      name: "Show CLEAR Union Station, DC · CLEAR on map"
+    },
+    {
+      x: 880.0324096679688,
+      y: 639.7809448242188,
+      price: "$84.95",
+      name: "Show Ronald Reagan Washington National Airport - DCA · CLEAR on map"
+    },
+    {
+      x: 787.5277099609375,
+      y: 445,
+      price: "$79.75",
+      name: "Show IdentoGO · IDEMIA on map"
+    },
+    {
+      x: 745.7135620117188,
+      y: 635.4113159179688,
+      price: "$79.75",
+      name: "Show IdentoGO · IDEMIA on map"
+    },
+    {
+      x: 808.5390625,
+      y: 729,
+      price: "$79.75",
+      name: "Show IdentoGO · IDEMIA on map"
+    },
+    {
+      x: 61.83982467651367,
+      y: 106.85904693603516,
+      price: "$84.95",
+      name: "Show Office Depot · Telos on map"
+    },
+    {
+      x: 176.688232421875,
+      y: 194.2122344970703,
+      price: "$84.95",
+      name: "Show TELOS Corp. Ashburn VA · Telos on map"
+    },
+    {
+      x: 301.4725036621094,
+      y: 276.61627197265625,
+      price: "$84.95",
+      name: "Show Office Depot · Telos on map"
+    },
+    {
+      x: 739.100341796875,
+      y: 201.96478271484375,
+      price: "$84.95",
+      name: "Show Staples · CLEAR on map"
+    },
+    {
+      x: 863.9808959960938,
+      y: 206.63677978515625,
+      price: "$84.95",
+      name: "Show Staples · CLEAR on map"
+    },
+    {
+      x: 725.2318725585938,
+      y: 286.3685607910156,
+      price: "$79.75",
+      name: "Show IdentoGO · IDEMIA on map"
+    },
+    {
+      x: 819.83935546875,
+      y: 780.5903930664063,
+      price: "$84.95",
+      name: "Show Office Depot · Telos on map"
+    },
+    {
+      x: 1676.2987060546875,
+      y: 173.16456604003906,
+      price: "$84.95",
+      name: "Show Office Depot · Telos on map"
+    },
+    {
+      x: 1592.3814697265625,
+      y: 49.38090515136719,
+      price: "$84.95",
+      name: "Show Office Depot · Telos on map"
+    },
+    {
+      x: 578.7459716796875,
+      y: 30.09229850769043,
+      price: "$79.75",
+      name: "Show IdentoGO · IDEMIA on map"
+    }
+  ];
+
+  // src/geometry.ts
+  var ZOOM = 4;
+  var { clip, geo } = composer_default;
+  var BOX = { x: (1920 - clip.width * ZOOM) / 2, y: 326, w: clip.width * ZOOM, h: clip.height * ZOOM };
+  var SEND = {
+    x: BOX.x + (geo.outer.x - clip.x + geo.button.x + geo.button.w / 2) * ZOOM,
+    y: BOX.y + (geo.outer.y - clip.y + geo.button.y + geo.button.h / 2) * ZOOM
+  };
+  var QUESTION_X = (geo.outer.x - clip.x + geo.text.x) * ZOOM;
+  var QUESTION_Y = (geo.outer.y - clip.y + geo.text.y + 6) * ZOOM;
+  var SPLIT = 180 / 258.669;
+  var FIELD_ZOOM = 4;
+  var PILL_ZOOM = 2.5;
+  var FIELD = { w: 206 * FIELD_ZOOM, h: 56 * FIELD_ZOOM, r: 16 * FIELD_ZOOM };
+  var PILL = { w: 107 * PILL_ZOOM, h: 44 * PILL_ZOOM, r: 22 * PILL_ZOOM };
+  var HOURS = { w: 102.3125 * PILL_ZOOM, h: 44 * PILL_ZOOM, gap: 8 * PILL_ZOOM };
+  var PIN_ZOOM = 1.5;
+  var PIN = { w: 78.0625, h: 36 };
+  var CHOSEN = 12;
+  var ORIGIN = { x: 890, y: 555 };
+  var underPills = (pin) => pin.x < 340 && pin.y < 300;
+  var REST = { x: 75 + PILL.w / 2, y: 64 + PILL.h / 2 };
+  var FORM = { x: 960, y: 540 };
+  var BEZEL = { w: 440, h: 440 * 721.461 / 349.977 };
+  var B = BEZEL.w / 349.977;
+  var SCREEN = { x: 15.106 * B, y: 12.747 * B, w: 320.237 * B, h: 696.236 * B, r: 49.73 * B };
+  var CSS_PX = SCREEN.h / phone_default.viewport.h;
+  var INSET = (SCREEN.w - phone_default.viewport.w * CSS_PX) / 2;
+  var onPhone = (x, y) => ({ x: SCREEN.x + INSET + x * CSS_PX, y: SCREEN.y + y * CSS_PX });
+  var BOOK = onPhone(phone_default.book.x + phone_default.book.w / 2, phone_default.book.y + phone_default.book.h / 2);
+  var WHOLE = { x: BEZEL.w / 2, y: BEZEL.h / 2 };
+  var SHEET_FOCUS = { x: BEZEL.w / 2, y: (onPhone(0, phone_default.sheet.y).y + SCREEN.y + SCREEN.h) / 2 + 4 };
+  var BOOK_FOCUS = { x: BEZEL.w / 2, y: 800 };
+
+  // src/scenes/s02-finder.runtime.ts
+  var S = createScene("s02-finder", 30);
+  var clip2 = S.$("#s02-mapclip");
+  var world = S.$("#s02-world");
+  var ring = S.$("#s02-ring");
+  var head = S.$("#s02-head");
+  var zip = S.$("#s02-zip");
+  var label = S.$("#s02-zip-label");
+  var regular = S.$("#s02-zip-regular");
+  var medium = S.$("#s02-zip-medium");
+  var chevron = S.$("#s02-zip-chevron");
+  var st = S.state({
+    headIn: 0,
+    headOut: 0,
+    fieldIn: 0,
+    grow: 0,
+    dip: 1,
+    morph: 0,
+    travel: 0,
+    pillsOut: 0,
+    cam: 0,
+    whip: 0,
+    tail: 0,
+    blur: 0,
+    ring: 0,
+    ringFade: 0.7
+  });
+  S.tw(st, { headIn: [0, 1] }, 0, 14);
+  S.tw(st, { fieldIn: [0, 1] }, 4, 18);
+  S.tw(st, { grow: [0, 0.02] }, 18, 48, ease.linear);
+  S.keys(st, "dip", [44, 47, 52], [1, 0.97, 1], ease.inOut);
+  S.tw(st, { headOut: [0, 1] }, 46, 58, ease.inOut);
+  S.tw(st, { morph: [0, 1] }, 48, 68, ease.inOut);
+  S.tw(st, { travel: [0, 1] }, 60, 88, ease.inOut);
+  S.tw(st, { pillsOut: [0, 1] }, 150, 160, ease.inOut);
+  typeOn(S, [0, 1, 2, 3, 4].map((i) => `#s02-zr-${i}`), { at: 20, per: 2.6 });
+  typeOn(S, [0, 1, 2, 3, 4].map((i) => `#s02-zm-${i}`), { at: 20, per: 2.6 });
+  S.at(60, clip2, { display: "block" });
+  S.tw(st, { cam: [0, 1] }, 60, 156, ease.soft);
+  S.tw(st, { whip: [0, 1] }, 156, 190, ease.inOut);
+  S.tw(st, { tail: [0, 0.14] }, 190, 214, ease.linear);
+  S.tw(st, { blur: [0, 16] }, 198, 212, ease.inOut);
+  var rank = rippleRank(pins_default, ORIGIN);
+  pins_default.forEach((pin, i) => {
+    if (underPills(pin)) {
+      return;
+    }
+    const el = `#s02-pin-${i}`;
+    const at = 78 + rank[i] * 1.5;
+    S.init(el, { xPercent: -50, yPercent: -50 });
+    S.tw(el, { opacity: [0, 1] }, at, at + 5, ease.linear);
+    S.tw(el, { scale: [0.6, 1], filter: ["blur(6px)", "blur(0px)"] }, at, at + 9);
+    S.at(at + 9, el, { filter: "none" });
+  });
+  var chosen = `#s02-pin-${CHOSEN}`;
+  S.keys(chosen, "scale", [184, 187, 193], [1, 0.92, 1], ease.inOut);
+  S.tw(chosen, { backgroundColor: ["rgb(0, 38, 100)", "rgb(0, 102, 197)"] }, 185, 191, ease.linear);
+  S.at(188, ring, { display: "block" });
+  S.at(206, ring, { display: "none" });
+  S.tw(st, { ring: [0, 46] }, 188, 206);
+  S.tw(st, { ringFade: [0.7, 0] }, 188, 206, ease.linear);
+  S.init("#s02-hours", { filter: "none" });
+  S.tw("#s02-hours", { opacity: [0, 1] }, 84, 92, ease.linear);
+  S.tw("#s02-hours", { x: [-HOURS.w * 0.5, 0] }, 84, 98);
+  S.tw("#s02-hours", { opacity: [1, 0], y: [0, -24], filter: ["blur(0px)", "blur(6px)"] }, 150, 160, ease.inOut);
+  pop(S, "#s02-caption", { at: 102, dur: 11, from: 0.86, blur: 10 });
+  popOut(S, "#s02-caption", { at: 146, dur: 10, to: 0.86, blur: 10 });
+  S.tw("#s02-paper", { opacity: [0, 1] }, 200, 214, ease.inOut);
+  S.render(() => {
+    const { morph, travel, pillsOut } = st;
+    const push = (1 + st.grow * (1 - morph)) * st.dip;
+    const formY = lerp(605, FORM.y, morph);
+    clip2.style.clipPath = `inset(${lerp(formY - PILL.h / 2 + 6, 0, travel)}px ${lerp(FORM.x - PILL.w / 2 + 6, 0, travel)}px ${lerp(1080 - formY - PILL.h / 2 + 6, 0, travel)}px round ${lerp(PILL.r, 0, travel)}px)`;
+    const z = lerp(lerp(1.6, 1.25, st.cam), 2.25, st.whip) + st.tail;
+    const cx = lerp(lerp(905, 850, st.cam), pins_default[CHOSEN].x, st.whip);
+    const cy = lerp(lerp(552, 535, st.cam), pins_default[CHOSEN].y, st.whip);
+    world.style.translate = `${960 - cx * z}px ${540 - cy * z}px`;
+    world.style.scale = String(z);
+    world.style.filter = st.blur > 0 ? `blur(${st.blur / z}px)` : "";
+    ring.style.width = `${PIN.w * PIN_ZOOM + st.ring}px`;
+    ring.style.height = `${PIN.h * PIN_ZOOM + st.ring}px`;
+    ring.style.opacity = String(st.ringFade);
+    head.style.opacity = String(st.headIn * (1 - st.headOut));
+    head.style.translate = `0 ${30 * (1 - st.headIn) - 30 * st.headOut}px`;
+    head.style.scale = String(push);
+    head.style.filter = st.headIn < 1 || st.headOut > 0 ? `blur(${(1 - st.headIn) * 14 + st.headOut * 10}px)` : "";
+    const w = lerp(FIELD.w, PILL.w, morph);
+    const h = lerp(FIELD.h, PILL.h, morph);
+    const size = lerp(16 * FIELD_ZOOM, 16 * PILL_ZOOM, morph);
+    const focus = 1 - span(morph, 0, 0.5);
+    const cx0 = lerp(FORM.x, REST.x, travel);
+    const cy0 = lerp(formY, REST.y, travel) - 24 * pillsOut;
+    zip.style.display = pillsOut < 1 ? "block" : "none";
+    zip.style.left = `${cx0 - w / 2}px`;
+    zip.style.top = `${cy0 - h / 2}px`;
+    zip.style.width = `${w}px`;
+    zip.style.height = `${h}px`;
+    zip.style.borderRadius = `${lerp(FIELD.r, PILL.r, morph)}px`;
+    zip.style.boxShadow = `inset 0 0 0 ${2 * FIELD_ZOOM * focus}px #0c0c0c, 0 ${10 * PILL_ZOOM}px ${40 * PILL_ZOOM}px rgba(1, 14, 36, ${0.08 * morph})`;
+    zip.style.opacity = String(st.fieldIn * (1 - pillsOut));
+    zip.style.scale = String(lerp(0.9, 1, st.fieldIn) * push);
+    zip.style.filter = st.fieldIn < 1 || pillsOut > 0 ? `blur(${(1 - st.fieldIn) * 12 + pillsOut * 6}px)` : "";
+    const labelIn = 1 - span(morph, 0, 0.4);
+    label.style.display = labelIn > 0 ? "block" : "none";
+    label.style.opacity = String(labelIn);
+    label.style.translate = `0 ${-28 * (1 - labelIn)}px`;
+    label.style.filter = labelIn < 1 ? `blur(${(1 - labelIn) * 6}px)` : "";
+    const mediumIn = span(morph, 0.3, 0.6);
+    const regularIn = 1 - span(morph, 0.6, 0.7);
+    for (const [el, opacity] of [
+      [regular, regularIn],
+      [medium, mediumIn]
+    ]) {
+      el.style.display = opacity > 0 ? "block" : "none";
+      el.style.opacity = String(opacity);
+      el.style.fontSize = `${size}px`;
+      el.style.left = `${lerp(17 * FIELD_ZOOM, 20.27 * PILL_ZOOM, morph)}px`;
+      el.style.top = `${lerp(36 * FIELD_ZOOM, 22 * PILL_ZOOM, morph) - size * 0.75}px`;
+    }
+    const chevronIn = span(morph, 0.5, 1);
+    chevron.style.display = chevronIn > 0 ? "block" : "none";
+    chevron.style.top = `${(h - 16 * PILL_ZOOM) / 2}px`;
+    chevron.style.opacity = String(chevronIn);
+    chevron.style.scale = String(lerp(0.5, 1, ease.out(chevronIn)));
+  });
+  S.done(214);
+})();
+
+  </script>
+</template>

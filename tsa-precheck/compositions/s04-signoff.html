@@ -1,0 +1,289 @@
+<!-- Built from src/scenes/s04-signoff.ts; edit the source, not this file. -->
+<template>
+  <style>
+    @font-face {
+      font-family: "Helvetica Now Text";
+      src: url("assets/fonts/helvetica-now-text-regular.woff2") format("woff2");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "Helvetica Now Text";
+      src: url("assets/fonts/helvetica-now-text-medium.woff2") format("woff2");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Rhymes Display";
+      src: url("assets/fonts/rhymes-display.woff2") format("woff2");
+      font-weight: 400;
+    }
+    /* The product's map markers are set in the system's Helvetica Neue. */
+    @font-face {
+      font-family: "Helvetica Neue";
+      src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium");
+      font-weight: 500;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s04-bg {
+      position: absolute;
+      inset: 0;
+      background: #002664;
+    }
+    #s04-line {
+      position: absolute;
+      left: 0;
+      top: 480px;
+      width: 1920px;
+      text-align: center;
+      color: #ffffff;
+      font-family: "Rhymes Display"; font-size: 119px; font-weight: 400; letter-spacing: -0.05em; line-height: 1; font-feature-settings: "liga" 1, "clig" 1; white-space: nowrap;
+    }
+    #s04-group {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #s04-mark {
+      width: 510px;
+      height: 94.63832156153231px;
+      background: #ffffff;
+      -webkit-mask-image: url("assets/america.svg");
+      mask-image: url("assets/america.svg");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+    }
+    #s04-invite {
+      margin-top: 37px;
+      color: #d3e6ff;
+      font-family: "Helvetica Now Text"; font-size: 36px; font-weight: 400; letter-spacing: -0.03em; line-height: 1; font-feature-settings: "ss01" off, "ss07" on, "ss08" off; white-space: nowrap;
+      line-height: 1.2;
+    }
+  </style>
+  <div id="root" data-composition-id="s04-signoff" data-width="1920" data-height="1080">
+    <div id="s04-bg"></div>
+    <div id="s04-line">Book with the provider.</div>
+    <div id="s04-group">
+      <div id="s04-mark"></div>
+      <div id="s04-invite">Ask about TSA PreCheck.</div>
+    </div>
+  </div>
+  <script>
+(() => {
+  // ../packages/kit/src/runtime/ease.ts
+  var bezier = (x1, y1, x2, y2) => {
+    if (x1 === y1 && x2 === y2) {
+      return (t) => t;
+    }
+    const SAMPLES = 11;
+    const STEP = 1 / (SAMPLES - 1);
+    const a = (p1, p2) => 1 - 3 * p2 + 3 * p1;
+    const b = (p1, p2) => 3 * p2 - 6 * p1;
+    const c = (p1) => 3 * p1;
+    const at = (t, p1, p2) => ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t;
+    const slope = (t, p1, p2) => 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1);
+    const table = new Float32Array(SAMPLES);
+    for (let i = 0;i < SAMPLES; i++) {
+      table[i] = at(i * STEP, x1, x2);
+    }
+    const solve = (x) => {
+      let start = 0;
+      let i = 1;
+      for (;i !== SAMPLES - 1 && table[i] <= x; i++) {
+        start += STEP;
+      }
+      i--;
+      const guess = start + (x - table[i]) / (table[i + 1] - table[i]) * STEP;
+      const s = slope(guess, x1, x2);
+      if (s >= 0.001) {
+        let t = guess;
+        for (let n = 0;n < 4; n++) {
+          const d = slope(t, x1, x2);
+          if (d === 0) {
+            return t;
+          }
+          t -= (at(t, x1, x2) - x) / d;
+        }
+        return t;
+      }
+      if (s === 0) {
+        return guess;
+      }
+      let lo = start;
+      let hi = start + STEP;
+      let t = 0;
+      for (let n = 0;n < 10; n++) {
+        t = lo + (hi - lo) / 2;
+        const dx = at(t, x1, x2) - x;
+        if (Math.abs(dx) <= 0.0000001) {
+          break;
+        }
+        if (dx > 0) {
+          hi = t;
+        } else {
+          lo = t;
+        }
+      }
+      return t;
+    };
+    return (x) => x <= 0 ? 0 : x >= 1 ? 1 : at(solve(x), y1, y2);
+  };
+  var ease = {
+    out: bezier(0.16, 1, 0.3, 1),
+    soft: bezier(0.33, 1, 0.68, 1),
+    inOut: bezier(0.65, 0, 0.35, 1),
+    whip: bezier(0.83, 0, 0.17, 1),
+    in: bezier(0.5, 0, 0.9, 0.4),
+    travel: bezier(0.68, 0, 0.2, 1),
+    linear: (t) => t,
+    quadOut: (t) => 1 - (1 - t) * (1 - t),
+    quint: bezier(0.22, 1, 0.36, 1),
+    drawer: bezier(0.32, 0.72, 0, 1)
+  };
+  // ../packages/kit/src/runtime/scene.ts
+  var createScene = (id, fps = 30) => {
+    const tl = gsap.timeline({ paused: true });
+    const s = (frames) => frames / fps;
+    const seeded = new Set;
+    const renders = [];
+    let building = true;
+    const flush = () => {
+      if (!building) {
+        for (const render of renders) {
+          render();
+        }
+      }
+    };
+    const key = (target, prop) => `${typeof target === "string" ? target : objectId(target)}|${prop}`;
+    const seed = (target, from) => {
+      const fresh = {};
+      for (const prop of Object.keys(from)) {
+        if (!seeded.has(key(target, prop))) {
+          seeded.add(key(target, prop));
+          fresh[prop] = from[prop];
+        }
+      }
+      if (Object.keys(fresh).length) {
+        gsap.set(target, fresh);
+      }
+    };
+    const scene = {
+      id,
+      fps,
+      tl,
+      s,
+      $: (selector) => {
+        const el = document.querySelector(selector);
+        if (!el) {
+          throw new Error(`${id}: no element matches ${selector}`);
+        }
+        return el;
+      },
+      tw(target, props, from, to, easing = ease.out) {
+        const a = {};
+        const b = {};
+        for (const prop of Object.keys(props)) {
+          a[prop] = props[prop][0];
+          b[prop] = props[prop][1];
+        }
+        seed(target, a);
+        tl.fromTo(target, a, { ...b, duration: s(to - from), ease: easing, immediateRender: false }, s(from));
+        return scene;
+      },
+      keys(target, prop, frames, values, easing = ease.linear) {
+        for (let i = 0;i < frames.length - 1; i++) {
+          const e = typeof easing === "function" ? easing : easing[i];
+          scene.tw(target, { [prop]: [values[i], values[i + 1]] }, frames[i], frames[i + 1], e);
+        }
+        return scene;
+      },
+      init(target, vars) {
+        for (const prop of Object.keys(vars)) {
+          seeded.add(key(target, prop));
+        }
+        gsap.set(target, vars);
+        return scene;
+      },
+      at(frame, target, vars) {
+        tl.set(target, vars, s(frame));
+        return scene;
+      },
+      state(initial) {
+        const store = { ...initial };
+        const proxy = {};
+        for (const name of Object.keys(initial)) {
+          Object.defineProperty(proxy, name, {
+            enumerable: true,
+            get: () => store[name],
+            set: (value) => {
+              if (store[name] !== value) {
+                store[name] = value;
+                flush();
+              }
+            }
+          });
+        }
+        return proxy;
+      },
+      render(fn) {
+        renders.push(fn);
+        return scene;
+      },
+      done(frames) {
+        if (tl.duration() < s(frames)) {
+          tl.set({}, {}, s(frames));
+        }
+        building = false;
+        flush();
+        window.__timelines = window.__timelines || {};
+        window.__timelines[id] = tl;
+      }
+    };
+    return scene;
+  };
+  var ids = new WeakMap;
+  var nextId = 0;
+  var objectId = (target) => {
+    let n = ids.get(target);
+    if (n === undefined) {
+      n = ++nextId;
+      ids.set(target, n);
+    }
+    return `#${n}`;
+  };
+  // ../packages/kit/src/runtime/motion.ts
+  var pop = (S, el, o) => {
+    const { at, dur = 9, from = 0.86, blur = 14, easing = ease.out } = o;
+    S.tw(el, { opacity: [0, 1], scale: [from, 1], filter: [`blur(${blur}px)`, "blur(0px)"] }, at, at + dur, easing);
+    S.at(at + dur, el, { filter: "none" });
+  };
+  var rise = (S, el, o) => {
+    const { at, dur = 14, y = 30, blur = 14, scale = 1, easing = ease.out } = o;
+    S.tw(el, { opacity: [0, 1], y: [y, 0], scale: [scale, 1], filter: [`blur(${blur}px)`, "blur(0px)"] }, at, at + dur, easing);
+    S.at(at + dur, el, { filter: "none" });
+  };
+  var lift = (S, el, o) => {
+    const { at, dur = 12, y = -30, blur = 10, scale = 1, easing = ease.inOut } = o;
+    S.tw(el, { opacity: [1, 0], y: [0, y], scale: [1, scale], filter: ["blur(0px)", `blur(${blur}px)`] }, at, at + dur, easing);
+  };
+  var drift = (S, el, o) => {
+    S.tw(el, { scale: [1, 1 + (o.amount ?? 0.03)] }, o.from, o.to, ease.linear);
+  };
+  // src/scenes/s04-signoff.runtime.ts
+  var S = createScene("s04-signoff", 30);
+  rise(S, "#s04-line", { at: 0, dur: 16, y: 24, blur: 14, scale: 0.96 });
+  lift(S, "#s04-line", { at: 44, dur: 12, y: -36, blur: 10, scale: 1.03 });
+  drift(S, "#s04-group", { from: 54, to: 145, amount: 0.035 });
+  pop(S, "#s04-mark", { at: 54, dur: 16, from: 0.9, blur: 12 });
+  S.tw("#s04-invite", { opacity: [0, 1], scale: [0.94, 1], y: [14, 0], filter: ["blur(8px)", "blur(0px)"] }, 62, 78, ease.out);
+  S.at(78, "#s04-invite", { filter: "none" });
+  S.done(145);
+})();
+
+  </script>
+</template>

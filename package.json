@@ -2,6 +2,7 @@
   "name": "launch-videos",
   "private": true,
   "workspaces": [
+    "packages/*",
     "elevenlabs-reel",
     "tsa-precheck",
     "firecrawl-video",

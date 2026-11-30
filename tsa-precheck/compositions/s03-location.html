@@ -1,0 +1,499 @@
+<!-- Built from src/scenes/s03-location.ts; edit the source, not this file. -->
+<template>
+  <style>
+    @font-face {
+      font-family: "Helvetica Now Text";
+      src: url("assets/fonts/helvetica-now-text-regular.woff2") format("woff2");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "Helvetica Now Text";
+      src: url("assets/fonts/helvetica-now-text-medium.woff2") format("woff2");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Rhymes Display";
+      src: url("assets/fonts/rhymes-display.woff2") format("woff2");
+      font-weight: 400;
+    }
+    /* The product's map markers are set in the system's Helvetica Neue. */
+    @font-face {
+      font-family: "Helvetica Neue";
+      src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium");
+      font-weight: 500;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s03-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, #ffffff 4%, #f4f5f3 100%);
+    }
+    #s03-phone {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 440px;
+      height: 907.0391482868876px;
+      transform-origin: 0 0;
+    }
+    #s03-screen {
+      position: absolute;
+      left: 18.991648022584343px;
+      top: 16.02585312749124px;
+      width: 402.610114378945px;
+      height: 875.3256356846308px;
+      border-radius: 62.521822862645266px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    /* Everything in here is laid out in the product's CSS pixels. */
+    #s03-css {
+      position: absolute;
+      left: -0.9325008182324552px;
+      top: 0;
+      width: 390px;
+      height: 844px;
+      transform-origin: 0 0;
+      scale: 1.0371156820907947;
+    }
+    .s03-plate {
+      position: absolute;
+      display: block;
+      left: 0;
+      top: 0;
+      width: 390px;
+      height: 844px;
+    }
+    #s03-sheet {
+      position: absolute;
+      left: 0;
+      width: 390px;
+      height: 396px;
+      border-radius: 32px 32px 0 0;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(1, 14, 36, 0.16);
+    }
+    #s03-open {
+      top: -448px;
+    }
+    /* Pressed: the button alone dips and darkens, over a patch of the sheet's white. */
+    #s03-press-patch {
+      position: absolute;
+      display: none;
+      left: 22px;
+      top: 314px;
+      width: 346px;
+      height: 60px;
+      background: #ffffff;
+    }
+    #s03-press-btn {
+      position: absolute;
+      display: none;
+      left: 24px;
+      top: 316px;
+      width: 342px;
+      height: 56px;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    #s03-press-img {
+      left: -24px;
+      top: -764px;
+    }
+    #s03-press-shade {
+      position: absolute;
+      inset: 0;
+      background: #00163b;
+    }
+    #s03-bezel {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 440px;
+      height: 907.0391482868876px;
+    }
+    #s03-fill {
+      position: absolute;
+      display: none;
+      background: #002664;
+    }
+  </style>
+  <div id="root" data-composition-id="s03-location" data-width="1920" data-height="1080">
+    <div id="s03-bg"></div>
+    <div id="s03-phone" data-layout-allow-overflow>
+      <div id="s03-screen">
+        <div id="s03-css">
+          <img id="s03-selected" class="s03-plate" src="assets/v3/phone-selected.jpg" alt="" />
+          <img id="s03-backdrop" class="s03-plate" src="assets/v3/phone-backdrop.jpg" alt="" />
+          <div id="s03-sheet">
+            <img id="s03-open" class="s03-plate" src="assets/v3/phone-open.jpg" alt="" />
+            <div id="s03-press-patch"></div>
+            <div id="s03-press-btn">
+              <img id="s03-press-img" class="s03-plate" src="assets/v3/phone-open.jpg" alt="" />
+              <div id="s03-press-shade"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <img id="s03-bezel" src="assets/bezel.png" alt="" />
+    </div>
+    <div id="s03-fill"></div>
+  </div>
+  <script>
+(() => {
+  // ../packages/kit/src/runtime/ease.ts
+  var bezier = (x1, y1, x2, y2) => {
+    if (x1 === y1 && x2 === y2) {
+      return (t) => t;
+    }
+    const SAMPLES = 11;
+    const STEP = 1 / (SAMPLES - 1);
+    const a = (p1, p2) => 1 - 3 * p2 + 3 * p1;
+    const b = (p1, p2) => 3 * p2 - 6 * p1;
+    const c = (p1) => 3 * p1;
+    const at = (t, p1, p2) => ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t;
+    const slope = (t, p1, p2) => 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1);
+    const table = new Float32Array(SAMPLES);
+    for (let i = 0;i < SAMPLES; i++) {
+      table[i] = at(i * STEP, x1, x2);
+    }
+    const solve = (x) => {
+      let start = 0;
+      let i = 1;
+      for (;i !== SAMPLES - 1 && table[i] <= x; i++) {
+        start += STEP;
+      }
+      i--;
+      const guess = start + (x - table[i]) / (table[i + 1] - table[i]) * STEP;
+      const s = slope(guess, x1, x2);
+      if (s >= 0.001) {
+        let t = guess;
+        for (let n = 0;n < 4; n++) {
+          const d = slope(t, x1, x2);
+          if (d === 0) {
+            return t;
+          }
+          t -= (at(t, x1, x2) - x) / d;
+        }
+        return t;
+      }
+      if (s === 0) {
+        return guess;
+      }
+      let lo = start;
+      let hi = start + STEP;
+      let t = 0;
+      for (let n = 0;n < 10; n++) {
+        t = lo + (hi - lo) / 2;
+        const dx = at(t, x1, x2) - x;
+        if (Math.abs(dx) <= 0.0000001) {
+          break;
+        }
+        if (dx > 0) {
+          hi = t;
+        } else {
+          lo = t;
+        }
+      }
+      return t;
+    };
+    return (x) => x <= 0 ? 0 : x >= 1 ? 1 : at(solve(x), y1, y2);
+  };
+  var ease = {
+    out: bezier(0.16, 1, 0.3, 1),
+    soft: bezier(0.33, 1, 0.68, 1),
+    inOut: bezier(0.65, 0, 0.35, 1),
+    whip: bezier(0.83, 0, 0.17, 1),
+    in: bezier(0.5, 0, 0.9, 0.4),
+    travel: bezier(0.68, 0, 0.2, 1),
+    linear: (t) => t,
+    quadOut: (t) => 1 - (1 - t) * (1 - t),
+    quint: bezier(0.22, 1, 0.36, 1),
+    drawer: bezier(0.32, 0.72, 0, 1)
+  };
+  // ../packages/kit/src/runtime/math.ts
+  var lerp = (a, b, t) => a + (b - a) * t;
+  var zoomLerp = (a, b, t) => a * Math.pow(b / a, t);
+  // ../packages/kit/src/runtime/scene.ts
+  var createScene = (id, fps = 30) => {
+    const tl = gsap.timeline({ paused: true });
+    const s = (frames) => frames / fps;
+    const seeded = new Set;
+    const renders = [];
+    let building = true;
+    const flush = () => {
+      if (!building) {
+        for (const render of renders) {
+          render();
+        }
+      }
+    };
+    const key = (target, prop) => `${typeof target === "string" ? target : objectId(target)}|${prop}`;
+    const seed = (target, from) => {
+      const fresh = {};
+      for (const prop of Object.keys(from)) {
+        if (!seeded.has(key(target, prop))) {
+          seeded.add(key(target, prop));
+          fresh[prop] = from[prop];
+        }
+      }
+      if (Object.keys(fresh).length) {
+        gsap.set(target, fresh);
+      }
+    };
+    const scene = {
+      id,
+      fps,
+      tl,
+      s,
+      $: (selector) => {
+        const el = document.querySelector(selector);
+        if (!el) {
+          throw new Error(`${id}: no element matches ${selector}`);
+        }
+        return el;
+      },
+      tw(target, props, from, to, easing = ease.out) {
+        const a = {};
+        const b = {};
+        for (const prop of Object.keys(props)) {
+          a[prop] = props[prop][0];
+          b[prop] = props[prop][1];
+        }
+        seed(target, a);
+        tl.fromTo(target, a, { ...b, duration: s(to - from), ease: easing, immediateRender: false }, s(from));
+        return scene;
+      },
+      keys(target, prop, frames, values, easing = ease.linear) {
+        for (let i = 0;i < frames.length - 1; i++) {
+          const e = typeof easing === "function" ? easing : easing[i];
+          scene.tw(target, { [prop]: [values[i], values[i + 1]] }, frames[i], frames[i + 1], e);
+        }
+        return scene;
+      },
+      init(target, vars) {
+        for (const prop of Object.keys(vars)) {
+          seeded.add(key(target, prop));
+        }
+        gsap.set(target, vars);
+        return scene;
+      },
+      at(frame, target, vars) {
+        tl.set(target, vars, s(frame));
+        return scene;
+      },
+      state(initial) {
+        const store = { ...initial };
+        const proxy = {};
+        for (const name of Object.keys(initial)) {
+          Object.defineProperty(proxy, name, {
+            enumerable: true,
+            get: () => store[name],
+            set: (value) => {
+              if (store[name] !== value) {
+                store[name] = value;
+                flush();
+              }
+            }
+          });
+        }
+        return proxy;
+      },
+      render(fn) {
+        renders.push(fn);
+        return scene;
+      },
+      done(frames) {
+        if (tl.duration() < s(frames)) {
+          tl.set({}, {}, s(frames));
+        }
+        building = false;
+        flush();
+        window.__timelines = window.__timelines || {};
+        window.__timelines[id] = tl;
+      }
+    };
+    return scene;
+  };
+  var ids = new WeakMap;
+  var nextId = 0;
+  var objectId = (target) => {
+    let n = ids.get(target);
+    if (n === undefined) {
+      n = ++nextId;
+      ids.set(target, n);
+    }
+    return `#${n}`;
+  };
+  // assets/composer.json
+  var composer_default = {
+    clip: {
+      x: 0,
+      y: 378,
+      width: 390,
+      height: 137
+    },
+    geo: {
+      outer: {
+        x: 16,
+        y: 394.796875,
+        w: 358,
+        h: 97
+      },
+      text: {
+        x: 21,
+        y: 8,
+        w: 316,
+        h: 40
+      },
+      button: {
+        x: 305,
+        y: 44,
+        w: 40,
+        h: 40
+      },
+      icon: {
+        x: 315,
+        y: 54,
+        w: 20,
+        h: 20
+      },
+      padding: "12px",
+      borderRadius: "32px"
+    },
+    q: "How do I apply for TSA PreCheck?"
+  };
+  // assets/v3/phone.json
+  var phone_default = {
+    viewport: {
+      w: 390,
+      h: 844
+    },
+    sheet: {
+      x: 0,
+      y: 448,
+      w: 390,
+      h: 396
+    },
+    book: {
+      x: 24,
+      y: 764,
+      w: 342,
+      h: 56
+    },
+    pin: {
+      x: 145.17852783203125,
+      y: 559.6117553710938,
+      w: 78.0625,
+      h: 36
+    }
+  };
+  // src/geometry.ts
+  var ZOOM = 4;
+  var { clip, geo } = composer_default;
+  var BOX = { x: (1920 - clip.width * ZOOM) / 2, y: 326, w: clip.width * ZOOM, h: clip.height * ZOOM };
+  var SEND = {
+    x: BOX.x + (geo.outer.x - clip.x + geo.button.x + geo.button.w / 2) * ZOOM,
+    y: BOX.y + (geo.outer.y - clip.y + geo.button.y + geo.button.h / 2) * ZOOM
+  };
+  var QUESTION_X = (geo.outer.x - clip.x + geo.text.x) * ZOOM;
+  var QUESTION_Y = (geo.outer.y - clip.y + geo.text.y + 6) * ZOOM;
+  var SPLIT = 180 / 258.669;
+  var FIELD_ZOOM = 4;
+  var PILL_ZOOM = 2.5;
+  var FIELD = { w: 206 * FIELD_ZOOM, h: 56 * FIELD_ZOOM, r: 16 * FIELD_ZOOM };
+  var PILL = { w: 107 * PILL_ZOOM, h: 44 * PILL_ZOOM, r: 22 * PILL_ZOOM };
+  var HOURS = { w: 102.3125 * PILL_ZOOM, h: 44 * PILL_ZOOM, gap: 8 * PILL_ZOOM };
+  var REST = { x: 75 + PILL.w / 2, y: 64 + PILL.h / 2 };
+  var BEZEL = { w: 440, h: 440 * 721.461 / 349.977 };
+  var B = BEZEL.w / 349.977;
+  var SCREEN = { x: 15.106 * B, y: 12.747 * B, w: 320.237 * B, h: 696.236 * B, r: 49.73 * B };
+  var CSS_PX = SCREEN.h / phone_default.viewport.h;
+  var INSET = (SCREEN.w - phone_default.viewport.w * CSS_PX) / 2;
+  var onPhone = (x, y) => ({ x: SCREEN.x + INSET + x * CSS_PX, y: SCREEN.y + y * CSS_PX });
+  var BOOK = onPhone(phone_default.book.x + phone_default.book.w / 2, phone_default.book.y + phone_default.book.h / 2);
+  var WHOLE = { x: BEZEL.w / 2, y: BEZEL.h / 2 };
+  var REST_ZOOM = 1.04;
+  var SHEET_FOCUS = { x: BEZEL.w / 2, y: (onPhone(0, phone_default.sheet.y).y + SCREEN.y + SCREEN.h) / 2 + 4 };
+  var SHEET_ZOOM = 2.25;
+  var BOOK_FOCUS = { x: BEZEL.w / 2, y: 800 };
+  var BOOK_ZOOM = 2.7;
+
+  // src/scenes/s03-location.runtime.ts
+  var FRAMES = 142;
+  var S = createScene("s03-location", 30);
+  var device = S.$("#s03-phone");
+  var selected = S.$("#s03-selected");
+  var sheet = S.$("#s03-sheet");
+  var patch = S.$("#s03-press-patch");
+  var button = S.$("#s03-press-btn");
+  var shade = S.$("#s03-press-shade");
+  var fill = S.$("#s03-fill");
+  var st = S.state({
+    arrive: 0,
+    fadeIn: 0,
+    rise: 0,
+    toSheet: 0,
+    toBook: 0,
+    creepRest: 0,
+    creepSheet: 0,
+    creepBook: 0,
+    press: 0,
+    fill: 0,
+    away: 0,
+    open: 0
+  });
+  S.tw(st, { arrive: [0, 1] }, 0, 18);
+  S.tw(st, { fadeIn: [0, 1] }, 0, 12, ease.linear);
+  S.tw(st, { rise: [0, 1] }, 8, 28, ease.drawer);
+  S.tw("#s03-backdrop", { opacity: [0, 1] }, 8, 24, ease.linear);
+  S.tw(st, { toSheet: [0, 1] }, 36, 58, ease.inOut);
+  S.tw(st, { toBook: [0, 1] }, 98, 114, ease.inOut);
+  S.tw(st, { creepRest: [0, 0.015] }, 18, 36, ease.linear);
+  S.tw(st, { creepSheet: [0, 0.03] }, 58, 98, ease.linear);
+  S.tw(st, { creepBook: [0, 0.02] }, 114, FRAMES, ease.linear);
+  S.keys(st, "press", [116, 119, 124], [0, 1, 0], ease.inOut);
+  S.tw(st, { fill: [0, 1] }, 121, 124, ease.linear);
+  S.tw(st, { away: [0, 1] }, 124, 130, ease.inOut);
+  S.tw(st, { open: [0, 1] }, 128, FRAMES - 2, ease.travel);
+  S.render(() => {
+    const { arrive, toSheet, toBook, rise, press, away, open } = st;
+    const creep = 1 + st.creepRest * (1 - toSheet) + st.creepSheet * (1 - toBook) + st.creepBook;
+    const zoom = zoomLerp(zoomLerp(REST_ZOOM, SHEET_ZOOM, toSheet), BOOK_ZOOM, toBook) * creep;
+    const focus = {
+      x: lerp(lerp(WHOLE.x, SHEET_FOCUS.x, toSheet), BOOK_FOCUS.x, toBook),
+      y: lerp(lerp(WHOLE.y, SHEET_FOCUS.y, toSheet), BOOK_FOCUS.y, toBook)
+    };
+    device.style.translate = `${960 - focus.x * zoom}px ${540 - focus.y * zoom + 64 * (1 - arrive)}px`;
+    device.style.scale = String(zoom);
+    device.style.opacity = String(st.fadeIn * (1 - away));
+    device.style.filter = `drop-shadow(0 12px 18px rgba(23, 41, 52, 0.14))${arrive < 1 || away > 0 ? ` blur(${(1 - arrive) * 6 + away * 3}px)` : ""}`;
+    selected.style.filter = rise > 0 ? `blur(${12.5 * rise}px)` : "";
+    sheet.style.top = `${phone_default.sheet.y + (1 - rise) * phone_default.sheet.h}px`;
+    patch.style.display = press > 0 ? "block" : "none";
+    button.style.display = press > 0 ? "block" : "none";
+    button.style.scale = String(1 - 0.03 * press);
+    shade.style.opacity = String(0.3 * press);
+    const on = {
+      x: 960 + (BOOK.x - focus.x) * zoom,
+      y: 540 + (BOOK.y - focus.y) * zoom,
+      w: phone_default.book.w * CSS_PX * zoom,
+      h: phone_default.book.h * CSS_PX * zoom
+    };
+    fill.style.display = st.fill > 0 ? "block" : "none";
+    fill.style.left = `${lerp(on.x - on.w / 2, 0, open)}px`;
+    fill.style.top = `${lerp(on.y - on.h / 2, 0, open)}px`;
+    fill.style.width = `${lerp(on.w, 1920, open)}px`;
+    fill.style.height = `${lerp(on.h, 1080, open)}px`;
+    fill.style.borderRadius = `${lerp(on.h / 2, 0, open)}px`;
+    fill.style.opacity = String(st.fill);
+  });
+  S.done(FRAMES);
+})();
+
+  </script>
+</template>

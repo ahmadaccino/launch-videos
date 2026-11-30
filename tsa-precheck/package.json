@@ -1,21 +1,31 @@
 {
-  "name": "tsa-precheck-launch",
+  "name": "tsa-precheck",
   "private": true,
+  "type": "module",
   "scripts": {
-    "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts PreCheck-Motion out/TSA-PreCheck-Motion.mp4 --codec=h264 --crf=16 --concurrency=4",
-    "capture": "bun scripts/capture-ui.mjs",
-    "typecheck": "tsc --noEmit"
+    "dev": "lv dev",
+    "build": "lv build",
+    "lint": "lv lint",
+    "check": "lv check",
+    "snapshot": "lv snapshot",
+    "render": "lv render",
+    "diff": "lv diff",
+    "typecheck": "tsc --noEmit",
+    "capture": "bun scripts/capture-ui.mjs"
+  },
+  "launch": {
+    "hyperframes": "0.10.2",
+    "fps": 30,
+    "out": "out/TSA-PreCheck-Motion.mp4",
+    "ref": "ref/remotion-master.mp4",
+    "build": "bun src/film.ts"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.547",
-    "@remotion/fonts": "4.0.547",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "remotion": "4.0.547"
+    "@launch/kit": "workspace:*",
+    "gsap": "3.15.1"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/bun": "1.4.5",
     "typescript": "5.9.3"
   }
 }

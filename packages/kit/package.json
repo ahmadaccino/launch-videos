@@ -1,0 +1,24 @@
+{
+  "name": "@launch/kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared motion kit for the launch films: eases, timeline helpers, motion pieces and the HyperFrames build.",
+  "exports": {
+    ".": "./src/runtime/index.ts",
+    "./build": "./src/build/index.ts"
+  },
+  "bin": {
+    "lv": "./src/cli.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "gsap": "3.15.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "5.9.3"
+  }
+}

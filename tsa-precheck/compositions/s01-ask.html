@@ -1,0 +1,498 @@
+<!-- Built from src/scenes/s01-ask.ts; edit the source, not this file. -->
+<template>
+  <style>
+    @font-face {
+      font-family: "Helvetica Now Text";
+      src: url("assets/fonts/helvetica-now-text-regular.woff2") format("woff2");
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: "Helvetica Now Text";
+      src: url("assets/fonts/helvetica-now-text-medium.woff2") format("woff2");
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: "Rhymes Display";
+      src: url("assets/fonts/rhymes-display.woff2") format("woff2");
+      font-weight: 400;
+    }
+    /* The product's map markers are set in the system's Helvetica Neue. */
+    @font-face {
+      font-family: "Helvetica Neue";
+      src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium");
+      font-weight: 500;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s01-bg {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+    }
+    #s01-hello {
+      position: absolute;
+      left: 0;
+      top: 293px;
+      width: 1920px;
+      text-align: center;
+      font-family: "Rhymes Display"; font-size: 270px; font-weight: 400; letter-spacing: -0.05em; line-height: 1; font-feature-settings: "liga" 1, "clig" 1; white-space: nowrap;
+    }
+    #s01-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 960px 430px;
+    }
+    #s01-mark {
+      position: absolute;
+    }
+    #s01-mark-ink {
+      position: absolute;
+      inset: 0;
+      -webkit-mask-image: url("assets/greeting-wordmark.svg");
+      mask-image: url("assets/greeting-wordmark.svg");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+    }
+    #s01-composer {
+      position: absolute;
+      left: 180px;
+      top: 326px;
+      width: 1560px;
+      height: 548px;
+    }
+    #s01-composer-img {
+      position: absolute;
+      display: block;
+      left: 0;
+      top: 0;
+      width: 1560px;
+      height: 548px;
+    }
+    .s01-cover {
+      position: absolute;
+      top: 123.1875px;
+      height: 108px;
+      background: #ffffff;
+    }
+    #s01-flood {
+      position: absolute;
+      left: 1544px;
+      top: 649.1875px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #002664;
+    }
+  </style>
+  <div id="root" data-composition-id="s01-ask" data-width="1920" data-height="1080">
+    <div id="s01-bg"></div>
+    <div id="s01-hello">Hello,</div>
+    <div id="s01-stage" data-layout-allow-overflow>
+      <div id="s01-mark"><div id="s01-mark-ink"></div></div>
+      <div id="s01-composer">
+        <img id="s01-composer-img" src="assets/composer.png" alt="" />
+        <div id="s01-cover-0" class="s01-cover" style="left:148px;width:45px"></div>
+      <div id="s01-cover-1" class="s01-cover" style="left:193px;width:37px"></div>
+      <div id="s01-cover-2" class="s01-cover" style="left:230px;width:46px"></div>
+      <div id="s01-cover-3" class="s01-cover" style="left:276px;width:15px"></div>
+      <div id="s01-cover-4" class="s01-cover" style="left:291px;width:37px"></div>
+      <div id="s01-cover-5" class="s01-cover" style="left:328px;width:36px"></div>
+      <div id="s01-cover-6" class="s01-cover" style="left:364px;width:16px"></div>
+      <div id="s01-cover-7" class="s01-cover" style="left:380px;width:14px"></div>
+      <div id="s01-cover-8" class="s01-cover" style="left:394px;width:16px"></div>
+      <div id="s01-cover-9" class="s01-cover" style="left:410px;width:34px"></div>
+      <div id="s01-cover-10" class="s01-cover" style="left:444px;width:37px"></div>
+      <div id="s01-cover-11" class="s01-cover" style="left:481px;width:36px"></div>
+      <div id="s01-cover-12" class="s01-cover" style="left:517px;width:15px"></div>
+      <div id="s01-cover-13" class="s01-cover" style="left:532px;width:32px"></div>
+      <div id="s01-cover-14" class="s01-cover" style="left:564px;width:16px"></div>
+      <div id="s01-cover-15" class="s01-cover" style="left:580px;width:21px"></div>
+      <div id="s01-cover-16" class="s01-cover" style="left:601px;width:35px"></div>
+      <div id="s01-cover-17" class="s01-cover" style="left:636px;width:22px"></div>
+      <div id="s01-cover-18" class="s01-cover" style="left:658px;width:15px"></div>
+      <div id="s01-cover-19" class="s01-cover" style="left:673px;width:39px"></div>
+      <div id="s01-cover-20" class="s01-cover" style="left:712px;width:40px"></div>
+      <div id="s01-cover-21" class="s01-cover" style="left:752px;width:44px"></div>
+      <div id="s01-cover-22" class="s01-cover" style="left:796px;width:15px"></div>
+      <div id="s01-cover-23" class="s01-cover" style="left:811px;width:40px"></div>
+      <div id="s01-cover-24" class="s01-cover" style="left:851px;width:21px"></div>
+      <div id="s01-cover-25" class="s01-cover" style="left:872px;width:35px"></div>
+      <div id="s01-cover-26" class="s01-cover" style="left:907px;width:45px"></div>
+      <div id="s01-cover-27" class="s01-cover" style="left:952px;width:36px"></div>
+      <div id="s01-cover-28" class="s01-cover" style="left:988px;width:36px"></div>
+      <div id="s01-cover-29" class="s01-cover" style="left:1024px;width:33px"></div>
+      <div id="s01-cover-30" class="s01-cover" style="left:1057px;width:34px"></div>
+      <div id="s01-cover-31" class="s01-cover" style="left:1091px;width:38px"></div>
+      </div>
+      <div id="s01-flood"></div>
+    </div>
+  </div>
+  <script>
+(() => {
+  // ../packages/kit/src/runtime/ease.ts
+  var bezier = (x1, y1, x2, y2) => {
+    if (x1 === y1 && x2 === y2) {
+      return (t) => t;
+    }
+    const SAMPLES = 11;
+    const STEP = 1 / (SAMPLES - 1);
+    const a = (p1, p2) => 1 - 3 * p2 + 3 * p1;
+    const b = (p1, p2) => 3 * p2 - 6 * p1;
+    const c = (p1) => 3 * p1;
+    const at = (t, p1, p2) => ((a(p1, p2) * t + b(p1, p2)) * t + c(p1)) * t;
+    const slope = (t, p1, p2) => 3 * a(p1, p2) * t * t + 2 * b(p1, p2) * t + c(p1);
+    const table = new Float32Array(SAMPLES);
+    for (let i = 0;i < SAMPLES; i++) {
+      table[i] = at(i * STEP, x1, x2);
+    }
+    const solve = (x) => {
+      let start = 0;
+      let i = 1;
+      for (;i !== SAMPLES - 1 && table[i] <= x; i++) {
+        start += STEP;
+      }
+      i--;
+      const guess = start + (x - table[i]) / (table[i + 1] - table[i]) * STEP;
+      const s = slope(guess, x1, x2);
+      if (s >= 0.001) {
+        let t = guess;
+        for (let n = 0;n < 4; n++) {
+          const d = slope(t, x1, x2);
+          if (d === 0) {
+            return t;
+          }
+          t -= (at(t, x1, x2) - x) / d;
+        }
+        return t;
+      }
+      if (s === 0) {
+        return guess;
+      }
+      let lo = start;
+      let hi = start + STEP;
+      let t = 0;
+      for (let n = 0;n < 10; n++) {
+        t = lo + (hi - lo) / 2;
+        const dx = at(t, x1, x2) - x;
+        if (Math.abs(dx) <= 0.0000001) {
+          break;
+        }
+        if (dx > 0) {
+          hi = t;
+        } else {
+          lo = t;
+        }
+      }
+      return t;
+    };
+    return (x) => x <= 0 ? 0 : x >= 1 ? 1 : at(solve(x), y1, y2);
+  };
+  var ease = {
+    out: bezier(0.16, 1, 0.3, 1),
+    soft: bezier(0.33, 1, 0.68, 1),
+    inOut: bezier(0.65, 0, 0.35, 1),
+    whip: bezier(0.83, 0, 0.17, 1),
+    in: bezier(0.5, 0, 0.9, 0.4),
+    travel: bezier(0.68, 0, 0.2, 1),
+    linear: (t) => t,
+    quadOut: (t) => 1 - (1 - t) * (1 - t),
+    quint: bezier(0.22, 1, 0.36, 1),
+    drawer: bezier(0.32, 0.72, 0, 1)
+  };
+  // ../packages/kit/src/runtime/math.ts
+  var lerp = (a, b, t) => a + (b - a) * t;
+  // ../packages/kit/src/runtime/scene.ts
+  var createScene = (id, fps = 30) => {
+    const tl = gsap.timeline({ paused: true });
+    const s = (frames) => frames / fps;
+    const seeded = new Set;
+    const renders = [];
+    let building = true;
+    const flush = () => {
+      if (!building) {
+        for (const render of renders) {
+          render();
+        }
+      }
+    };
+    const key = (target, prop) => `${typeof target === "string" ? target : objectId(target)}|${prop}`;
+    const seed = (target, from) => {
+      const fresh = {};
+      for (const prop of Object.keys(from)) {
+        if (!seeded.has(key(target, prop))) {
+          seeded.add(key(target, prop));
+          fresh[prop] = from[prop];
+        }
+      }
+      if (Object.keys(fresh).length) {
+        gsap.set(target, fresh);
+      }
+    };
+    const scene = {
+      id,
+      fps,
+      tl,
+      s,
+      $: (selector) => {
+        const el = document.querySelector(selector);
+        if (!el) {
+          throw new Error(`${id}: no element matches ${selector}`);
+        }
+        return el;
+      },
+      tw(target, props, from, to, easing = ease.out) {
+        const a = {};
+        const b = {};
+        for (const prop of Object.keys(props)) {
+          a[prop] = props[prop][0];
+          b[prop] = props[prop][1];
+        }
+        seed(target, a);
+        tl.fromTo(target, a, { ...b, duration: s(to - from), ease: easing, immediateRender: false }, s(from));
+        return scene;
+      },
+      keys(target, prop, frames, values, easing = ease.linear) {
+        for (let i = 0;i < frames.length - 1; i++) {
+          const e = typeof easing === "function" ? easing : easing[i];
+          scene.tw(target, { [prop]: [values[i], values[i + 1]] }, frames[i], frames[i + 1], e);
+        }
+        return scene;
+      },
+      init(target, vars) {
+        for (const prop of Object.keys(vars)) {
+          seeded.add(key(target, prop));
+        }
+        gsap.set(target, vars);
+        return scene;
+      },
+      at(frame, target, vars) {
+        tl.set(target, vars, s(frame));
+        return scene;
+      },
+      state(initial) {
+        const store = { ...initial };
+        const proxy = {};
+        for (const name of Object.keys(initial)) {
+          Object.defineProperty(proxy, name, {
+            enumerable: true,
+            get: () => store[name],
+            set: (value) => {
+              if (store[name] !== value) {
+                store[name] = value;
+                flush();
+              }
+            }
+          });
+        }
+        return proxy;
+      },
+      render(fn) {
+        renders.push(fn);
+        return scene;
+      },
+      done(frames) {
+        if (tl.duration() < s(frames)) {
+          tl.set({}, {}, s(frames));
+        }
+        building = false;
+        flush();
+        window.__timelines = window.__timelines || {};
+        window.__timelines[id] = tl;
+      }
+    };
+    return scene;
+  };
+  var ids = new WeakMap;
+  var nextId = 0;
+  var objectId = (target) => {
+    let n = ids.get(target);
+    if (n === undefined) {
+      n = ++nextId;
+      ids.set(target, n);
+    }
+    return `#${n}`;
+  };
+  // ../packages/kit/src/runtime/motion.ts
+  var typeOn = (S, els, o) => {
+    const { at, per, fade = 3, cover = false, easing = ease.quadOut } = o;
+    els.forEach((el, i) => S.tw(el, { opacity: cover ? [1, 0] : [0, 1] }, at + i * per, at + i * per + fade, easing));
+  };
+  // assets/composer.json
+  var composer_default = {
+    clip: {
+      x: 0,
+      y: 378,
+      width: 390,
+      height: 137
+    },
+    geo: {
+      outer: {
+        x: 16,
+        y: 394.796875,
+        w: 358,
+        h: 97
+      },
+      text: {
+        x: 21,
+        y: 8,
+        w: 316,
+        h: 40
+      },
+      button: {
+        x: 305,
+        y: 44,
+        w: 40,
+        h: 40
+      },
+      icon: {
+        x: 315,
+        y: 54,
+        w: 20,
+        h: 20
+      },
+      padding: "12px",
+      borderRadius: "32px"
+    },
+    q: "How do I apply for TSA PreCheck?"
+  };
+  // assets/v3/phone.json
+  var phone_default = {
+    viewport: {
+      w: 390,
+      h: 844
+    },
+    sheet: {
+      x: 0,
+      y: 448,
+      w: 390,
+      h: 396
+    },
+    book: {
+      x: 24,
+      y: 764,
+      w: 342,
+      h: 56
+    },
+    pin: {
+      x: 145.17852783203125,
+      y: 559.6117553710938,
+      w: 78.0625,
+      h: 36
+    }
+  };
+  // src/geometry.ts
+  var ZOOM = 4;
+  var { clip, geo } = composer_default;
+  var BOX = { x: (1920 - clip.width * ZOOM) / 2, y: 326, w: clip.width * ZOOM, h: clip.height * ZOOM };
+  var SEND = {
+    x: BOX.x + (geo.outer.x - clip.x + geo.button.x + geo.button.w / 2) * ZOOM,
+    y: BOX.y + (geo.outer.y - clip.y + geo.button.y + geo.button.h / 2) * ZOOM
+  };
+  var QUESTION_X = (geo.outer.x - clip.x + geo.text.x) * ZOOM;
+  var QUESTION_Y = (geo.outer.y - clip.y + geo.text.y + 6) * ZOOM;
+  var ADVANCES = [
+    0,
+    45,
+    82,
+    128,
+    143,
+    180,
+    216,
+    232,
+    246,
+    262,
+    296,
+    333,
+    369,
+    384,
+    416,
+    432,
+    453,
+    488,
+    510,
+    525,
+    564,
+    604,
+    648,
+    663,
+    703,
+    724,
+    759,
+    804,
+    840,
+    876,
+    909,
+    943,
+    981
+  ];
+  var SPLIT = 180 / 258.669;
+  var FIELD_ZOOM = 4;
+  var PILL_ZOOM = 2.5;
+  var FIELD = { w: 206 * FIELD_ZOOM, h: 56 * FIELD_ZOOM, r: 16 * FIELD_ZOOM };
+  var PILL = { w: 107 * PILL_ZOOM, h: 44 * PILL_ZOOM, r: 22 * PILL_ZOOM };
+  var HOURS = { w: 102.3125 * PILL_ZOOM, h: 44 * PILL_ZOOM, gap: 8 * PILL_ZOOM };
+  var REST = { x: 75 + PILL.w / 2, y: 64 + PILL.h / 2 };
+  var BEZEL = { w: 440, h: 440 * 721.461 / 349.977 };
+  var B = BEZEL.w / 349.977;
+  var SCREEN = { x: 15.106 * B, y: 12.747 * B, w: 320.237 * B, h: 696.236 * B, r: 49.73 * B };
+  var CSS_PX = SCREEN.h / phone_default.viewport.h;
+  var INSET = (SCREEN.w - phone_default.viewport.w * CSS_PX) / 2;
+  var onPhone = (x, y) => ({ x: SCREEN.x + INSET + x * CSS_PX, y: SCREEN.y + y * CSS_PX });
+  var BOOK = onPhone(phone_default.book.x + phone_default.book.w / 2, phone_default.book.y + phone_default.book.h / 2);
+  var WHOLE = { x: BEZEL.w / 2, y: BEZEL.h / 2 };
+  var SHEET_FOCUS = { x: BEZEL.w / 2, y: (onPhone(0, phone_default.sheet.y).y + SCREEN.y + SCREEN.h) / 2 + 4 };
+  var BOOK_FOCUS = { x: BEZEL.w / 2, y: 800 };
+
+  // src/scenes/s01-ask.runtime.ts
+  var S = createScene("s01-ask", 30);
+  var hello = S.$("#s01-hello");
+  var stage = S.$("#s01-stage");
+  var mark = S.$("#s01-mark");
+  var markInk = S.$("#s01-mark-ink");
+  var box = S.$("#s01-composer");
+  var FEATHER = 23;
+  var st = S.state({ appear: 0, lift: 0, suffix: 0, send: 0, creep: 1, dip: 1, enter: 0 });
+  S.tw(st, { appear: [0, 1] }, 5, 24, ease.quint);
+  S.tw(st, { lift: [0, 1] }, 44, 100, ease.travel);
+  S.tw(st, { suffix: [0, 1] }, 71, 91, ease.quadOut);
+  S.tw(st, { enter: [0, 1] }, 81, 99, ease.quint);
+  S.tw(st, { send: [0, 1] }, 131, 147, ease.travel);
+  S.tw(st, { creep: [1, 1.03] }, 99, 147, ease.linear);
+  S.keys(st, "dip", [131, 135, 141], [1, 0.985, 1], ease.inOut);
+  S.tw(hello, { opacity: [0, 1], y: [32, 0] }, 5, 24, ease.quint);
+  S.tw(hello, { opacity: [1, 0], y: [0, -20] }, 40, 54, ease.quint);
+  typeOn(S, ADVANCES.slice(0, -1).map((_, i) => `#s01-cover-${i}`), { at: 102, per: 16 / (composer_default.q.length - 1), cover: true });
+  S.init("#s01-flood", { xPercent: -50, yPercent: -50 });
+  S.tw("#s01-flood", { scale: [0, 1100] }, 141, 160, ease.travel);
+  S.render(() => {
+    const rise = 32 * (1 - st.appear);
+    const markW = lerp(1550, 290, st.lift);
+    const markH = markW * 48 / 258.669;
+    const markY = lerp(508, 228, st.lift) + rise - 30 * st.send;
+    const shown = lerp(SPLIT, 1, st.suffix);
+    const ink = `rgb(${Math.round(177 * (1 - st.lift))}, ${Math.round(4 * (1 - st.lift))}, ${Math.round(16 * (1 - st.lift))})`;
+    const edge = lerp(SPLIT * 100 - FEATHER, 100, st.suffix);
+    const reveal = `linear-gradient(to right, black ${SPLIT * 100}%, transparent ${SPLIT * 100}%), linear-gradient(to right, black ${edge}%, transparent ${edge + FEATHER}%)`;
+    const enter = markY + markH < BOX.y ? st.enter : 0;
+    hello.style.color = ink;
+    stage.style.scale = String(st.creep * st.dip);
+    mark.style.left = `${960 - markW * shown / 2}px`;
+    mark.style.top = `${markY}px`;
+    mark.style.width = `${markW}px`;
+    mark.style.height = `${markH}px`;
+    mark.style.opacity = String(st.appear * (1 - st.send));
+    mark.style.maskImage = reveal;
+    mark.style.webkitMaskImage = reveal;
+    markInk.style.background = ink;
+    box.style.opacity = String(enter);
+    box.style.translate = `0 ${16 * (1 - enter)}px`;
+    box.style.scale = String(0.98 + 0.02 * enter);
+  });
+  S.done(160);
+})();
+
+  </script>
+</template>

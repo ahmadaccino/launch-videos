@@ -3,7 +3,7 @@
 import {chromium} from '/Users/ahmad/Documents/america/node_modules/.bun/playwright@1.63.0/node_modules/playwright/index.mjs';
 import {writeFile} from 'node:fs/promises';
 
-const out = new URL('../public/v3/', import.meta.url).pathname;
+const out = new URL('../assets/v3/', import.meta.url).pathname;
 const base = 'http://127.0.0.1:12870/test/tsa/';
 // Dev-only overlays (Astro toolbar, react-grab) are not part of the product.
 const hideToolbar = 'astro-dev-toolbar,[data-react-grab]{display:none!important}';

@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Built from src/film.ts; edit the source, not this file. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>TSA PreCheck starts near you</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Helvetica Now Text";
+        src: url("assets/fonts/helvetica-now-text-regular.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Helvetica Now Text";
+        src: url("assets/fonts/helvetica-now-text-medium.woff2") format("woff2");
+        font-weight: 500;
+      }
+      @font-face {
+        font-family: "Rhymes Display";
+        src: url("assets/fonts/rhymes-display.woff2") format("woff2");
+        font-weight: 400;
+      }
+      /* The product's map markers are set in the system's Helvetica Neue. */
+      @font-face {
+        font-family: "Helvetica Neue";
+        src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium");
+        font-weight: 500;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="22.033333"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="s01-ask"
+        class="clip"
+        data-composition-id="s01-ask"
+        data-composition-src="compositions/s01-ask.html"
+        data-start="0"
+        data-duration="5.333333"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="s02-finder"
+        class="clip"
+        data-composition-id="s02-finder"
+        data-composition-src="compositions/s02-finder.html"
+        data-start="5.333333"
+        data-duration="7.133333"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="s03-location"
+        class="clip"
+        data-composition-id="s03-location"
+        data-composition-src="compositions/s03-location.html"
+        data-start="12.466667"
+        data-duration="4.733333"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+      <div
+        id="s04-signoff"
+        class="clip"
+        data-composition-id="s04-signoff"
+        data-composition-src="compositions/s04-signoff.html"
+        data-start="17.2"
+        data-duration="4.833333"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
