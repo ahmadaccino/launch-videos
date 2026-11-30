@@ -1,8 +1,14 @@
 # The reference films, taken apart
 
-Numbers are measured (`tools/cuts.py`, `refs/<name>/cuts.json`). Look at
-`refs/<name>/sheets/overview_*.jpg` beside each entry: one tile a second. "Leave" is what belongs
-to that film alone ([art-direction.md](art-direction.md), "Derive, do not copy").
+Each entry says what the film is, **how it moves**, what to learn and what to leave. Rhythm is
+measured (`tools/cuts.py`, `refs/<name>/cuts.json`). Motion comes from the films' own timelines:
+the TSA film's source, my frame measurements of the ElevenLabs reel and the America launch, and
+the frame-matched rebuilds of the other five (their tween values are measurements of the
+originals). Open `refs/<name>/sheets/overview_*.jpg` beside each entry: one tile a second.
+
+Times are seconds unless a frame count is given with its frame rate.
+
+## Rhythm
 
 | Film | Length | Hard cuts | Median shot | Shape |
 | --- | --- | --- | --- | --- |
@@ -15,110 +21,220 @@ to that film alone ([art-direction.md](art-direction.md), "Derive, do not copy")
 | Gemini TTS (`gemini-video`) | 92 s | 6 | 9.0 s (one shot runs 43.6 s) | Narrated demo |
 | ElevenLabs reel (`elevenlabs-reel`) | 158 s | 83 | 1.2 s | Montage |
 
+## Motion personality
+
+No two of these move alike. That is the point: the way a film moves is a choice made for its
+subject, as much as its colour.
+
+| Film | Things arrive by | Ease family | Blur | Camera | What carries a join |
+| --- | --- | --- | --- | --- | --- |
+| America launch | fading in place | slow in-out | none seen | one push, one pull-back | a match cut on send |
+| TSA PreCheck | resolving out of a blur, slightly small | long-tailed out; in-out for camera | on every entrance and exit | pushes, a whip, a creep under holds | an object becoming the next plate |
+| Firecrawl | sliding 20 to 110 px, crisp | sharp out (`0.19, 1, 0.22, 1`), expo | only on exits | locked; the type moves | accelerating exits upward; a full stop that becomes the plate |
+| Grok Bot | popping with a little overshoot | quad and cubic, soft back-out | none | locked until a late zoom | props rising from below; text parting |
+| Venmo | shapes sweeping, type landing from huge | measured curves, `power2.out` | none | pushes through shapes | the brand shape wiping the frame |
+| Synteq | snapping in, sliding | `power3.out`, `expo.out`; `expo.in` to leave | directional, on whips | rides, whips | whips, a colour flash, a panel wiping over |
+| Gemini TTS | blurring in | gentle `power1` to `power3` out | on nearly every join | long glides between punch-ins | blur-outs, zoom-throughs, colour floods |
+| ElevenLabs reel | resolving out of a blur | long-tailed out; a whip curve for lockups | entrances, exits, plate changes | pushes and constant drift | cuts on the beat; morphs inside a chapter |
+
 ## America launch: the house reference
 
-One phone on a near-white plate for the whole film. The camera pushes in on the composer while
-the question types, pulls back to the whole phone for the answer, and the application form
-arrives inside it. One hard cut in 13 seconds.
+One phone on a near-white plate for the whole film: the home screen, a question, the answer.
 
-- **Learn:** the camera is the edit. Typing is watched close; the result is watched wide.
+**How it moves**
+- Nothing moves for the first 0.9 s. Then one push in on the composer: 1.2 s, slow at both ends,
+  to about 2x. It is the only large move in the first third of the film.
+- The question types while the camera is close: 37 characters in 1.4 s, slow enough to follow.
+  The send button turns navy as soon as there is text. A 0.3 s hold, then send.
+- Send is a hard cut to a white screen, hidden inside the pull-back: the camera returns to the
+  whole phone in 0.6 s, half the time the push took.
+- From there the camera is locked. The question lands as a bubble, "Thinking..." sits for about a
+  second, and the answer builds in place block by block: text, then form rows a few tenths apart.
+- No overshoot and no decoration. Every element fades or settles into its final position.
+
+- **Learn:** close for the action, wide for the result. A push is slow, a pull-back is quick.
 - **Leave:** nothing here is a signature; it is the plainest statement of the house style.
 
 ## TSA PreCheck: the house film
 
-White, navy, paper, navy. Through-line: the ZIP code. "Hello, America" becomes the wordmark; the
-composer arrives and a question types on in 19 frames; send floods the frame navy; the ZIP field
-closes around its digits and is the map's location pill; the map opens from behind the pill; pins
-ripple out from the ZIP; the camera whips to one pin; the phone arrives already framed; the camera
-moves in until the location sheet fills the frame and holds 40 frames; the Make appointment button
-opens out into the sign-off, which holds a little over two seconds.
+White, navy, paper, navy. Through-line: the ZIP code. 661 frames at 30 fps in four scenes.
 
-- **Learn:** every join is caused by the last action (send, the pill, the press). Captured UI and
-  drawn UI are indistinguishable because the drawn pieces use measured sizes. Holds were added in
-  review because information left too soon.
+**How it moves**
+- **Arrivals** resolve out of a blur while growing the last few percent: scale 0.86 to 1 and
+  blur 14 px to 0 over 9 to 16 frames on a long-tailed out curve (`0.16, 1, 0.3, 1`). Headlines
+  also rise 24 to 32 px. Exits are the same reversed in 10 to 12 frames.
+- **Type:** a 32-character question in 19 frames, each character fading over 3. ZIP digits land
+  2.6 frames apart.
+- **Camera:** a creep of 2 to 3.5% under every hold, linear. A dip to 0.985 and back over 10
+  frames as something is sent. A push until the location sheet fills the frame: 22 frames,
+  in-out, to 2.25x, then a 40-frame hold. A whip across the map to the chosen pin: 34 frames.
+  Zoom is always interpolated as a ratio.
+- **One thing becomes the next:** the send button floods the frame (a 4 px dot scaled 1100x in
+  19 frames on `0.68, 0, 0.2, 1`); the ZIP field closes around its digits in 20 frames (focus
+  ring gone by halfway, label lifting off, Regular cross-fading to Medium, chevron arriving in the
+  second half) and is the map's pill; the map opens from behind the pill through a rounded
+  clip-path in 28 frames; the pressed button's label hides (3 frames), the phone falls away (6),
+  and the button opens to the frame (12).
+- **Stagger:** the price pins ripple out from the ZIP 1.5 frames apart, by distance. A press is
+  1, 0.92, 1 over 9 frames.
+- **Product motion keeps the product's curves:** the sheet rises on America's own drawer easing.
+
+- **Learn:** every join is caused by the last action. Holds were added in review because
+  information left too soon.
 - **Leave:** the field-to-pill morph on a map, the navy flood, "Hello, America".
 - **Source:** `tsa-precheck/src/scenes/*`, frame tables at the top of each scene.
 
 ## Firecrawl: claim and proof
 
-Black plate, tight white grotesk, orange numerals. Statement, proof, statement, proof, demo, call
-to action, mark: "Introducing Black Friday deals for [agent icons] agents" over a sliding row of
-product cards; "3M+ coupon codes tracked" beside a scrolling column of cards with one in focus;
-"Check 30,000+ stores in one call." set larger than the frame, arriving word by word; an agent
-chat whose answer table fills in; the frame floods orange for "Now in the Firecrawl plugin."; the
-mark on white with registration ticks.
+Black plate, tight white grotesk, orange numerals; statement, proof, statement, proof, demo,
+call to action, mark.
 
-- **Learn:** each claim is a number and is followed at once by the thing that proves it. The
-  accent colour is saved for the numbers until it takes the whole frame.
-- **Leave:** the orange inversion, the icon row inside the headline.
+**How it moves**
+- **Slides, not pops.** Across the film the animated properties are opacity, y and x; scale is
+  almost never used. Words arrive already sharp.
+- **Headlines** rise as a block (72 px in 0.7 s, expo out) while their words switch on one at a
+  time. In "Check 30,000+ stores in one call." each word slides in from the right, 20 to 28 px
+  over 0.3 to 0.6 s on `0.19, 1, 0.22, 1`, 0.15 to 0.2 s apart.
+- **Exits accelerate.** A headline leaves upward in 0.13 s as a whip, or 36 px over 0.5 s on
+  `power4.in`, straight into a clean cut. Arrivals decelerate hard; exits never ease out.
+- **The carousel** is one continuous driver: product cards projected on a vertical cylinder,
+  fading in radially (0.6 s), one card growing into the hero over 1.1 s (`power3.out`) while the
+  scroll decelerates.
+- **The chat** streams: the user's bubble fades and slides up, the response card rises, a shimmer
+  sweeps the tool rows (0.5 s), every line reveals behind a soft feathered edge, and the whole
+  thread scrolls 242 px in 1.3 s on `0.56, 0, 0.34, 1`.
+- **The full stop becomes the plate.** In "Now in the Firecrawl plugin." the period pops in as a
+  square, then grows exponentially until it is the next frame (0.3 s).
+- **The mark** draws itself: the flame's path morphs for 0.9 s while the wordmark unmasks behind
+  a feathered edge in 0.4 s and the lockup slides left to make room.
+
+- **Learn:** each claim is a number followed at once by its proof. Crisp slides with hard
+  deceleration read as confident and technical; the accent colour is saved until it takes the frame.
+- **Leave:** the orange inversion, the icon row inside the headline, the period takeover.
 
 ## Grok Bot and Allo: character and features
 
-Near-white plate, green accent, a mascot. The mascot appears, gets a headset, and captions build
-around it: "Give your [mascot] a phone", "Its own [number pill] number". Each feature is three or
-four words plus one real prop rising from below: a phone with the call banner, a message bubble,
-a quote card, a desktop window. It ends on dark green with the partner's mark, then "Connect Allo
-to [mascot] Grok Bot".
+Near-white plate, green accent, a mascot that every caption is built around.
 
-- **Learn:** a feature list becomes a film when one character receives each feature. Captions stay
-  under five words because the prop does the explaining.
+**How it moves**
+- **It is character animation.** The mascot pops from a dot, blinks, and turns its head in 2.5D
+  as the headphones wrap on (18 frames at 30 fps). Its motion is acting, not UI motion.
+- **Pops overshoot a little.** The partner's icon goes 186, 250, 210, 206 px: a 21% overshoot
+  that settles in about 25 frames (a soft back-out). Words pop on at measured frames, two to four
+  frames apart; letters of the partner's name stagger over 12 frames.
+- **Text makes room.** "Connect Allo to" and "Grok Bot" slide apart over 21 frames while the
+  mascot grows between them from a dot.
+- **The ease family is gentle:** out-quad, in-out-quad and out-cubic do nearly all of it. Nothing
+  snaps the way Firecrawl or Synteq do.
+- **The camera is locked** while captions and props work (props rise from below), then zooms into
+  a chat thread with the sidebar sliding away in 4 frames, and creeps 1.00 to 1.04 over the two
+  seconds of the end card.
+
+- **Learn:** a feature list becomes a film when one character receives each feature. Soft eases
+  and small overshoot make it friendly.
 - **Leave:** the mascot inside the sentence. Without a character of your own, this arc is a list.
 
 ## Venmo: burst
 
-Eleven seconds, one hard cut. White and brand blue. The brand's wedge shape wipes the frame;
-"splitting" and "$347" are set larger than the frame; the amount splits into four "$87.00" chips
-with faces; photographs float on a cloud plate under "skip the hassle"; a grid of pills ("fast",
-"simple", arrows, currency signs) scrolls over a photograph; four interface cards; faces trail
-into the wordmark.
+Eleven seconds, one hard cut, white and brand blue.
 
-- **Learn:** at this length there is no explaining, only one idea (splitting is easy) said five
-  ways. Scale is the device: a number bigger than the frame is the headline.
+**How it moves**
+- **Geometry does the editing.** The brand's wedge is animated as polygons with measured
+  vertices: a bowtie splits into a column, a flap folds over its waist, the column turns into a
+  bar, the bar into the blades of a star, and the camera pushes through until the blades are the
+  whole field. Scenes change because the shape changed.
+- **Type lands from enormous.** A word arrives zoomed far in and falls to its resting size on
+  `power2.out`, then the camera pushes back in. A number slams in, is tiled over in yellow and
+  spreads into four shares; the yellow then drains to white.
+- **Curves are measured, not chosen:** most moves replay per-frame samples of the original
+  (custom eases fitted through them).
+- **The cursor acts:** a share swells on hover; a click is a quick dip with a soft ring.
+- **Follow the leader:** a string of faces runs one path, each two frames behind the one in
+  front, fast down the diagonal and slower round the bend, while the wordmark comes up behind.
+- Pills slide in opposing rows; picture strips wipe over them; the camera pushes into the last
+  strip until it fills the frame; the badge swells from a dot, leans and snaps back.
+
+- **Learn:** at this length one idea is said five ways, and scale is the device. A brand shape
+  can be the transition.
 - **Leave:** the wedge wipes. The equivalent is a wipe made from your own mark's geometry.
 
 ## Synteq: problem and turn
 
-39 seconds, alternating grounds: white with a scatter of small coloured dots, a red wash at the
-turn, dark for the claims, white again. Small calm sentences: "Building is fun." "But deploying
-[icon] your code?" over a collage of dashboards; "Developers spend hours dealing with..." over
-photographs; the red wash; "With Synteq You Just Build."; source control, a code block, a
-terminal; a vertical picker wheel (Health, Runtime, Transit, Storage) with the centre row in the
-accent; "Thousands of languages" with the noun swapping; arrow-led lines on dark ("You need. GPUs,
-Storage and dedicated..."); "So you can spend less time Managing Infrastructure. More Building.";
-footage; the mark.
+39 seconds on alternating grounds: speckled paper, a red flash at the turn, dark for the claims.
 
-- **Learn:** a longer film needs a turn the viewer can see, and here it is a change of plate. The
-  type never grows; the grounds and the pace change instead.
-- **Leave:** the confetti dots and the red wash.
+**How it moves**
+- **Sharp both ways.** Arrivals use `power3.out` and `expo.out`; exits use `expo.in` and
+  `power2.in`. The type stays small throughout.
+- **Whips carry motion blur** along their direction (a horizontal or vertical blur that peaks
+  mid-move) into a collage, down a column of cards, between worlds.
+- **The pointer is an actor:** it circles the focused card while the camera rides down the list,
+  lands on a button and presses it, drags a stack of icons into a folder leaving a trail.
+- **Interfaces perform:** a panel slides up, a build script types itself, a terminal opens and
+  runs the command.
+- **A picker wheel** takes three snapped scroll steps, then its centre label flips through
+  options while a dark panel wipes in over it, carrying a ring of marks.
+- **A change of cadence:** for about six seconds of the dark claims the film updates on a 16 fps
+  grid, a stepped, stop-motion feel against the smooth 60 fps around it. One noun swaps in place
+  ("languages", "frameworks", "runtimes.").
+- **Small transformations with meaning:** a row of dots folds into a spinner; seven dots open
+  around the swimmer and blink out one by one before the wordmark lands.
+
+- **Learn:** a longer film needs a turn the viewer can see, and changes of ground and cadence
+  carry it while the type stays small.
+- **Leave:** the speckle, the red flash, the stepped section.
 
 ## Gemini TTS: narrated demo
 
-92 seconds, six cuts; one shot runs 43.6 seconds. Black with luminous blue, green and yellow
-glows. A dot-sphere orb speaks ("Wait! Did you hear the audio news from Google?"); giant type
-("We launched two new text-to-speech models"); a gradient waveform; then the real interface,
-operated by a large blue cursor: Create new voice, a modal on a vivid gradient, "Describe it"
-typed, Generate voice, three options with captions as each plays, Save voice, settings, the
-waveform with its transcript; and oversized staggered words ("you can also / create a voice /
-own").
+92 seconds, six cuts, black with luminous glows. Sound carries it.
 
-- **Learn:** a demo can run long when sound carries it: the voice explains, the waveform proves
-  the audio is real, and the camera never cuts away from the interface, it glides between
-  punch-ins. The cursor is big enough to be a character.
-- **Leave:** the orb and the glow palette. A silent house film cannot borrow this arc.
+**How it moves**
+- **Blur is the join.** Lines blur in over 8 to 12 frames (at 30 fps) and everything blurs and
+  fades out over 4 to 8 frames before a cut. Captions leave bottom-up.
+- **Captions are karaoke:** words go from grey to white as they are spoken. The waveform (about
+  forty rounded bars) and the dot sphere move with the audio.
+- **A big cursor performs every action:** it flies in from off-screen over half a second, lands,
+  the control changes on hover, and the click causes the next thing in the same frames (a modal
+  slides away, the ground floods green).
+- **Long glides.** A modal rises from below tilted in perspective and the camera pans down it
+  continuously; a group of controls drifts up for nearly four seconds. One shot runs 43.6 s.
+- **Zoom through a letter:** "own" scales slowly for most of a second, then the camera goes
+  through the "o" in about 20 frames with blur.
+- **Colour floods and glows:** a click fills the ground with green and flashes to white in 4 to
+  8 frames; aurora glows rise and fade over two seconds; a button widens under a rainbow sweep; a
+  progress pill becomes a dotted waveform.
+- **Depth of field:** unselected list rows are blurred; the selected one scales up in 12 frames.
+- Eases are mild (`power1.out` to `power3.out`). The final line blurs in and scales up slowly
+  for 1.7 s; the last card holds about 3.5 s.
+
+- **Learn:** a demo can run long when a voice explains it, the waveform proves the audio is real,
+  and the camera glides instead of cutting.
+- **Leave:** the orb and the glow palette. A silent film cannot borrow this arc.
 
 ## ElevenLabs reel: montage
 
-158 seconds, 83 cuts. A logo sting (the mark settles, its right bar travels and becomes the stem
-of the "L"); product chapters, each opened by a wordmark lockup whose bars whip aside to uncover
-the name; prompt cards that collapse into icon tiles and reopen as labelled chips; a photo collage
-that falls into the two bars of the mark; a dark music passage (a voice pill, a forked wire, track
-rows that flash and cool, a tempo card that pushes in until its surface is the frame, a key
-picker, a waveform); an agent passage told with one grey sphere; the closing wordmark held 7.5
-seconds.
+158 seconds, 83 cuts, many products, cut to music.
 
-- **Learn:** the vocabulary: blur-resolve entrances, staggers, one object becoming the next, a
-  drift under every hold, lockups as chapter cards. Half of its running time is footage and screen
-  recordings cut to music.
-- **Leave:** the bars, the gradient blob, the grain, the sphere. It is a brand reel, not a feature
-  launch: do not take its cutting rhythm into one.
+**How it moves**
+- **The logo sting** (2 s): the mark settles from 153% to 100% over 22 frames, its bars fly apart
+  in 5, the right bar becomes the stem of the "L" while letters appear behind the travelling bars
+  in 6 frames; it holds 24 frames and blurs out in 9.
+- **Lockups whip:** two bars start centred, wind up for 8 frames (11% of the distance), cover 58%
+  in the next 4, and settle for 14, uncovering the name; the product name wipes on pale and snaps
+  to ink.
+- **Prompt cards** pop in 3 to 4 frames apart (7-frame blur-resolve), type at 4.4 characters a
+  frame, drift as they settle, then collapse into icon tiles in 6 frames; the tiles fly to a row
+  in 5 frames and open into labelled chips over 9.
+- **A collage** drifts with parallax (near cards 30 to 40 px a frame, far ones 24), each card
+  resolving from a gradient into its photograph over 8 to 10 frames, then the board falls into
+  the two bars of the mark in 14 frames.
+- **Pushes:** 1.36x on an interface over 22 frames; a card that pushes in until its liquid
+  surface is the whole frame (23 frames) and later pulls back to a pill; a soft-edged circle
+  wipe over 16 frames.
+- **Drift everywhere:** a 3.5% creep on settled layouts; gradient plates that never stop moving.
+- **The end montage** cuts every 7 to 9 frames before the closing wordmark holds 7.5 s.
+
+- **Learn:** the vocabulary: blur-resolve entrances, staggers, one object becoming the next,
+  lockups as chapter cards.
+- **Leave:** the bars, the gradient blob, the grain, the sphere. It is a brand reel: do not take
+  its cutting rhythm into a feature launch.
 - **Source:** `elevenlabs-reel/src/scenes/*` (Remotion, legacy).

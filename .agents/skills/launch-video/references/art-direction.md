@@ -44,7 +44,13 @@ ways, fees on map pins, three generated voices to choose from.
 
 **They end on the mark, alone, held.** A clean plate, the lockup, one line at most.
 
-## Nine questions to answer before any frame
+**They do not move alike.** Firecrawl slides crisp type with hard deceleration and never scales
+it. Grok Bot pops with a little overshoot on soft curves. Gemini blurs everything in and out.
+Synteq snaps and whips with motion blur, and drops to 16 fps for a passage. TSA resolves things
+out of a blur and keeps the frame creeping. Each film picked one way of arriving, one ease family
+and one use of blur, and kept to it ([films.md](films.md), "Motion personality").
+
+## Ten questions to answer before any frame
 
 Write the answers down. Each one should be something the other films would answer differently.
 
@@ -62,7 +68,10 @@ Write the answers down. Each one should be something the other films would answe
 7. **What must be read, and for how long.** List each thing and its hold in frames. If it cannot be
    held long enough, it is not in the film.
 8. **The proof.** The real number or real result, and where it comes from.
-9. **The close.** What becomes the end plate, and what is the last line?
+9. **The motion.** How do things arrive (slide, pop, blur in, snap), on which ease family, and is
+   there blur? One answer for the whole film, chosen for the product's character: precise,
+   friendly, calm, exuberant.
+10. **The close.** What becomes the end plate, and what is the last line?
 
 ## Choosing
 

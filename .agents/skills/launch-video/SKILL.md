@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: Art-directs and builds product launch films to the standard of the launch-videos collection, in HyperFrames with the @launch/kit motion library, and writes the announcement post. Use when asked for a launch video, feature demo, product film, motion ad or announcement tweet; when handed reference videos to match or study; when choosing a film's structure, pacing, camera, type or transitions; or when reaching for a text reveal, morph, camera move, gradient or end card. Holds the review rules that set the house style, breakdowns of eight reference films, the decisions to make before any frame, the kit's pieces and blocks, and the checks that prove a film is right.
+description: Art-directs and builds product launch films to the standard of the launch-videos collection, in HyperFrames with the @launch/kit motion library, and writes the announcement post. Use when asked for a launch video, feature demo, product film, motion ad or announcement tweet; when handed reference videos to match or study; when choosing a film's structure, pacing, camera, type or transitions; or when reaching for a text reveal, morph, camera move, gradient or end card. Holds the review rules that set the house style, breakdowns of eight reference films including how each one moves, the decisions to make before any frame, the kit's pieces and blocks, and the checks that prove a film is right.
 ---
 
 # Launch video
@@ -25,7 +25,7 @@ not restate it. This skill owns what is ours: the standard, the references, the 
 | For | Read |
 | --- | --- |
 | What the films have in common, the decisions to make, and how not to copy | [references/art-direction.md](references/art-direction.md) |
-| Each reference film taken apart: structure, numbers, what to learn, what to leave | [references/films.md](references/films.md) |
+| Each reference film taken apart: structure, how it moves (eases, durations, staggers, camera, joins), what to learn, what to leave | [references/films.md](references/films.md) |
 | Timings measured from the films, and where the house differs from HyperFrames' defaults | [references/motion.md](references/motion.md) |
 | The kit: how a scene is written, every piece and block, when to add one | [references/kit.md](references/kit.md) |
 | The review notes that became rules | [references/feedback.md](references/feedback.md) |
@@ -66,7 +66,7 @@ partners, the references named. The film ends where the product hands off.
 (`python3 tools/ref.py init <name> <url>`, then its `sheets/`). Find the two or three films in
 [references/films.md](references/films.md) that solved a problem this film has, and say which problem.
 
-**3. Direction.** Answer the nine questions in [references/art-direction.md](references/art-direction.md)
+**3. Direction.** Answer the ten questions in [references/art-direction.md](references/art-direction.md)
 in writing. Then run its three tests against the plan. This is the step that keeps a new film from
 being a collage of old ones.
 
