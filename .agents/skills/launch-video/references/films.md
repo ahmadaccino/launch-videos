@@ -1,6 +1,8 @@
 # The reference films, taken apart
 
-Each entry says what the film is, **how it moves**, what to learn and what to leave. Rhythm is
+Each entry says what the film is, **how it moves**, what to learn and what to leave. "Leave"
+names a film's material, which stays with it; the mechanism underneath is yours to use
+([art-direction.md](art-direction.md), "Translate, do not copy"). Rhythm is
 measured (`tools/cuts.py`, `refs/<name>/cuts.json`). Motion comes from the films' own timelines:
 the TSA film's source, frame measurements of the ElevenLabs reel and the America launch, and
 the frame-matched rebuilds of the other five (their tween values are measurements of the
@@ -41,7 +43,7 @@ subject, as much as its colour.
 | Gemini TTS | blurring in | gentle `power1` to `power3` out | on nearly every join | long glides between punch-ins | blur-outs, zoom-throughs, colour floods |
 | ElevenLabs reel | resolving out of a blur | long-tailed out; a whip curve for lockups | entrances, exits, plate changes | pushes and constant drift | cuts on the beat; morphs inside a chapter |
 
-## America launch: the house reference
+## America launch: the America.gov reference
 
 One phone on a near-white plate for the whole film: the home screen, a question, the answer.
 
@@ -60,9 +62,9 @@ One phone on a near-white plate for the whole film: the home screen, a question,
 - **Surfaces:** one near-white plate and the phone's shadow. No gradient, no texture, no light.
 
 - **Learn:** close for the action, wide for the result. A push is slow, a pull-back is quick.
-- **Leave:** nothing here is a signature; it is the plainest statement of the house style.
+- **Leave:** its quiet, unless the film is for America.gov ([america.md](america.md)).
 
-## TSA PreCheck: the house film
+## TSA PreCheck: the America.gov film
 
 White, navy, paper, navy. Through-line: the ZIP code. 661 frames at 30 fps in four scenes.
 

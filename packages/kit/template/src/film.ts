@@ -1,18 +1,23 @@
 import path from 'node:path';
 import {buildFilm, defineFilm} from '@launch/kit/build';
-import {FPS, HEIGHT, WIDTH, color} from './brand';
-import {s01Open} from './scenes/s01-open';
-import {s02End} from './scenes/s02-end';
+import {heroA} from './scenes/hero-a';
+import {heroB} from './scenes/hero-b';
+import {heroC} from './scenes/hero-c';
+import {FPS, HEIGHT, WIDTH, worlds} from './world';
 
-/** Scenes in order. Each ends on the plate the next one starts on, so they meet on plain cuts. */
+/**
+ * To begin with, the film is three stills: the hero frame of each storyline in STORYLINES.md.
+ * `bun run snapshot -- --at 1,3,5` writes them. When one is picked, these are replaced by its
+ * scenes, in order; a scene hands over on the plate, or the object, that the next one starts with.
+ */
 export const film = defineFilm({
   id: '__NAME__',
   title: '__NAME__',
   width: WIDTH,
   height: HEIGHT,
   fps: FPS,
-  background: color.ground,
-  scenes: [s01Open, s02End],
+  background: worlds.a.ground,
+  scenes: [heroA, heroB, heroC],
 });
 
 await buildFilm(film, path.resolve(import.meta.dir, '..'));

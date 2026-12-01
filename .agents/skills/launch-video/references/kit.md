@@ -9,8 +9,10 @@ looks: nothing in it has a colour, a font or a shape until a film gives it one.
 ```
 <film>/
   package.json            scripts (the same in every film) and the "launch" settings
+  STORYLINES.md, SPEC.md  three worlds, then the picked one as numbers
   src/film.ts             size, frame rate, scenes in order
-  src/brand.ts            the product's tokens, fonts, icons
+  src/world.ts            the film's world: ground, ink, the one accent, the display face
+  src/product.ts          the product's own tokens, for drawing the product only
   src/geometry.ts         sizes measured off the product, shared by markup and timelines
   src/scenes/s01-x.ts          markup and styles, with a frame table in the header comment
   src/scenes/s01-x.runtime.ts  the timeline, in frames
@@ -18,6 +20,15 @@ looks: nothing in it has a colour, a font or a shape until a film gives it one.
   ref/                    what the film is matched against
   index.html, compositions/    built from src/ by `bun run build`: do not edit
 ```
+
+A new film (`bun packages/kit/src/cli.ts new <name>`) starts as three stills, `hero-a`, `hero-b`
+and `hero-c`: the hero frame of each storyline, with nothing moving. `bun run snapshot -- --at 1,3,5`
+writes them. They are replaced by the film's scenes once a storyline is picked. A still is a
+scene whose timeline is one line: `createScene('hero-a', 30).done(60)`.
+
+`world.ts` and `product.ts` are separate on purpose: the film's look is invented for the film,
+and the product's tokens only ever style the product. (`tsa-precheck` has one `brand.ts`, because
+an America.gov film's world is America.gov's own.)
 
 A scene's timeline (`tsa-precheck/src/scenes/s04-signoff.runtime.ts`):
 

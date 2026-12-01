@@ -26,6 +26,10 @@ A kind is free to use. The sentence it was used on is not: see "Derive, do not c
 | The name of a thing on screen | Give the word way to the thing | The object is clearer than its name |
 | The product's mark | Built from its own geometry, then held | It is the last thing read |
 
+Size is decided before motion. A line is either the size of the frame, so the type is the shot,
+or small inside a world that fills the frame. A medium line centred on an empty ground is a
+slide, however it arrives.
+
 One way of arriving for the whole film, and at most one more for emphasis. The films differ from
 each other here, and are consistent within themselves ([films.md](films.md), "Motion personality").
 
@@ -135,7 +139,7 @@ Exits are shorter than entrances, and a line never leaves before it has been rea
   edge of the first glyph and the baseline. Synteq's `Kit.at(el, inkLeft, baseline)`
   (`synteq-video/assets/js/kit.js`) does this with `measureText`.
 - **A landed line is still.** Blur is removed at the end of every kit entrance (`filter: none`), so
-  type lands crisp. After that the line does not move; on a house film only the frame creeps.
+  type lands crisp. After that the line does not move; on an America.gov film only the frame creeps.
 - **Letters are for names.** Sentences move by the word or the line. Per-letter motion on a
   sentence reads slowly and looks like a preset.
 - **One accent, used on meaning.** The number, the swapped word, the newest line. Never on a word

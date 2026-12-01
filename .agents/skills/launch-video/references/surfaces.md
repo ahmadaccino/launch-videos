@@ -22,9 +22,11 @@ The kit's surfaces carry no colour. Every helper takes the film's own, from the 
 | Gemini TTS | Black | None | Everything else: corner glows, bands of light over joins, floods on clicks, a hue wheel under the pointer, gradient strokes on the waveform | A click floods it |
 | ElevenLabs reel | Paper; one gradient plate per product | Film grain on every gradient plate | A blob, liquid, light leaks, streak plates, two discs | Every chapter |
 
-Three of the eight have no living ground at all (America, TSA, Firecrawl), and in three more it
-is one scene or a faint texture. A moving gradient is a brand statement (ElevenLabs, Gemini), not
-a default; America's grounds are flat.
+Three of the eight have a flat ground throughout (America, TSA, Firecrawl), and in every one of
+their frames something fills it: type the size of the frame, a map, a control at four times its
+size. A flat ground with small things in the middle of it is not a ground, it is an empty frame.
+The other five get their material from the subject: sound becomes light (Gemini), a creative
+tool becomes gradient and grain (ElevenLabs), a sky, a speckled paper, a dark emerald.
 
 ## Grounds
 
@@ -107,12 +109,15 @@ in the render, never in a still.
 
 ## Rules
 
-1. **Decide it in art direction.** One ground, one accent, one deliberate change of ground
-   ([art-direction.md](art-direction.md), question 5). If the product's brand is flat, the film is.
+1. **The ground comes from the film's world,** which comes from the subject, not from the
+   background colour of the product's page ([art-direction.md](art-direction.md), "The world").
+   Flat is a choice that then needs scale to carry the frame; alive is a choice that needs a
+   reason in the subject.
 2. **The ground is slower than anything on it.** Loops of 3 to 10 s, travel of 2 to 9% of the
    plate. A loop must not visibly repeat inside a shot.
 3. **Light has a cause.** A press floods, a voice moves the waveform, a join gets the band, work
-   in progress gets the shimmer. Light with no cause is decoration.
+   in progress gets the shimmer, a shot is a flash. Look for the causes the subject offers and
+   use them at the size of the frame: at least one colour or light event that fills it.
 4. **It stays deterministic.** Positions are functions of the frame (`seeded`, sines of the frame
    number). Never `Math.random()` or the clock.
 5. **Check the cost.** Blur the container once instead of each lobe where the look allows, and

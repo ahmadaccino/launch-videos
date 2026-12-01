@@ -1,78 +1,221 @@
 # Art direction
 
-What eight very different films have in common, the decisions that made each one itself, and how
-to make the next one without copying any of them. Evidence is in [films.md](films.md).
+How a film gets an idea, a world and a frame worth stopping on, before anything is built. The
+evidence is in [films.md](films.md) and on `assets/hero-wall.jpg` in the skill folder; the failure
+is on `assets/slide-wall.jpg`. `/hyperframes` `references/story.md`, `look.md` and `spec.md` are the
+general craft; this file is how we apply it and what our references add.
 
-## What they share
+## The bar
 
-**They are continuous.** Seven of the eight have 1 to 11 hard cuts in 11 to 92 seconds (median
-shot 1.9 to 9 s). A scene does not end; it turns into the next one: a field becomes a pill, a
-button becomes the plate, the camera goes through an object. Only the ElevenLabs brand reel cuts
-(83 cuts, median shot 1.2 s), because it is a montage of many products set to music. Decide which
-of the two you are making. A feature launch is almost never the montage.
+Look at the hero wall: twenty-four frames from eight films. What they have in common can be seen
+without knowing any of the products:
+
+- **One thing in the frame, and it is big.** A number, a word, a face, a control, a map. It fills
+  half the frame or more, and often the frame crops it ("$347", "We la", "Check 30,000+").
+- **Type is a picture.** A few words at the size of the frame, or a small line with a whole
+  world around it. Never a paragraph, never a label on a box.
+- **Colour takes a position.** An orange plate, a rainbow, a blue wedge, a red flash, a dark
+  emerald. Even the calm frames (the map, the white sheet) fill the frame with one material.
+- **The product is a prop.** A call banner, a modal, a composer, a card: lifted out, two to four
+  times its real size, sitting in the film's world. Never a whole page at its own scale.
+- **There is material.** Photographs, a speckled paper, blurred light, grain, a tilted window,
+  depth. Nothing is a flat grey rectangle.
+- **No frame needs a caption to explain it.**
+
+Now the slide wall. Top row: a heading and a paragraph beside a device, numbered, four times.
+Below: the product's own dark page as the whole world, the machine drawn as boxes with names in
+them, a tag riding a line, a number over a progress bar, a title slide for an end card. Every
+element in it is real and correctly sourced. None of it is a picture of anything.
+
+## What the eight share
+
+**A new picture every one to four seconds.** Counted from one-tile-a-second sheets:
+
+| Film | Length | Set-ups | A new one every |
+| --- | --- | --- | --- |
+| Venmo | 11 s | about 10 | 1.1 s |
+| Grok Bot | 20 s | about 10 | 2 s |
+| Synteq | 39 s | about 20 | 2 s |
+| Firecrawl | 19 s | 6 | 3.2 s |
+| TSA PreCheck | 22 s | 6 | 3.7 s |
+| America launch | 13 s | 3 | 4.3 s |
+| The diagram film on the slide wall | 34 s | 5 | 6.8 s, with two stretches of 7 and 8 s on one set-up |
+
+A set-up is a ground, a subject and a scale. Pushing in on the same boxes is not a new one.
+
+**They are continuous.** Seven of the eight have 1 to 11 hard cuts in 11 to 92 seconds. A scene
+does not end; it turns into the next: a field becomes a pill, a full stop becomes the plate, the
+camera goes through a letter. Only the ElevenLabs brand reel cuts (83 cuts), because it is a
+montage of many products set to music. A feature launch is almost never the montage.
 
 **One thing runs through the whole film.** TSA: the ZIP code, which is typed, becomes the pill,
-and sits on the map. Grok Bot: the mascot, which every caption is built around. Firecrawl: a
-number in each headline. Venmo: the brand's own wedge shape. Gemini: the voice orb and its
-waveform. A film with no through-line is a list of scenes.
+and sits on the map. Grok Bot: the mascot. Firecrawl: a number in each headline. Venmo: the
+brand's wedge. Gemini: the voice, as a sphere and a waveform.
 
 **Type is an actor, and it shares the stage with objects.** A word in a sentence is replaced by
 the thing it names: Firecrawl puts the agents' icons inside "for ... agents", Grok Bot puts the
-mascot inside "Give your ... a phone" and a number pill inside "Its own ... number", Synteq puts an
-icon inside "But deploying ... your code?", ElevenLabs crowds thumbnails between the words of
-"Make more with less". Type is either small and calm (Synteq's sentences are about 3% of the frame
-height) or larger than the frame (Firecrawl's "Check 30,000+", Venmo's "$347"). Nothing in between
-reads as a decision.
+mascot inside "Give your ... a phone", Synteq puts an icon inside "But deploying ... your code?".
 
-**One plate, one accent, and one deliberate change of plate.** Firecrawl is black with orange
-numerals until the frame floods orange, then ends on white. Grok Bot is near-white with green
-until it ends on dark green. Synteq is white, washes red at the turn, goes dark for its claims and
-comes back white. TSA goes white, navy, paper, navy. The change of plate is a story beat: it marks
-the turn, the claim or the close. It is never decoration.
-
-**The product appears as a prop, not a screen.** One real component lifted out of the interface
-and shown two to four times its size on the film's own plate: a composer, a pill, a card, a call
-banner, a chat bubble, a modal. A whole screen appears only inside a device, briefly, to say where
-the prop lives.
+**The world belongs to the film.** Firecrawl's is a black stage, one orange and type the size of
+the frame; it is not Firecrawl's dashboard. Gemini's is light on black; it is not AI Studio's
+grey. Synteq's is paper, photographs of developers and a red flash. Some films keep one ground and
+change it once at the turn (Firecrawl, TSA, Grok Bot); some visit a dozen (Synteq, Venmo,
+Gemini). None of them takes its ground from the product's stylesheet.
 
 **The camera tells you what matters.** It moves in on what must be read, holds while it is read,
-and moves on to where the next action happens. The cursor or a press is the cause of the next
-shot.
+and moves on to where the next action happens. A press or a cursor causes the next shot.
 
 **Proof is a number or a real result.** "3M+ coupon codes", "30,000+ stores", "$347" split four
 ways, fees on map pins, three generated voices to choose from.
 
-**They end on the mark, alone, held.** A clean plate, the lockup, one line at most.
+**They end on the mark, built, then held.** The flame draws itself, the bars become letters, the
+faces run through the wordmark, a pressed button opens into the plate the mark lands on.
 
-**They do not move alike.** Firecrawl slides crisp type with hard deceleration and never scales
-it. Grok Bot pops with a little overshoot on soft curves. Gemini blurs everything in and out.
-Synteq snaps and whips with motion blur, and drops to 16 fps for a passage. TSA resolves things
-out of a blur and keeps the frame creeping. Each film picked one way of arriving, one ease family
-and one use of blur, and kept to it ([films.md](films.md), "Motion personality").
+**They do not move alike.** Each film picked one way of arriving, one ease family and one use of
+blur, and kept to it ([films.md](films.md), "Motion personality").
 
-## Ten questions to answer before any frame
+## Inventing the film
 
-Write the answers down. Each one should be something the other films would answer differently.
+Five things are invented for every film. They are written into each of the three storylines
+before anything is built, and none of them comes from the product's interface.
 
-1. **The sentence.** What does the film say, in one line a person would repeat?
-2. **The through-line.** Which single object or value is on screen, in some form, from start to end?
-   It must be the product's own: a real control, a real number, the mark's own geometry.
+### 1. The world: from the subject, not the stylesheet
+
+The subject is the thing itself and the life around it, not its settings page. Ask:
+
+- What is it **made of**? Pixels, paper, sound, money, a map, a voice, a terminal, a road.
+- What **era and culture** does it come from? A 1993 DOS game, a government form, a group chat.
+- **Where** is it used, and what is in that place? A desk, an airport, a phone in a hand.
+- How does it **move by itself**? How it opens, loads, sends, fails, finishes.
+- What would it be as a **physical object**?
+
+The answers are the film's medium, and a look is the rules of one medium, not a palette
+(`/hyperframes` `references/spec.md`, "A look built from a medium"): its ground, its ink, what
+its accent may touch, how things arrive in it. Motion comes from the same place: paper is cut
+and lifted, light blooms, pixels step, a terminal prints.
+
+| Film | Its world is made of | The product appears as |
+| --- | --- | --- |
+| Firecrawl | A black stage, one orange, type the size of the frame, products as objects on a shelf | One chat thread, large, streaming a real answer |
+| Grok Bot | A mascot on near-white, green props that rise to meet it | A call banner on a phone; a chat window the camera enters |
+| Venmo | The mark's own wedge, brand blue, a sky | Pills and cards at the size of the frame |
+| Synteq | Speckled paper, photographs of developers, a red flash, a dark panel | A panel, an editor, a terminal, each for two seconds |
+| Gemini | Light and sound on black: glows, a dot sphere, a waveform | Modals tilted in space on a gradient, with a cursor four times life size |
+| ElevenLabs | Gradients with film grain, product photography | Prompt cards, pickers and nodes floating in it |
+| TSA PreCheck | America.gov's own paper, navy and serif | A composer, a ZIP field, a map, a sheet, each filling the frame |
+
+The product's tokens style the product. When a film takes them as its whole look, the result is
+the product's page with a camera on it. America.gov films look like America.gov because that
+brand is a designed world; a demo page's default dark theme is not one.
+
+### 2. The device: a picture, not a diagram
+
+Whatever the film has to explain, a slide explains it with a layout and a film shows it happen.
+
+| The film has to say | A slide does this | A film does this |
+| --- | --- | --- |
+| How something travels through a system | Boxes with names, a tag on an arrow | The camera goes through it as a place. Each layer fills the frame in its own real material: the byte, the log, the output |
+| A list of features | Bullets, three cards | One character or object that each feature happens to (Grok Bot); one slot whose word changes (Synteq) |
+| A number | A stat card | The number as an object the size of the frame, in the accent, earned by the shot before (Firecrawl "30,000+", Venmo "$347") |
+| A sequence of steps | "01 / 02 / 03" | One value carried through: typed, then a pill, then on the map (TSA) |
+| Where a control lives | A screenshot with a callout | The control lifted out at four times its size on the film's ground; the page left behind |
+| The problem | Two columns, before and after | The pain as a pile-up (Synteq's wall of consoles), then one calm line |
+| That it is fast or easy | "In seconds" | The real interaction, uncut, at its real speed |
+| That it is real | A caption saying so | The product's own output arriving: fees on pins, a streamed answer, frames of the game |
+| Who it is for | A persona | Their faces, with the line across them (Synteq) |
+| The brand | A logo slide | The mark built from the film's material: a flame that draws itself, bars that become letters |
+
+When a shot is described as "a box labelled X", it is the left-hand column. Find its row and take
+the right-hand side, in this subject's material.
+
+### 3. The hero frame
+
+The one frame a viewer would screenshot. It is written first, as one sentence, then built as a
+still before any motion. A hero frame:
+
+- says the film's sentence with no caption;
+- has one subject filling half the frame or more;
+- shows the world whole: its ground, its accent, its type;
+- has the product or the proof in it;
+- could be the thumbnail.
+
+It usually lands 60 to 80% of the way in, as the payoff. Everything before it is how the film
+gets there.
+
+### 4. The lines
+
+Three to seven authored lines, six words or fewer each, one on screen at a time. Read alone, in
+order, they are the pitch: "Introducing Black Friday deals for agents", "3M+ coupon codes
+tracked", "Check 30,000+ stores in one call.", "Now in the Firecrawl plugin." They are set as
+type that acts ([type.md](type.md)). The product's own words stay inside the product.
+
+A film with no line of its own until the end card has nothing to say. A film whose lines sit
+beside screenshots and explain them is a presentation. The lines are neither: each one is a shot.
+
+### 5. The film's own move
+
+One transformation, made of the subject's material, that happens more than once and that no
+other film has. Find it in how the subject moves by itself: a field closing around its value
+(TSA), a full stop growing into the plate (Firecrawl), the wedge wiping the frame (Venmo), a band
+of light over each join (Gemini). A game has its own screen wipe; a terminal has its cursor; a
+map has its pan; a camera has its shutter.
+
+### Two films by the same method
+
+**Loud: DOOM on a Durable Object.** The brief: the real Linux build of DOOM runs inside a Linux
+kernel compiled to WebAssembly, inside a Cloudflare Durable Object, and the browser only sends
+keys and draws frames. The audience is developers in a feed; the feeling wanted is "no way, that
+is the real thing". The story that was built was right: the game plays, one click is followed
+into the machine, one frame is followed back out. The first build is the lower half of the slide
+wall. The same story, with the five things invented (a direction; this version is not built):
+
+| | As built | Directed |
+| --- | --- | --- |
+| World | The player page's dark theme: `#111111`, small Inter labels, 2 px borders | The game's own screen: a 320 x 200 grid, its palette, the red of its status bar as the accent, type on that grid. The web page appears once, small, and is left behind |
+| The click goes in | A tag `"f"` riding a line labelled "WebSocket" | The whole message, at the size of the frame: one letter, `"f"`. Line: "One letter goes in." |
+| The machine | Three boxes, one inside the other, each with its name and two captions | Three full frames of what each layer really runs or prints: the Durable Object's `evdev.key(29, true)`, the guest's `Linux 7.3.4+ aarch64`, the game's `DOOM_AARCH64_READY 320x200`. The camera falls through them |
+| The shot | The pistol fires in a screen inside the innermost box | The muzzle flash is the frame: the one full-frame colour event |
+| The frame comes back | "192,000 bytes", a bar, "26,493 bytes" | The picture breaks into its 64,000 pixels, packs down to a seventh, and the number lands at frame size: 26,493. Line: "26,493 bytes come back." |
+| Hero frame | None | The game filling the frame, with the claim across it in the game's own red: "This is not a port." |
+| Its move | Plain cuts | The game's screen melt, at every change of world, not only the last |
+| Lines | None until the end card | "One letter goes in." "This is not a port." "It is Linux." "26,493 bytes come back." "DOOM on a Durable Object." |
+
+Every fact in the right-hand column is in the left: the film is no less true. What changed is
+that it has a world, a voice and frames that are pictures.
+
+**Calm: TSA PreCheck on America.gov.** Same method, opposite register, because the subject is a
+government service and the feeling wanted is trust. World: America.gov's paper, navy and serif,
+with nothing added. Device: one value carried through, a ZIP code that is typed, closes into a
+pill, and sits on the map. Hero frame: the map with real enrollment fees on its pins, filling
+the frame. Lines: "Book with the provider.", "Ask about TSA PreCheck." Its move: a control
+closing around its value and becoming the next thing. It is quiet, and it is on the hero wall.
+
+Calm is a decision made from the subject. It is never what is left when nothing was decided.
+
+## Ten questions
+
+Answered in writing for the picked storyline, after its hero frame exists. They test the film;
+each answer should be one the other films would give differently.
+
+1. **The sentence and the hero frame.** What does the film say, in one line a person would
+   repeat, and which frame says it without the line?
+2. **The through-line.** Which single object or value is on screen, in some form, from start to
+   end? It is the product's own: a real control, a real number, the mark's geometry.
 3. **The arc.** Journey (ask, find, act), claim and proof, problem and turn, character and
    features, narrated demo, burst, or montage? Why that one for this product?
-4. **Continuous or cut.** If cut, what sets the rhythm (music, a list)? If continuous, what is each
-   join: which object carries the viewer across it?
-5. **Plates and accent.** Which one or two grounds, which one accent, and at which beat does the
-   plate change? They come from the brand's tokens. Is the ground flat or alive (a glow, a
-   gradient, grain), and if there is light, what causes it? ([surfaces.md](surfaces.md))
-6. **The voice of the type.** Small and calm, or bigger than the frame? Which word gives way to an
-   object? How does a line arrive, and is anything typed, spoken or swapped? ([type.md](type.md))
-7. **What must be read, and for how long.** List each thing and its hold in frames. If it cannot be
+4. **Continuous or cut.** If cut, what sets the rhythm? If continuous, what is each join: which
+   object carries the viewer across it?
+5. **The world.** What is it made of, and where did that come from in the subject? Which grounds,
+   which one accent, and where is the accent the whole frame? Is the ground flat or alive, and
+   what causes any light? ([surfaces.md](surfaces.md))
+6. **The voice.** The lines, in order. Is the type the size of the frame or small in a big world?
+   Which word gives way to an object, and how does a line arrive? ([type.md](type.md))
+7. **What must be read, and for how long.** Each thing and its hold in frames. If it cannot be
    held long enough, it is not in the film.
-8. **The proof.** The real number or real result, and where it comes from.
-9. **The motion.** How do things arrive (slide, pop, blur in, snap), on which ease family, and is
-   there blur? One answer for the whole film, chosen for the product's character: precise,
-   friendly, calm, exuberant.
-10. **The close.** What becomes the end plate, and what is the last line?
+8. **The proof.** The real number or real result, and its source.
+9. **The motion.** How things arrive (slide, pop, blur in, snap, step), on which ease family,
+   with or without blur, and the film's own move. Chosen for the subject's character.
+10. **The close.** What becomes the end plate, how the mark is built, and the last line.
 
 ## Choosing
 
@@ -87,47 +230,55 @@ Write the answers down. Each one should be something the other films would answe
 | | Takeover (a shape or colour becomes the plate) | The story turns; the action caused it | More than twice in a film |
 | | Blur swap on one stage | The ground stays and the subject changes | The ground also changes |
 | | Hard cut | Inside a scene (a punch-in), or a montage | Between worlds in a continuous film |
+| Ground | Flat, one colour | Type or one prop fills the frame on it | Small things sit in the middle of it |
+| | Alive (light, gradient, grain) | The subject is sound, light, atmosphere, a brand that has it | It is there to fill an empty frame |
+| | Photographs or footage | The subject is people or a place | The picture is stock and says nothing |
 | Type | Word by word | A sentence that is spoken or read as it lands | A label or a name |
-| | Whole line resolving from blur | A headline that states | Long lines |
+| | Whole line resolving | A headline that states | Long lines |
 | | Oversized, cropped by the frame | A number or a single word that is the claim | Anything with more than four words |
-| Product | Prop on the plate | Showing one action | Showing where something lives |
+| Product | Prop on the film's ground | Showing one action | Showing where something lives |
 | | Device | A phone product, or handing off between apps | Desktop interfaces: use the window's own pane |
 | Length | 10 to 15 s | One idea | A journey with more than three steps |
 | | 18 to 25 s | A journey: ask, find, act, close | |
 | | 35 s and up | A narrative with a turn, or a narrated demo | A feed post |
 
-## Derive, do not copy
+## Translate, do not copy
 
-A reference is evidence that a problem can be solved, not a kit of parts. The failure to avoid is
-a film assembled from other films' signatures: the ElevenLabs bars, the TSA pill, the Grok Bot
-mascot sentence and the Firecrawl number card, one after another, about a product none of them
-were made for.
+Every reference has a **mechanism** and a **material**. The mechanism is how the thing works: a
+pressed control floods the frame; a word gives way to the object it names; a number is set at
+the size of the frame; one character receives each feature. The material is what it is made of:
+navy from a send button, a green mascot, an orange numeral.
 
-**Take the reason, leave the surface.** For every reference you lean on, write one line in this
-form: "From *film* I take *the reason* (a field that turns into its own result keeps the viewer's
-eye on one value); I do not take *its surface* (a rounded white pill on a map)." If you cannot name
-the reason, you are copying.
+Mechanisms are the vocabulary, and a film that uses none of them is not being original, it is
+being empty: [type.md](type.md), [surfaces.md](surfaces.md) and [motion.md](motion.md) list every
+one, with numbers. Use them freely and say what each becomes here, in one line each:
 
-**Signatures stay where they are.** These belong to one film each and are never reused:
-the ElevenLabs bar that becomes a letter, its gradient blob and film grain; the ZIP field closing
-into a map pill; the navy flood from the send button; the Grok Bot mascot inside a sentence;
-Firecrawl's orange inversion; Venmo's wedge wipes; Gemini's dot orb. The *kind* of move is free
-to use: a mark built from its own geometry, a control that becomes its result, a plate that
-changes at the turn.
+> From *Firecrawl*, a number at the size of the frame in the accent. Here it is 26,493, in the
+> red of the game's status bar, after the frame has packed down.
 
-**Everything on screen comes from this product.** Its component, its number, its mark, its
-tokens, its easing curves. A move from the kit carries no look of its own for this reason: it has
-no colour, font or shape until the film gives it the product's.
+A list of what was *not* taken from a reference ("not the flood, not the glow") is the sign of a
+film that took nothing.
 
-**Three tests, run on the plan before building and on the sheet after:**
-
-1. *The swap test.* Put another product's name on the film. If it still works, it is a template.
-   Something specific to this product has to break.
-2. *The source test.* Point at any element and name where in the product it comes from. An element
-   with no source is invented; remove it or capture the real one.
-3. *The collage test.* Count scenes whose structure matches a scene in a reference. More than one
-   from the same reference, or more than two in total, means the film is assembled, not designed.
-   Go back to question 2.
+What stays behind is material. These belong to one film each: the ElevenLabs bars, its orange
+blob and its grain; the ZIP field closing into a map pill, and the navy flood; the Grok Bot
+mascot; Firecrawl's orange; Venmo's wedge; Gemini's dot sphere; Synteq's speckle and red flash.
 
 **Vary on purpose.** If the last film opened on typing, held on a phone and ended on a navy
 plate, the next one needs a reason to do any of those again.
+
+## The tests
+
+Run on the three storylines before building, and on the sheet after.
+
+1. **The hero test.** Put the hero still next to the hero wall. Would it be picked for it? Would
+   anyone screenshot it? If it would sit on the slide wall, the storyline is rewritten.
+2. **The slide test.** Describe every planned shot as a stranger would, naming what is in it.
+   "A box labelled X", "a heading beside a screenshot", "a tag on a line", "a number with a bar":
+   each goes back to the device table.
+3. **The swap test.** Put another product's name on the film. Something specific to this subject
+   has to break: its world, its move, its hero frame, not only its labels.
+4. **The truth test.** List every product screen, number and claim with its source. Anything
+   without one is removed or captured. This list covers the product only: the world, the device
+   and the wording of the lines are the film's, and need no source.
+5. **The collage test.** Count scenes built like a scene in a reference. More than one from the
+   same film, or more than two in all, and the film is assembled, not designed.

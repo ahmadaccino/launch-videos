@@ -1,8 +1,25 @@
-# Review feedback that set the house style
+# Review feedback that became rules
 
-From the TSA PreCheck provider-finder film (15 review rounds, 27 s presentation -> 22 s film).
 Quotes are the reviewer's, spelling tidied. Each note is a rule now; do not relearn it.
-The full session, round by round, is in `tsa-precheck/launch-video-transcript.md`.
+
+## The note that came twice
+
+The same note arrived on two films, a different way each time. Both films were true to the
+product and passed every check. `assets/slide-wall.jpg` shows them.
+
+| Film | Note | What was wrong | Rule |
+| --- | --- | --- | --- |
+| TSA PreCheck, first cut | "thats not at all close to the example i gave u ... u made a glorified presentation" | Numbered steps, a heading and a caption beside a device, the same layout four times. | The film follows the interaction; nothing is explained beside a screenshot. |
+| DOOM on a Durable Object, first build | "the result is really unimaginative. its like a glorified powerpoint. it doesnt have the cool effects, art direction" | The film took its whole look from the demo page's stylesheet (a `#111111` ground, small labels), drew the machine as boxes with captions, had no line of its own before the end card, and spent 12 of its 34 seconds on one diagram. It had followed every rule then in this skill: "the look is the product's own", "everything on screen comes from the product", "silent", and a test that asked for a source for every element. | Two jobs: invent the film, keep the product true. The world, the device, the hero frame, the lines and the film's own move are made for the film from its subject; only the product's screens, numbers and claims need a source. Three worlds, then three hero frames as stills, before anything moves. A film test after `check`. |
+
+What the second note changed in this skill: restraint had been written down as if it were the
+standard, because the first film reviewed was for a government service. It is one register
+([america.md](america.md)). The standard is the hero wall.
+
+## From the TSA PreCheck film
+
+15 review rounds, a 27 s presentation to a 22 s film. The full session, round by round, is in
+`tsa-precheck/launch-video-transcript.md`.
 
 ## Genre
 

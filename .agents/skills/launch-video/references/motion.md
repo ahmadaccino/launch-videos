@@ -2,7 +2,7 @@
 
 Read `/hyperframes` `references/motion.md` first: it is the general craft (ease by role, exits
 shorter than entrances, overlap, title entrances, transitions with a cause, how to inspect a move).
-This file adds what our references measured, how the kit names it, and where the house differs.
+This file adds what our references measured and how the kit names it.
 Text has its own catalogue in [type.md](type.md); grounds, gradients and light in
 [surfaces.md](surfaces.md).
 
@@ -71,19 +71,12 @@ interpolated as a ratio (`zoomLerp`, `camera`), or a push speeds up as it closes
 - The end card: at least 67 f. Firecrawl holds its mark 2.3 s, ElevenLabs 7.5 s.
 - A hold that feels long in the timeline is usually right in the film. Count it in pulled frames.
 
-## Where the house differs from HyperFrames' defaults
+## America.gov films
 
-HyperFrames lists some habits as "defaults that look generated". Three of them appear in the house
-film on purpose. Each is a decision a reviewer made, not a licence:
-
-| HyperFrames default | House | Why, and the limit |
-| --- | --- | --- |
-| No slow creeping scale; a landed title is dead still | The *frame* creeps 2 to 3.5% under a hold (`drift`, `camera().creep`) | The review asked that no hold be frozen. It is the camera that moves, never a title sliding on its own, and never instead of real motion in the shot. |
-| Typing into a prompt box as the opener is a tell | America films open on the composer | Asking is the product. For any other product, open on what its user actually does first. |
-| No click rings | One ring, on the pin the film is about to follow | It marks which pin was chosen among sixteen. Do not reach for it elsewhere. |
-
-When a reviewer's note and a default disagree, the note wins for that film and is written into
-[feedback.md](feedback.md).
+Three habits that `/hyperframes` lists as "defaults that look generated" appear in America.gov
+films on purpose: the frame creeping under a hold, opening on the composer, and one click ring.
+They belong to that register and are set out in [america.md](america.md). They are not defaults
+for any other film.
 
 ## Avoid
 
@@ -91,4 +84,5 @@ When a reviewer's note and a default disagree, the note wins for that film and i
 - A hard-edged wipe, or any visible mask line.
 - Zooming in and straight back out.
 - The same entrance on every element: vary by role (a headline rises, a prop pops, a result fills in).
-- Another film's surface treatment on this film.
+- Another film's material on this film. Its mechanism is yours to use ([art-direction.md](art-direction.md), "Translate, do not copy").
+- Restraint by default. A film that arrives, pops and rises politely on a flat ground, with nothing at the size of the frame, has made no decisions.
