@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: Art-directs and builds product launch films to the standard of the launch-videos collection, in HyperFrames with the @launch/kit motion library, and writes the announcement post. Use when asked for a launch video, feature demo, product film, motion ad or announcement tweet; when handed reference videos to match or study; when a film looks like a slideshow, a diagram or a presentation and needs an idea, a world and a hero frame; when choosing a film's concept, look, structure, pacing, camera, type or transitions; or when reaching for a text animation, a morph, a camera move, a gradient, glow, grain or light effect, or an end card. Holds the bar (a wall of reference frames), the method for inventing a film's world, breakdowns of eight reference films, catalogues of text animation and of grounds, gradients and light, the review notes that became rules, the kit, and the checks that prove a film is both true and a film.
+description: Art-directs and builds product launch films to the standard of the launch-videos collection, in HyperFrames with the @launch/kit motion library, and writes the announcement post. Use when asked for a launch video, feature demo, product film, motion ad or announcement tweet; when handed reference videos to match or study; when a film looks like a slideshow, a diagram or a presentation and needs an idea, a world and a hero frame; when choosing a film's concept, look, structure, pacing, camera, type or transitions; or when reaching for a text animation, a morph, a camera move, a gradient, glow, grain or light effect, or an end card. Holds the bar (a wall of reference frames), the method for inventing a film's world, breakdowns of nine films, catalogues of text animation and of grounds, gradients and light, the review notes that became rules, the kit, and the checks that prove a film is both true and a film.
 ---
 
 # Launch video
@@ -28,17 +28,18 @@ times the film was true, passed every check, and had no idea in it. Both are on
 `assets/slide-wall.jpg` in this skill's folder. The first was slides: a heading beside a device,
 four times. The second was a diagram: the product's own dark page as the ground, boxes with
 captions for the machine, no line of its own until the end card. **Open that image and
-`assets/hero-wall.jpg` before anything else.** The hero wall is twenty-four frames from the eight
-references: that is the bar.
+`assets/hero-wall.jpg` before anything else.** The hero wall is twenty-four frames from eight
+films: that is the bar.
 
 | Path | What it is |
 | --- | --- |
 | `assets/hero-wall.jpg`, `assets/slide-wall.jpg` (in this skill's folder) | The bar, and the failure. Look at both first. |
 | `tsa-precheck/` | A finished film built on the kit: the model for structure and for proof. Its calm is America.gov's, not a default. |
+| `doom-on-vercel/` | A finished film built on the kit, at the loud end, with its review in `references/feedback.md`. |
 | `packages/kit/` | `@launch/kit`: eases, a frame-authored timeline, motion pieces, text blocks, surfaces, the build, the `lv` command. |
 | `packages/gallery/` | Every piece and block in one short scene each. Run it to see a move before using it. |
 | `firecrawl-video/`, `gemini-video/`, `grokbot-video-2/`, `synteq-video/`, `venmo-video/` | Other companies' launch films rebuilt frame by frame. References, not templates. |
-| `refs/` | Eight reference videos with cut lists and overview contact sheets. |
+| `refs/` | Seven reference videos with cut lists and overview contact sheets. |
 | `tools/` | Read any video as numbered stills, measure it, compare a render against it. |
 | `elevenlabs-reel/` | A brand reel recreated in Remotion. Legacy: study it, do not build on it. |
 
@@ -47,7 +48,7 @@ references: that is the bar.
 | For | Read |
 | --- | --- |
 | Inventing the film: the pitch, where a world comes from, turning an explanation into a picture, the hero frame, the lines, the tests, two worked examples | [references/art-direction.md](references/art-direction.md) |
-| Each reference film taken apart: structure, how it moves, its type and surfaces | [references/films.md](references/films.md) |
+| Nine films taken apart: structure, how each moves, its type and surfaces | [references/films.md](references/films.md) |
 | Every kind of text animation in the films | [references/type.md](references/type.md) |
 | Grounds, gradients, grain and light: how each is made and moves | [references/surfaces.md](references/surfaces.md) |
 | Timings measured from the films, by kit name | [references/motion.md](references/motion.md) |

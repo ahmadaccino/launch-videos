@@ -1,6 +1,6 @@
 # Type in motion
 
-Every kind of text animation in the eight films, grouped by what the text is doing, with the
+Every kind of text animation in the nine films, grouped by what the text is doing, with the
 numbers and the way to build each. Read `/hyperframes` `references/motion.md` (titles, holds) and
 `references/captions.md` first; this file is what our films add.
 

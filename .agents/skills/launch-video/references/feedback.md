@@ -75,7 +75,8 @@ standard, because the first film reviewed was for a government service. It is on
 
 ## From the Doom on Vercel film
 
-Eight rounds of notes took a 41 s first cut to a 25.7 s film the reviewer called "not bad". The brief had
+The film is `doom-on-vercel/`. Eight rounds of notes took a 41 s first cut to a 25.7 s film the
+reviewer called "not bad". The brief had
 asked for "awesome and crazy special effects", "really cool text animations, gradient wipes like
 the gemini video", and "DO NOT make it a boring slideshow".
 

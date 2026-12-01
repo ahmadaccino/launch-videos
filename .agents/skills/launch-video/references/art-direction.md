@@ -38,6 +38,7 @@ element in it is real and correctly sourced. None of it is a picture of anything
 | Synteq | 39 s | about 20 | 2 s |
 | Firecrawl | 19 s | 6 | 3.2 s |
 | TSA PreCheck | 22 s | 6 | 3.7 s |
+| Doom on Vercel | 26 s | about 9 | 2.9 s, with 5.9 s on its opening |
 | America launch | 13 s | 3 | 4.3 s |
 | The diagram film on the slide wall | 34 s | 5 | 6.8 s, with two stretches of 7 and 8 s on one set-up |
 
@@ -222,7 +223,7 @@ times". Everything else arrives by a quieter reveal chosen for what that line is
 
 ### Two films by the same method
 
-**Loud: Doom on Vercel.** The pitch: "Every player gets their own Linux machine, booted inside
+**Loud: Doom on Vercel** (`doom-on-vercel/`). The pitch: "Every player gets their own Linux machine, booted inside
 one function call. To prove it, it runs Doom." The audience is developers in a feed, and the
 feeling wanted is "no way, that is real". 25.7 s.
 
@@ -243,7 +244,7 @@ other half of the method:
 | --- | --- | --- |
 | Opening | The game, full frame, for five seconds | The pitch, in three lines, in under six |
 | The claim | What another platform cannot do, which was false | What is new for the player |
-| Reveals | The film's own move on eleven lines | On one line and the name; five quieter reveals, each by role |
+| Reveals | The film's own move on eleven lines | On one line and the name; six quieter reveals, each by role |
 | Holds | Two seconds and more a line | About one second |
 | The console passage | 8.3 s | 4 s |
 | A line | "Node can't run that" | Cut |

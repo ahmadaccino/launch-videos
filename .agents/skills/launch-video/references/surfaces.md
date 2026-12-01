@@ -1,6 +1,6 @@
 # Surfaces: grounds, gradients and light
 
-What the eight films sit on, and the light that crosses them: how each surface is made, how it
+What the nine films sit on, and the light that crosses them: how each surface is made, how it
 moves, and how to build one. Read `/hyperframes` `references/look.md` first.
 
 Timings are frames at 30 fps; the 60 fps films are converted. **Build** names a kit piece
@@ -16,6 +16,7 @@ may use the brand's.
 | --- | --- | --- | --- | --- |
 | America launch | One near-white plate (about `#f1f1f1`) | None | None. The only image is inside the phone | Never |
 | TSA PreCheck | White; navy; paper (`linear-gradient(115deg, #fff 4%, #f4f5f3)`); navy | None | None. Shadows are the product's own tokens | Something is pressed: send floods navy, the button opens to navy |
+| Doom on Vercel | Black; a light plate in the page's ink colour; the page's dark to close | None | A low glow under the opening lines, a bloom at the end of a corridor, a band into the close, all in the game's own fire | The bloom takes the frame and cools into the light plate; the band leaves the dark behind it |
 | Firecrawl | Black; orange; white for the mark | None | Gradients only as tools: feathered masks, a shimmer through status text, a radial reveal | The full stop grows into the orange plate |
 | Grok Bot | Near-white (`#F7F9FD`, going to pure white during a zoom); dark emerald to close | A 10 px dot grid at 14% on the dark plate | Three radial glows in the corners of the end card, drifting | A hard cut to the end card |
 | Venmo | White and brand blue; a sheet of yellow; a sky | Cloud edges roughened with noise | Gradients fixed to the frame inside moving shapes; a sky wash; a soft ring on a click | The brand shape wipes; yellow columns drop in; the sky floods up |
@@ -23,11 +24,12 @@ may use the brand's.
 | Gemini TTS | Black | None | Everything else: corner glows, bands of light over joins, floods on clicks, a hue wheel under the pointer, gradient strokes on the waveform | A click floods it |
 | ElevenLabs reel | Paper; one gradient plate per product | Film grain on every gradient plate | A blob, liquid, light leaks, streak plates, two discs | Every chapter |
 
-Three of the eight have a flat ground throughout (America, TSA, Firecrawl), and in every one of
+Three of the nine have a flat ground throughout (America, TSA, Firecrawl), and in every one of
 their frames something fills it: type the size of the frame, a map, a control at four times its
 size. A flat ground with small things in the middle of it is not a ground, it is an empty frame.
-The other five get their material from the subject: sound becomes light (Gemini), a creative
-tool becomes gradient and grain (ElevenLabs), a sky, a speckled paper, a dark emerald.
+The other six get their material from the subject: sound becomes light (Gemini), a creative
+tool becomes gradient and grain (ElevenLabs), a game's fire becomes a bloom and a band (Doom on
+Vercel), a sky, a speckled paper, a dark emerald.
 
 ## Grounds
 

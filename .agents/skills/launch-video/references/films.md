@@ -4,9 +4,9 @@ Each entry says what the film is, **how it moves**, what to learn and what to le
 names a film's material, which stays with it; the mechanism underneath is yours to use
 ([art-direction.md](art-direction.md), "Translate, do not copy"). Rhythm is
 measured (`tools/cuts.py`, `refs/<name>/cuts.json`). Motion comes from the films' own timelines:
-the TSA film's source, frame measurements of the ElevenLabs reel and the America launch, and
-the frame-matched rebuilds of the other five (their tween values are measurements of the
-originals). Open `refs/<name>/sheets/overview_*.jpg` beside each entry: one tile a second.
+the TSA and Doom on Vercel films' source, frame measurements of the ElevenLabs reel and the
+America launch, and the frame-matched rebuilds of the other five (their tween values are
+measurements of the originals). Open `refs/<name>/sheets/overview_*.jpg` beside each entry: one tile a second.
 
 Each entry ends its motion with a **Type** line and a **Surfaces** line. Every kind of text
 animation is catalogued in [type.md](type.md); every ground, gradient and light in
@@ -20,6 +20,7 @@ Times are seconds unless a frame count is given with its frame rate.
 | --- | --- | --- | --- | --- |
 | America launch (`refs/america-launch`) | 13 s | 1 | 6.5 s | Journey on one phone |
 | TSA PreCheck (`tsa-precheck`) | 22 s | 0 visible | scenes of 4.7 to 7.1 s | Journey: ask, find, act, close |
+| Doom on Vercel (`doom-on-vercel`) | 26 s | 0 visible | scenes of 4.0 to 9.5 s | Claim and proof |
 | Firecrawl (`firecrawl-video`) | 19 s | 5 | 3.4 s | Claim and proof |
 | Grok Bot and Allo (`grokbot-video-2`) | 20 s | 4 | 3.0 s | Character and features |
 | Venmo (`venmo-video`) | 11 s | 1 | 5.4 s | Burst |
@@ -36,6 +37,7 @@ subject, as much as its colour.
 | --- | --- | --- | --- | --- | --- |
 | America launch | fading in place | slow in-out | none seen | one push, one pull-back | a match cut on send |
 | TSA PreCheck | resolving out of a blur, slightly small | long-tailed out; in-out for camera | on every entrance and exit | pushes, a whip, a creep under holds | an object becoming the next plate |
+| Doom on Vercel | by the line's job: sliding to a stop, switching on, rising, sharpening; the game's melt for the turn and the name | sharp out to arrive, in-out for the camera, a hard in to leave | on the quiet arrivals and exits only | backs out as a ratio, then flies a corridor at a steady speed | the game's own wipe; a picture turning into a wall; a bloom that becomes the plate; a band of light |
 | Firecrawl | sliding 20 to 110 px, crisp | sharp out (`0.19, 1, 0.22, 1`), expo | only on exits | locked; the type moves | accelerating exits upward; a full stop that becomes the plate |
 | Grok Bot | objects popping with a little overshoot; words switching on | quad and cubic, soft back-out | none | locked until a late zoom | props rising from below; text parting |
 | Venmo | shapes sweeping, type landing from huge | measured curves, `power2.out` | none | pushes through shapes | the brand shape wiping the frame |
@@ -96,6 +98,57 @@ White, navy, paper, navy. Through-line: the ZIP code. 661 frames at 30 fps in fo
   information left too soon.
 - **Leave:** the field-to-pill morph on a map, the navy flood, "Hello, America".
 - **Source:** `tsa-precheck/src/scenes/*`, frame tables at the top of each scene.
+
+## Doom on Vercel: claim and proof
+
+Ours, at the loud end. Black, a light plate, then the page's dark; the game's own fire as the one
+accent. 772 frames at 30 fps in four scenes. The pitch: "Every player gets their own Linux
+machine, booted inside one function call. To prove it, it runs Doom."
+
+**How it moves**
+- **The pitch, in under six seconds.** Three statements, each with its own arrival. The first row
+  is on screen from frame 0 and the second slides to a stop under it (words 4 frames apart, 12
+  frames each, on `sharp`); both are thrown off upward in 6 frames. The second statement melts
+  in. The third resolves out of a blur, two rows 5 frames apart (16 frames, a 28 px rise), and
+  lifts away in 9.
+- **The game's own wipe is the film's move, three times.** Doom's screen melt, from its source:
+  columns two game pixels wide, each starting up to 15 tics late and never more than a tic from
+  its neighbour, falling 1, 2, 4, 8, 16 lines and then 8 a tic. On one line (14 frames in, 10
+  out), on the console as it becomes the game (27 frames), and on the name (16 frames).
+- **The console is real, and fast.** The kernel log prints three lines a frame and whips to each
+  of three lines in 8 frames, the line lighting as it stops. Beside each, a claim switches on a
+  word at a time, 2 frames apart, and the earlier claims dim to 42%. The command types in 10
+  frames by its width; the game's start-up banner prints two lines a frame. Four seconds in all.
+- **The camera backs out of the game as a ratio** (60 frames, in-out), so each of the five things
+  it runs inside passes the frame's edge at the same pace, named on its own edge. All five hold
+  44 frames with the game still playing where they leave it.
+- **One picture becomes the next.** That whole frame turns 90 degrees in 24 frames and is the
+  first wall of a corridor. The camera accelerates away for 24 frames, then travels at a steady
+  110 px a frame. The panels on both walls are later frames of the same session, coming up out of
+  the dark as a wave runs down the corridor; the key presses, as the browser sends them, go the
+  other way at one and a half times the speed.
+- **The bloom.** A point of light at the far end grows to 150 px over 36 frames, then takes the
+  frame in 22 on a cubic: white at its core through cream, yellow, orange and red. The next line
+  is masked by the same radius, so it is in the dark until the light reaches it. The light cools
+  into the light plate in 8 frames.
+- **The band.** Two bands of the same fire climb through the frame in about 30 frames, and the
+  page's dark follows the lower shoulder up.
+- **The game plays at the pace its frames arrived,** about twelve a second, from one recorded
+  session. It is never smoothed.
+- **Type:** ten lines and seven ways of arriving, none on more than three lines. Lit words carry
+  one gradient of the game's fire across the phrase. Holds are about one second.
+- **Surfaces:** black; a low glow of blurred lobes under the opening lines; the bloom; a light
+  plate in the page's ink colour; the band; the page's dark for the close.
+
+- **Learn:** the pitch first, as plain statements. A world made of the subject's own material,
+  with the product lending only colours and a typeface. The loud move kept for three moments. A
+  reference's mechanism in this subject's material: the brief asked for "gradient wipes like the
+  Gemini video", and got the game's fire.
+- **Leave:** the melt, the fire, the corridor of frames.
+- **Weakest:** the first six seconds are three type cards on one black ground, and frame 0 is
+  half a sentence.
+- **Source:** `doom-on-vercel/src/scenes/*`; its own moves are in `doom-on-vercel/src/lib/fx.ts`.
+  Its review is in [feedback.md](feedback.md).
 
 ## Firecrawl: claim and proof
 
@@ -208,7 +261,7 @@ Eleven seconds, one hard cut, white and brand blue.
   ("languages", "frameworks", "runtimes.").
 - **Small transformations with meaning:** a row of dots folds into a spinner; seven dots open
   around the swimmer and blink out one by one before the wordmark lands.
-- **Type:** the widest range of the eight. Letters scattered at twice their size that snap into
+- **Type:** the widest range of the references. Letters scattered at twice their size that snap into
   a line; words arriving from both sides with a flick of blur; one noun swapped in place; a
   picker wheel; a stacked list where the newest line is in the accent and older ones go grey;
   typing over footage with a caret.
@@ -279,7 +332,7 @@ Eleven seconds, one hard cut, white and brand blue.
 - **Type:** letters uncovered behind travelling bars; a product name that wipes on pale and snaps
   to ink; prompts typed at 4.4 characters a frame; words pushed apart by thumbnails growing
   between them, bleaching from dark to pale; a spoken caption going grey to red word by word.
-- **Surfaces:** the richest of the eight. A blob of blurred lobes that warms, swells and squashes
+- **Surfaces:** the richest here. A blob of blurred lobes that warms, swells and squashes
   into a lens; liquid (the same lobes, less blur, hardened with contrast); streak plates from two
   blurred conic fans turning against each other; film grain over every gradient.
 
