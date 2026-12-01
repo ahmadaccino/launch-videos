@@ -1,6 +1,6 @@
 ---
 name: launch-video
-description: Art-directs and builds product launch films to the standard of the launch-videos collection, in HyperFrames with the @launch/kit motion library, and writes the announcement post. Use when asked for a launch video, feature demo, product film, motion ad or announcement tweet; when handed reference videos to match or study; when choosing a film's structure, pacing, camera, type or transitions; or when reaching for a text reveal, morph, camera move, gradient or end card. Holds the review rules that set the house style, breakdowns of eight reference films including how each one moves, the decisions to make before any frame, the kit's pieces and blocks, and the checks that prove a film is right.
+description: Art-directs and builds product launch films to the standard of the launch-videos collection, in HyperFrames with the @launch/kit motion library, and writes the announcement post. Use when asked for a launch video, feature demo, product film, motion ad or announcement tweet; when handed reference videos to match or study; when choosing a film's structure, pacing, camera, type or transitions; or when reaching for a text animation (word reveal, typing, karaoke, word swap), a morph, a camera move, a gradient, glow, grain or light effect, or an end card. Holds the review rules that set the house style, breakdowns of eight reference films including how each one moves, catalogues of their text animations and of their grounds, gradients and light, the decisions to make before any frame, the kit's pieces and blocks, and the checks that prove a film is right.
 ---
 
 # Launch video
@@ -27,6 +27,8 @@ not restate it. This skill owns what is ours: the standard, the references, the 
 | What the films have in common, the decisions to make, and how not to copy | [references/art-direction.md](references/art-direction.md) |
 | Each reference film taken apart: structure, how it moves (eases, durations, staggers, camera, joins), what to learn, what to leave | [references/films.md](references/films.md) |
 | Timings measured from the films, and where the house differs from HyperFrames' defaults | [references/motion.md](references/motion.md) |
+| Every kind of text animation in the films: arriving, typing, read-along, changing in place, type with objects, leaving | [references/type.md](references/type.md) |
+| Grounds, gradients, grain and light: how each is made, how it moves, recipes | [references/surfaces.md](references/surfaces.md) |
 | The kit: how a scene is written, every piece and block, when to add one | [references/kit.md](references/kit.md) |
 | The review notes that became rules | [references/feedback.md](references/feedback.md) |
 | Studying or rebuilding a reference with the tools | [references/reference-study.md](references/reference-study.md) |

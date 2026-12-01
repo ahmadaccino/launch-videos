@@ -2,9 +2,13 @@
 
 Each entry says what the film is, **how it moves**, what to learn and what to leave. Rhythm is
 measured (`tools/cuts.py`, `refs/<name>/cuts.json`). Motion comes from the films' own timelines:
-the TSA film's source, my frame measurements of the ElevenLabs reel and the America launch, and
+the TSA film's source, frame measurements of the ElevenLabs reel and the America launch, and
 the frame-matched rebuilds of the other five (their tween values are measurements of the
 originals). Open `refs/<name>/sheets/overview_*.jpg` beside each entry: one tile a second.
+
+Each entry ends its motion with a **Type** line and a **Surfaces** line. Every kind of text
+animation is catalogued in [type.md](type.md); every ground, gradient and light in
+[surfaces.md](surfaces.md).
 
 Times are seconds unless a frame count is given with its frame rate.
 
@@ -31,9 +35,9 @@ subject, as much as its colour.
 | America launch | fading in place | slow in-out | none seen | one push, one pull-back | a match cut on send |
 | TSA PreCheck | resolving out of a blur, slightly small | long-tailed out; in-out for camera | on every entrance and exit | pushes, a whip, a creep under holds | an object becoming the next plate |
 | Firecrawl | sliding 20 to 110 px, crisp | sharp out (`0.19, 1, 0.22, 1`), expo | only on exits | locked; the type moves | accelerating exits upward; a full stop that becomes the plate |
-| Grok Bot | popping with a little overshoot | quad and cubic, soft back-out | none | locked until a late zoom | props rising from below; text parting |
+| Grok Bot | objects popping with a little overshoot; words switching on | quad and cubic, soft back-out | none | locked until a late zoom | props rising from below; text parting |
 | Venmo | shapes sweeping, type landing from huge | measured curves, `power2.out` | none | pushes through shapes | the brand shape wiping the frame |
-| Synteq | snapping in, sliding | `power3.out`, `expo.out`; `expo.in` to leave | directional, on whips | rides, whips | whips, a colour flash, a panel wiping over |
+| Synteq | snapping in, sliding | `power3.out`, `expo.out`; `expo.in` to leave | a flick on each arrival; along the direction of travel on whips | rides, whips | whips, a colour flash, a panel wiping over |
 | Gemini TTS | blurring in | gentle `power1` to `power3` out | on nearly every join | long glides between punch-ins | blur-outs, zoom-throughs, colour floods |
 | ElevenLabs reel | resolving out of a blur | long-tailed out; a whip curve for lockups | entrances, exits, plate changes | pushes and constant drift | cuts on the beat; morphs inside a chapter |
 
@@ -51,6 +55,9 @@ One phone on a near-white plate for the whole film: the home screen, a question,
 - From there the camera is locked. The question lands as a bubble, "Thinking..." sits for about a
   second, and the answer builds in place block by block: text, then form rows a few tenths apart.
 - No overshoot and no decoration. Every element fades or settles into its final position.
+- **Type:** only what the product itself does: the question typed at about a character a frame,
+  the answer filling in block by block.
+- **Surfaces:** one near-white plate and the phone's shadow. No gradient, no texture, no light.
 
 - **Learn:** close for the action, wide for the result. A push is slow, a pull-back is quick.
 - **Leave:** nothing here is a signature; it is the plainest statement of the house style.
@@ -63,8 +70,6 @@ White, navy, paper, navy. Through-line: the ZIP code. 661 frames at 30 fps in fo
 - **Arrivals** resolve out of a blur while growing the last few percent: scale 0.86 to 1 and
   blur 14 px to 0 over 9 to 16 frames on a long-tailed out curve (`0.16, 1, 0.3, 1`). Headlines
   also rise 24 to 32 px. Exits are the same reversed in 10 to 12 frames.
-- **Type:** a 32-character question in 19 frames, each character fading over 3. ZIP digits land
-  2.6 frames apart.
 - **Camera:** a creep of 2 to 3.5% under every hold, linear. A dip to 0.985 and back over 10
   frames as something is sent. A push until the location sheet fills the frame: 22 frames,
   in-out, to 2.25x, then a 40-frame hold. A whip across the map to the chosen pin: 34 frames.
@@ -78,6 +83,12 @@ White, navy, paper, navy. Through-line: the ZIP code. 661 frames at 30 fps in fo
 - **Stagger:** the price pins ripple out from the ZIP 1.5 frames apart, by distance. A press is
   1, 0.92, 1 over 9 frames.
 - **Product motion keeps the product's curves:** the sheet rises on America's own drawer easing.
+- **Type:** whole lines resolving out of a blur; one typed question (32 characters in 19 frames,
+  each fading over 3); ZIP digits landing 2.6 frames apart, then changing weight (Regular
+  cross-fading to Medium) as their field becomes a pill; ".gov" uncovered behind a feathered
+  edge. No word-by-word reveals.
+- **Surfaces:** flat plates only (white, navy, a paper gradient too slight to see as one, navy).
+  Every change of plate is a flood or an opening caused by a press. No grain, no glow.
 
 - **Learn:** every join is caused by the last action. Holds were added in review because
   information left too soon.
@@ -107,6 +118,12 @@ call to action, mark.
   square, then grows exponentially until it is the next frame (0.3 s).
 - **The mark** draws itself: the flame's path morphs for 0.9 s while the wordmark unmasks behind
   a feathered edge in 0.4 s and the lockup slides left to make room.
+- **Type:** words switched on and slid to a hard stop; a landed row that steps up and dims to 48%
+  as the next arrives under it; grey status text with a highlight passing through; streamed lines;
+  accent colour on numerals only.
+- **Surfaces:** black, with gradients used only as tools (feathered masks, the shimmer, a radial
+  reveal of the carousel from 120 to 900 px). The one colour event is the full stop becoming an
+  orange plate.
 
 - **Learn:** each claim is a number followed at once by its proof. Crisp slides with hard
   deceleration read as confident and technical; the accent colour is saved until it takes the frame.
@@ -120,8 +137,8 @@ Near-white plate, green accent, a mascot that every caption is built around.
 - **It is character animation.** The mascot pops from a dot, blinks, and turns its head in 2.5D
   as the headphones wrap on (18 frames at 30 fps). Its motion is acting, not UI motion.
 - **Pops overshoot a little.** The partner's icon goes 186, 250, 210, 206 px: a 21% overshoot
-  that settles in about 25 frames (a soft back-out). Words pop on at measured frames, two to four
-  frames apart; letters of the partner's name stagger over 12 frames.
+  that settles in about 25 frames (a soft back-out). Words do not pop: they switch on whole at
+  measured frames, two to four frames apart; letters of the partner's name stagger over 12 frames.
 - **Text makes room.** "Connect Allo to" and "Grok Bot" slide apart over 21 frames while the
   mascot grows between them from a dot.
 - **The ease family is gentle:** out-quad, in-out-quad and out-cubic do nearly all of it. Nothing
@@ -129,6 +146,11 @@ Near-white plate, green accent, a mascot that every caption is built around.
 - **The camera is locked** while captions and props work (props rise from below), then zooms into
   a chat thread with the sidebar sliding away in 4 frames, and creeps 1.00 to 1.04 over the two
   seconds of the end card.
+- **Type:** words switched on with the beat, 2 to 4 frames apart, and switched off the same way;
+  text that parts for an object; chat bubbles that widen as words are added, after typing dots.
+- **Surfaces:** a near-white plate that goes to pure white during the zoom; a dark emerald end
+  card lit by three radial glows that drift about 30 px on 6 to 8 s loops, under a 10 px dot
+  grid that scales with the camera.
 
 - **Learn:** a feature list becomes a film when one character receives each feature. Soft eases
   and small overshoot make it friendly.
@@ -153,6 +175,12 @@ Eleven seconds, one hard cut, white and brand blue.
   front, fast down the diagonal and slower round the bend, while the wordmark comes up behind.
 - Pills slide in opposing rows; picture strips wipe over them; the camera pushes into the last
   strip until it fills the frame; the badge swells from a dot, leans and snaps back.
+- **Type:** a word landing from 2.9x in two halves that close a gap, bright blue settling to navy;
+  glyphs that re-roll every frame and settle on an amount; the last word of a headline deleted
+  and retyped; a headline typed at six characters a frame.
+- **Surfaces:** gradients fixed to the frame inside the moving wedges; four yellow columns that
+  drop in a frame apart and drain to white; a sky gradient three frames tall pulled up through
+  the frame, with soft lumpy clouds; a blurred copy of a pill as its click ring.
 
 - **Learn:** at this length one idea is said five ways, and scale is the device. A brand shape
   can be the transition.
@@ -178,6 +206,13 @@ Eleven seconds, one hard cut, white and brand blue.
   ("languages", "frameworks", "runtimes.").
 - **Small transformations with meaning:** a row of dots folds into a spinner; seven dots open
   around the swimmer and blink out one by one before the wordmark lands.
+- **Type:** the widest range of the eight. Letters scattered at twice their size that snap into
+  a line; words arriving from both sides with a flick of blur; one noun swapped in place; a
+  picker wheel; a stacked list where the newest line is in the accent and older ones go grey;
+  typing over footage with a caret.
+- **Surfaces:** paper with a speckle that twinkles; a red plate with three radial highlights,
+  on screen for 0.2 s at the turn; photographic plates under vector type; blur along the
+  direction of travel, set from the speed of the move.
 
 - **Learn:** a longer film needs a turn the viewer can see, and changes of ground and cadence
   carry it while the type stays small.
@@ -205,6 +240,13 @@ Eleven seconds, one hard cut, white and brand blue.
 - **Depth of field:** unselected list rows are blurred; the selected one scales up in 12 frames.
 - Eases are mild (`power1.out` to `power3.out`). The final line blurs in and scales up slowly
   for 1.7 s; the last card holds about 3.5 s.
+- **Type:** captions that light word by word with the voice (28% to full in 0.12 s); a sentence
+  that travels across the frame, blurring in while it moves; letter spacing that opens
+  exponentially as the camera passes; a white word that takes a gradient; letters that collapse
+  into a capsule, a line, then dots.
+- **Surfaces:** black, and all the light is made: corner glows from radial gradients; a wide band
+  of light that climbs through the frame over six of the joins; a hue wheel that turns under the
+  pointer; one gradient shared by all the waveform's bars; blur as depth of field.
 
 - **Learn:** a demo can run long when a voice explains it, the waveform proves the audio is real,
   and the camera glides instead of cutting.
@@ -232,6 +274,12 @@ Eleven seconds, one hard cut, white and brand blue.
   wipe over 16 frames.
 - **Drift everywhere:** a 3.5% creep on settled layouts; gradient plates that never stop moving.
 - **The end montage** cuts every 7 to 9 frames before the closing wordmark holds 7.5 s.
+- **Type:** letters uncovered behind travelling bars; a product name that wipes on pale and snaps
+  to ink; prompts typed at 4.4 characters a frame; words pushed apart by thumbnails growing
+  between them, bleaching from dark to pale; a spoken caption going grey to red word by word.
+- **Surfaces:** the richest of the eight. A blob of blurred lobes that warms, swells and squashes
+  into a lens; liquid (the same lobes, less blur, hardened with contrast); streak plates from two
+  blurred conic fans turning against each other; film grain over every gradient.
 
 - **Learn:** the vocabulary: blur-resolve entrances, staggers, one object becoming the next,
   lockups as chapter cards.

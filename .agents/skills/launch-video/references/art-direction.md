@@ -62,9 +62,10 @@ Write the answers down. Each one should be something the other films would answe
 4. **Continuous or cut.** If cut, what sets the rhythm (music, a list)? If continuous, what is each
    join: which object carries the viewer across it?
 5. **Plates and accent.** Which one or two grounds, which one accent, and at which beat does the
-   plate change? They come from the brand's tokens.
+   plate change? They come from the brand's tokens. Is the ground flat or alive (a glow, a
+   gradient, grain), and if there is light, what causes it? ([surfaces.md](surfaces.md))
 6. **The voice of the type.** Small and calm, or bigger than the frame? Which word gives way to an
-   object?
+   object? How does a line arrive, and is anything typed, spoken or swapped? ([type.md](type.md))
 7. **What must be read, and for how long.** List each thing and its hold in frames. If it cannot be
    held long enough, it is not in the film.
 8. **The proof.** The real number or real result, and where it comes from.

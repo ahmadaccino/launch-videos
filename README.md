@@ -22,11 +22,11 @@ Every film is a HyperFrames project with the same scripts (`bun run dev`, `build
 
 | Path | What it is |
 | --- | --- |
-| `packages/kit/` | `@launch/kit`: eases, a frame-authored timeline, motion pieces and blocks, the HyperFrames build, and the `lv` command every film's scripts call. |
+| `packages/kit/` | `@launch/kit`: eases, a frame-authored timeline, motion pieces, text blocks, surfaces (gradients, grain, light), the HyperFrames build, and the `lv` command every film's scripts call. |
 | `packages/gallery/` | Every piece and block of the kit in one short scene each: its examples and its render test. |
 | `refs/` | Eight reference videos with metadata, cut lists, overview contact sheets and motion tracks. |
 | `tools/` | Download a reference, read it as contact sheets, measure it to the pixel, track it, compare a render against it, and import a film folder. |
-| `.agents/skills/launch-video/` | The skill: the standard, the film breakdowns, the art-direction decisions and the kit. Start there. |
+| `.agents/skills/launch-video/` | The skill: the standard, the film breakdowns (how each one moves), catalogues of text animation and of grounds, gradients and light, the art-direction decisions and the kit. Start there. |
 | `.agents/skills/hyperframes*`, `media-use`, `reverse-any-video`, `style-sampling`, `remotion-to-hyperframes` | HyperFrames' own skills (`heygen-com/hyperframes`, pinned in `skills-lock.json`). |
 | `.agents/skills/remotion-*` | Remotion's skills, kept only while `elevenlabs-reel` is Remotion. |
 

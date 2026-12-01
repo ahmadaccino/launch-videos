@@ -46,28 +46,57 @@ with the scene id; a runtime file imports only `@launch/kit` and plain data modu
 
 ## Pieces
 
+Each is one move. The gallery (`g01` to `g08`) shows every one.
+
+**Arriving and leaving**
+
 | Piece | What it does |
 | --- | --- |
 | `pop` / `popOut` | Arrive out of a blur growing the last few percent; leave the same way. |
 | `rise` / `lift` | Text arriving from below; text leaving upward. |
+| `landFrom` | Type on screen from its first frame, far too big, falling to size. |
+| `whipOut` | Leave accelerating, straight into a cut. |
+| `dimShift` | A landed line steps up and dims as the next arrives under it. |
 | `typeOn` | One element per character, each fading as the next starts. `cover: true` lifts covers off captured text. |
 | `press` | Dip and recover. |
 | `drift` | The creep under a hold. |
 | `crossfade` | Two stacked elements. Never two captures of the same thing. |
-| `camera` | A world element, a focus point and a zoom: `.to(a, b, {x, y, zoom})`, `.creep(a, b, amount)`, `.project(x, y)`. |
-| `softWipe` | A reveal with a feathered edge. |
-| `takeover` | A rounded box opens until it is the frame. |
 | `count` | A number rolling in place. |
+
+**Staging and shape**
+
+| Piece | What it does |
+| --- | --- |
+| `camera` | A world element, a focus point and a zoom: `.to(a, b, {x, y, zoom})`, `.creep(a, b, amount)`, `.project(x, y)`. |
+| `takeover` | A rounded box opens until it is the frame. |
+| `flood` | A dot on the pressed control grows until its colour is the frame. |
+| `softWipe` | A reveal behind a feathered straight edge. |
+| `iris` | A reveal through a soft-edged circle growing from a point. |
 | `drawOn` | A path stroked on (`pathLength="1"`). |
 | `morphPath` | Between paths that share one command structure. For unrelated shapes, GSAP MorphSVGPlugin. |
-| `gradientDrift` | Moves a gradient plate's stops through CSS variables. |
 | `rippleRank` | The order a ripple from a point reaches a set of points. |
+
+**Surfaces** (markup and CSS from `@launch/kit/build`, motion from `@launch/kit`; [surfaces.md](surfaces.md))
+
+| Build helper | Runtime piece | What it is |
+| --- | --- | --- |
+| `lobes(id, specs, {blur, ground, harden})` | `lobeDrift` | Blurred ellipses over a ground: a glow, a blob, or (hardened) liquid. Each lobe wanders on its own loop. |
+| `streaks(id, {palette, focus, seed})`, `streaksCss` | `spin` | Light rays: two blurred conic fans turning against each other. |
+| `grainCss({frequency, contrast})` | `grainJitter` | Film grain as a background image, stepped every frame. |
+| `bandCss({core, shoulder, height})` | `lightBand` | A band of light that climbs through the frame over a join. |
+| `shimmerCss(highlight)`, `shimmerTextCss(base, lit)` | `shimmer` | One highlight passing over a row, or through a line of text. |
+| `gradientTextCss(gradient)` | `S.tw` on `backgroundPosition` | Text filled with a gradient. |
+| CSS that reads `--gx`, `--gy`, `--ga` | `gradientDrift` | A gradient whose centre and angle move while nothing changes place. |
 
 ## Blocks
 
+A few pieces arranged into one recognisable beat ([type.md](type.md) for when to use which).
+
 | Block | What it is | Markup helper |
 | --- | --- | --- |
-| `wordReveal` | A line arriving word by word: `blur`, `rise` or `ink`. | `splitWords(text, idPrefix)` |
+| `wordReveal` | A line arriving piece by piece. Styles: `blur` (sharpening), `rise`, `ink` (faint to full), `on` (switched on with the beat), `slide` (switched on, sliding to a hard stop; `offset`, `fade`). Works on words or characters. | `splitWords(text, idPrefix)`, `splitChars` |
+| `karaoke` | Words lighting up as they are said; `times` takes the frame of each word. | `splitWords` |
+| `wordSwap` | One word of a line replaced in place, as many times as there are options. | stack the options in one slot |
 | `inlineSwap` | A sentence opens a gap and an object arrives in it. | wrap the object in a slot `<span>` |
 | `endCard` | The mark, then the line, then the hold. | |
 
