@@ -21,6 +21,7 @@ project), `cuts.json` (hard cuts and shot lengths) and `sheets/overview_*.jpg` (
 python3 tools/sheet.py ref 180 276 4 --ref <name> --cols 5 --tw 384     # a passage, every 4th frame
 python3 tools/sheet.py pick 204 226 238 250 --ref <name> --cols 2 --tw 960   # key frames, large
 python3 tools/sheet.py pick 40 292 300 --ref <name> --crop 600,470,720,140 --tw 640   # a detail, from the source
+python3 tools/sheet.py pick 12 80 150 --project <film> --cols 3 --tw 640       # chosen frames of your own render
 ```
 
 Sheets go to `/tmp/sheet.jpg` unless `--out` is given. Tiles carry their frame number: read

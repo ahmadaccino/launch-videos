@@ -23,7 +23,7 @@ standard, because the first film reviewed was for a government service. It is on
 15 review rounds, a 27 s presentation to a 22 s film. The full session, round by round, is in
 `tsa-precheck/launch-video-transcript.md`.
 
-## Genre
+### Genre
 
 | Note | What was wrong | Rule |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ standard, because the first film reviewed was for a government service. It is on
 | "the transition from the zip code input to the zip code pill is atrociously bad and obvious" | Two different screenshots cross-faded: two sets of digits competing. | One control morphs into the next: the box closes around the digits, the label lifts away, the chevron arrives. |
 | "no need to start zoomed in on the iphone and then zoom out because right after that we zoom in regardless ... it should animate in and already at the position/zoom it is when we fully zoom out" | A redundant camera move. | Arrive already framed. Blur-fade to white, then fade the next subject up, ease out. |
 
-## Product fidelity
+### Product fidelity
 
 | Note | What was wrong | Rule |
 | --- | --- | --- |
@@ -42,14 +42,14 @@ standard, because the first film reviewed was for a government service. It is on
 | "'Compare Enrollment Fees' should be sans as its smaller" / "its too large for the pill that its in" | Display face on small text; type not scaled to its container. | Small text is the UI sans at the weight of the element it sits in, with equal side padding. |
 | "behind the sheet is like a grey or low opacity white straight rectangle which fills the gap ... between the border radius corners of the sheet and the sides of the screen" | A partial backdrop capture. | Capture the full-frame layer that sits behind a rounded element. |
 
-## Edit
+### Edit
 
 | Note | What was wrong | Rule |
 | --- | --- | --- |
 | "showing the dropdown in it is unnecessary" / "the autocomplete type ahead thing ... no need for that in the intro" | Product behaviour that is not the story. | Cut it. Mask it if it comes with a capture. |
 | "remove all sound" | A score nobody asked for. | Silent unless asked. |
 
-## Motion
+### Motion
 
 | Note | What was wrong | Rule |
 | --- | --- | --- |
@@ -59,16 +59,67 @@ standard, because the first film reviewed was for a government service. It is on
 | "we should do an ease out fade up on the text" | Text appearing flat. | Text arrives: fade and rise, eased out. |
 | "wait dont decrease the kerning its fine" | A note withdrawn. | Restore exactly what was there. |
 
-## Pacing
+### Pacing
 
 | Note | What was wrong | Rule |
 | --- | --- | --- |
 | "before going to make an appointment we should briefly hold on the sheet so we can see the info that it shows" | The camera left before the name, address and hours could be read. | Move in until the information fills the frame and hold about 1.3 s, still drifting, before the next action. |
 | "also at the end we should hold on that longer" | A 0.7 s end card. | Hold the closing lockup a little over 2 s. |
 
-## Process
+### Process
 
 | Note | What happened | Rule |
 | --- | --- | --- |
 | "is it fixed? show me the latest video" | The file on disk was still the old render. | Say so. Never report a fix before the re-render exists and its frames have been looked at. |
 | "we should see what we can borrow from this example for this entire ad" | A better reference arrived mid-project. | Borrow its motion (morphs, blur-resolve entrances, drift, staggers), not its look. Keep the previous cut. |
+
+## From the Doom on Vercel film
+
+Eight rounds of notes took a 41 s first cut to a 25.7 s film the reviewer called "not bad". The brief had
+asked for "awesome and crazy special effects", "really cool text animations, gradient wipes like
+the gemini video", and "DO NOT make it a boring slideshow".
+
+### Story
+
+| Note | What was wrong | Rule |
+| --- | --- | --- |
+| "the first 5 seconds are useless people know what doom looks like" | The film opened on the game, full frame, for five seconds: the result first. The result was the one picture every viewer had already seen. | Open on the news. When the result looks like something the viewer knows, the news is the claim, and the claim comes first. |
+| "we gotta give people context and explain how crazy this is" | It showed that the thing works before saying why that is remarkable. | The viewer is told what is new before being shown that it runs. |
+| "wait isnt the arm64 thing false then?" | The opening line said what another platform cannot do. The reviewer had supplied the claim; it was set in type unchecked, and that platform's own documentation said otherwise. Every line of the film was rewritten. | Every claim is checked against a primary source before it is on screen, including one the person hands you. What another product cannot do is checked in that product's documentation, or not said. |
+| "what is actually groundbreaking about this project then?" | Nobody had asked until forty seconds of film existed. | The brief ends with the pitch: what is actually new, as a claim and its proof, in two plain sentences, tested by asking whether the same thing could be done an easier way. The one that was kept: "Every player gets their own Linux machine, booted inside one function call. To prove it, it runs Doom." |
+
+### Copy
+
+| Note | What was wrong | Rule |
+| --- | --- | --- |
+| "'node cant run that' is so cringe man" | A quip at another technology's expense, set up to be answered by the hero's name. | Lines are plain statements, in the words the maker would use to a friend. No punchlines, no call and response, nothing at another product's expense. |
+| "instead of 'Why not doom?' we should be like 'so can vercel functions run doom?'" | | When the reviewer gives the words, those are the words. |
+
+### Motion
+
+| Note | What was wrong | Rule |
+| --- | --- | --- |
+| "you used the same text reveal animation WAYYYY too many times" | The film's own move, the game's screen melt, was on eleven lines. | The film's own move is kept for two or three moments: the turn, the name, and where the subject itself does it. Every other line gets a reveal chosen for what that line is doing, and no reveal is on more than three or four lines. |
+| "the text animations so why not doom is horrible" | A four-word question landing from 2.6 times its size. | Landing from enormous is for one word or a number that is the whole shot. A sentence resolves, or arrives by the word. |
+
+### Pacing
+
+| Note | What was wrong | Rule |
+| --- | --- | --- |
+| "the time the text holds is way too long a lot of the times" | Lines were held for a general reading time (0.5 s plus 0.3 s a word): 2.3 s for seven words. | A display line holds about one second once it has landed, 1.3 s when it is two rows. Real information the viewer has to take in still gets 1.2 s or more, and the end card 2 s or more. |
+| "the first 8 seconds could be compressed ... the animation thats from 8 seconds to 16 seconds rn should be 4 seconds" | An 8.8 s opening and an 8.3 s passage of console output. | The opening is under six seconds and no one explanation runs past four. A passage that feels finished is halved, and only what is missed goes back. |
+
+### What held up
+
+None of these was touched by a note, from the first cut to the last:
+
+- **Its world.** The product lends the film its colours and its typeface, and nothing else. The accent is the game's
+  own fire, read out of its palette. The material is real: the guest's kernel log, the game's
+  start-up banner, frames of one recorded session played at the pace they arrived.
+- **Its device.** The camera backs out of the running game through the five things it is running
+  inside, each named on its own edge as it passes. That whole picture then turns and is the first
+  wall of a corridor of frames: the WebSocket, with the key presses going the other way.
+- **Its light.** A bloom at the far end of the corridor, red through white, that the next line
+  comes out of and that cools into the light plate. A band of the same fire into the close.
+- **Its own move.** The game's screen wipe, on the console as it becomes the game, and on the name.
+

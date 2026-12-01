@@ -23,6 +23,7 @@ All timings are frames at 30 fps unless marked.
 | `inHard` | t to the fourth power | An exit that accelerates into a cut. |
 | `quadOut` | | Landing from far away: fast, then a long fall into place. |
 | `linear` | | Drift only. |
+| `steps(n)` | | `n` equal jumps: text typed a character at a time, a picture that updates slower than the film. |
 
 A product transition uses the product's own easing token (America: `quint`, `drawer`). Zoom is
 interpolated as a ratio (`zoomLerp`, `camera`), or a push speeds up as it closes in.
@@ -65,11 +66,22 @@ interpolated as a ratio (`zoomLerp`, `camera`), or a push speeds up as it closes
 
 ## Holds
 
-- Something to read: at least 36 f once it fills the frame. HyperFrames' rule of thumb agrees:
-  about 0.5 s plus 0.3 s a word.
-- A headline: 60 to 70 f.
-- The end card: at least 67 f. Firecrawl holds its mark 2.3 s, ElevenLabs 7.5 s.
-- A hold that feels long in the timeline is usually right in the film. Count it in pulled frames.
+Counted from the frame a line has landed to the frame it starts to leave.
+
+| What | Hold | Measured |
+| --- | --- | --- |
+| A display line, one row | About 30 f | Firecrawl "Check 30,000+ stores in one call." 1.0 s; TSA "Book with the provider." 0.9 s; Doom on Vercel 1.0 to 1.1 s |
+| A display line, two rows | About 40 f | Firecrawl "Now in the / Firecrawl plugin." 1.3 s; Doom on Vercel "The whole function / is 102 lines" 1.3 s |
+| Real information to take in (an address and hours, a table) | 36 f or more, filling the frame | TSA location sheet, 40 f |
+| Names the camera has passed, all on screen together | About 45 f | Doom on Vercel's five layers |
+| The end card | 60 to 72 f | Firecrawl 2.3 s, Doom on Vercel 2.4 s, TSA a little over 2 s |
+
+These are about half of `/hyperframes`' reading time (0.5 s plus 0.3 s a word). A first cut held
+its lines for that long and the note was "the time the text holds is way too long"
+([feedback.md](feedback.md)). `check` warns `line_unread` on a display line held one second; the
+warning is expected and stays.
+
+The same goes for whole passages: an opening under six seconds, no one explanation over four.
 
 ## America.gov films
 

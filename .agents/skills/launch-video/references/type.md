@@ -17,8 +17,8 @@ A kind is free to use. The sentence it was used on is not: see "Derive, do not c
 
 | The text is | Reach for | Because |
 | --- | --- | --- |
-| A statement the film makes | Word by word (one style for the whole film), or the whole line resolving | It lands at reading speed and then holds still |
-| Something a person types | Type on, fast, each character fading | Asking is an action (rule 7 of the skill) |
+| A statement the film makes | Word by word, or the whole line resolving | It lands at reading speed and then holds still |
+| Something a person types | Type on, fast, each character fading | Asking is an action, and typing is fast and smooth |
 | Spoken or narrated | Karaoke, timed to the words | The eye follows the voice |
 | A number or a one-word claim | Landing from enormous, or a count | Scale is the emphasis; nothing else is needed |
 | One of several (a list of options) | A swap in place, a wheel | The sentence stays; only the variable moves |
@@ -30,8 +30,12 @@ Size is decided before motion. A line is either the size of the frame, so the ty
 or small inside a world that fills the frame. A medium line centred on an empty ground is a
 slide, however it arrives.
 
-One way of arriving for the whole film, and at most one more for emphasis. The films differ from
-each other here, and are consistent within themselves ([films.md](films.md), "Motion personality").
+A film has a small family of reveals, not one. Two or three quiet ones, each given to the lines
+doing the same job (statements slide, claims beside a console switch on, a spoken line lights
+up), and one loud one, the film's own move, kept for the turn and the name. No reveal is on more
+than three or four lines. Firecrawl has four headlines and slides all four; a film with eleven
+lines that melted all eleven got the note "you used the same text reveal animation way too many
+times". The family stays in one character ([films.md](films.md), "Motion personality").
 
 ## A line arrives
 
@@ -45,7 +49,7 @@ each other here, and are consistent within themselves ([films.md](films.md), "Mo
 | Words from both sides | First words come 38 px from the right, later ones 48 to 62 px from the left; each fades in a frame, with a 5 to 8 px blur gone in 1.5 f; 4 to 5 f apart | Synteq "But deploying ... your code?" | `wordReveal` `slide` with `fade`; a second call with a negative `offset` for the words that come from the left |
 | Letters, staggered | Each letter fades and slides 24 px over 5.5 f, 2 f apart | Grok Bot "allo"; ElevenLabs letters behind its travelling bars (6 f) | `wordReveal` `slide` over `splitChars`, with `fade` |
 | Sliding in on a long tail | From outside the frame, blur 10 px to 0 in 12 f, 1.5x settling to 1x over about 40 f | Synteq "Thousands of", Gemini "Wait!" | `S.tw` on x, with `landFrom` |
-| Landing from enormous | On screen from its first frame at 2.9x; falls to size in 16 f on a quadratic. The two halves of a word can close a gap as it lands | Venmo "split" + "ting" | `landFrom` |
+| Landing from enormous | On screen from its first frame at 2.9x; falls to size in 16 f on a quadratic. The two halves of a word can close a gap as it lands. One word or a number only: on a four-word question it was reviewed as "horrible" | Venmo "split" + "ting" | `landFrom` |
 | Scattered letters assembling | Letters jump between spots at twice their size (cuts, not tweens), then snap into a line whose extra spacing closes over 15 f on expo out | Synteq "Building" | Recipe: `synteq-video/compositions/a-hook.html` |
 | Out of light | A giant line rises out of a glow into a hard cut (25 f); a closing line comes out of light and is then pushed in on slowly | Gemini "Describe it", Gemini's last line | Recipe: `rise` over a glow plate ([surfaces.md](surfaces.md)) |
 
@@ -64,6 +68,7 @@ card). In place is calmer and reads as a statement; re-centring reads as speech.
 | Keyed, with a caret | Text typed between measured marks, in the uneven rhythm of a person; a caret after the last character | Gemini fields, Synteq "You Just Build." over footage | Registry `typewriter`; `gemini-video/assets/gv.js` `GV.type` |
 | Retyped | The last word is deleted a character a frame and another typed in its place, about 6 f in all, while the line re-centres over 8 f | Venmo "skip the math" to "skip the hassle" | Recipe: `venmo-video/src/s3.ts`; registry `caret-swap` |
 | Code writing itself | Lines gather, one line types, more are inserted under a selection | Synteq build script | Registry `code-typing` |
+| Typed by width | A line of monospace is one element whose width grows a character at a time: no element per character | Doom on Vercel, the command in its console | `S.tw(el, {width: ['0ch', '58ch']}, a, b, steps(58))` on an element with `overflow: hidden` |
 | A streamed answer | Each line is uncovered left to right behind a 10% feathered edge in 5 to 9 f, linear, lines 4 to 11 f apart | Firecrawl chat | `softWipe` per line (`feather: 10`, `easing: ease.linear`); registry `streaming-text` |
 | A bubble growing with its words | Three typing dots pulse, then vanish one by one (9 f); the bubble widens as each word is added. A reply pill opens leftward word by word (12 f) | Grok Bot | Recipe: `grokbot-video-2/src/scenes/scene2-texting.ts`; registry `typing-indicator` |
 
@@ -127,8 +132,9 @@ and the right block on its left edge, so the words never re-space while they mov
 | Wiped by its own edges | The left edge pushes in, then both edges run off; or words are wiped from the left once the camera has passed them | Venmo, Gemini | A clip-path tween; `softWipe` for a soft edge |
 | Whipped, rows at different speeds | Two rows leave left, the top one twice as far (760 px against 390 px in 8.5 f) | Synteq "all working / together on" | Two `whipOut` calls |
 
-Exits are shorter than entrances, and a line never leaves before it has been read: 0.5 s plus
-0.3 s a word.
+Exits are shorter than entrances. A display line stays about one second after it has landed,
+1.3 s when it is two rows ([motion.md](motion.md), "Holds"): long enough to be read once at this
+size, and no longer.
 
 ## Setting type so it can move
 

@@ -74,6 +74,7 @@ Each is one move. The gallery (`g01` to `g08`) shows every one.
 | `drift` | The creep under a hold. |
 | `crossfade` | Two stacked elements. Never two captures of the same thing. |
 | `count` | A number rolling in place. |
+| `steps(n)` | An ease in `n` equal jumps, for text typed by width and for stepped pictures. |
 
 **Staging and shape**
 
@@ -129,6 +130,26 @@ bun run diff       # against the film's "launch.ref" (-- --at ... for a project,
 
 `"launch"` in a film's `package.json` sets its HyperFrames release, frame rate, output, reference
 and build command. A new film: `bun packages/kit/src/cli.ts new <name>` at the repository root.
+
+## What the build and the timeline refuse
+
+Three mistakes that cost an afternoon each are now errors:
+
+- **An element with a scene's own id** (`<div id="s04-wire">` inside scene `s04-wire`). The scene
+  script finds the host instead of the element, and the scene renders empty. `bun run build` fails.
+- **The same id twice in the film.** `bun run build` fails and names both places.
+- **A tween on a state value that was never declared** (`S.tw(st, {zoom: ...})` with no `zoom` in
+  `S.state({...})`). It used to set the number and redraw nothing; the scene script now throws,
+  and `bun run check` shows it.
+
+`bun run build` also deletes the built composition of a scene that has left the film.
+
+Two more that are not errors yet:
+
+- An effect that clones text (columns, echoes, trails) puts `data-layout-ignore` on the clones'
+  parent, or `check`'s layout audit reads every copy as its own text and takes minutes.
+- A tween by selector reaches only elements that exist when it is written. Cut or clone first,
+  then write the tweens.
 
 ## Adding to the kit
 
