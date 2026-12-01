@@ -1,4 +1,4 @@
-import {mkdir} from 'node:fs/promises';
+import {mkdir, readdir, unlink} from 'node:fs/promises';
 import path from 'node:path';
 import * as self from './index';
 
@@ -94,6 +94,28 @@ const kitFromGlobal: import('bun').BunPlugin = {
   },
 };
 
+/**
+ * Ids that would break the film at run time, caught when it is built: one used twice, or an
+ * element sharing a scene's own id (a scene script that looks it up gets the scene's host).
+ */
+const checkIds = (film: FilmSpec) => {
+  const scenes = new Set(film.scenes.map((scene) => scene.id));
+  const owner = new Map<string, string>();
+  const parts = [...film.scenes.map((scene) => ({where: scene.id, markup: scene.html})), {where: 'the film\'s media', markup: film.media ?? ''}];
+  for (const {where, markup} of parts) {
+    for (const [, id] of markup.matchAll(/(?<![\w-])id="([^"]+)"/g)) {
+      if (id === 'root' || id === 'main' || scenes.has(id)) {
+        throw new Error(`${where}: an element has the id "${id}", which ${scenes.has(id) ? 'is also the id of a scene' : 'the film reserves'}. Rename the element.`);
+      }
+      const first = owner.get(id);
+      if (first) {
+        throw new Error(`${where}: the id "${id}" is already used in ${first === where ? 'this scene' : first}. Ids are unique across the film: prefix each with its scene's id.`);
+      }
+      owner.set(id, where);
+    }
+  }
+};
+
 const bundle = async (entry: string, plugins: import('bun').BunPlugin[] = []) => {
   const result = await Bun.build({entrypoints: [entry], target: 'browser', format: 'iife', minify: false, sourcemap: 'none', plugins});
   if (!result.success) {
@@ -110,7 +132,15 @@ const bundle = async (entry: string, plugins: import('bun').BunPlugin[] = []) =>
 export const buildFilm = async (film: FilmSpec, dir: string) => {
   const s = (frames: number) => +(frames / film.fps).toFixed(6);
   const total = Math.max(...film.scenes.map((scene) => scene.from + scene.frames));
+  checkIds(film);
   await mkdir(path.join(dir, 'compositions'), {recursive: true});
+  // A scene that has left the film takes its built composition with it.
+  for (const name of await readdir(path.join(dir, 'compositions'))) {
+    const file = path.join(dir, 'compositions', name);
+    if (name.endsWith('.html') && !film.scenes.some((scene) => `${scene.id}.html` === name) && (await Bun.file(file).text()).startsWith('<!-- Built from ')) {
+      await unlink(file);
+    }
+  }
   await mkdir(path.join(dir, 'assets', 'vendor'), {recursive: true});
   const gsap = Bun.file(path.join(path.dirname(Bun.resolveSync('gsap/package.json', import.meta.dir)), 'dist', 'gsap.min.js'));
   await Bun.write(path.join(dir, 'assets', 'vendor', 'gsap.min.js'), gsap);

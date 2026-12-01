@@ -7,6 +7,14 @@ structure, and one of them is the loudest this subject can carry. The fields are
 
 Nothing is built for a storyline except its hero frame, as a still.
 
+## The pitch
+
+What is actually new, as a claim and its proof, in two plain sentences. Every fact in it has been
+checked against a primary source, and it has survived the question "could this be done an easier
+way?". All three storylines say this; they differ in how.
+
+> Claim. Proof.
+
 ## A. Name
 
 - **World:** what it is made of, and where in the subject that comes from. Ground, ink, the one
@@ -15,7 +23,7 @@ Nothing is built for a storyline except its hero frame, as a still.
 - **What the viewer sees and feels:** two sentences.
 - **First two seconds:**
 - **Hero frame:** one sentence. Built in `src/scenes/hero-a.ts`.
-- **The lines:** every authored word, in order.
+- **The lines:** every authored word, in order: the pitch, cut into lines.
 - **Its move:**
 - **Beats:** hook → … → end card
 - **Sound:**

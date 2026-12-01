@@ -50,7 +50,11 @@ export const typeOn = (
   els.forEach((el, i) => S.tw(el, {opacity: cover ? [1, 0] : [0, 1]}, at + i * per, at + i * per + fade, easing));
 };
 
-/** Type landing from enormous: it is on screen from the first frame, far too big, and falls to size. */
+/**
+ * Type landing from enormous: it is on screen from the first frame, far too big, and falls to size.
+ * For one word or a number that is the whole shot. A sentence landing this way reads as a zoom
+ * preset: let a sentence resolve (`rise`) or arrive by the word (`wordReveal`).
+ */
 export const landFrom = (S: Scene, el: El, o: {at: number; dur?: number; from?: number; easing?: Ease}) => {
   const {at, dur = 16, from = 2.9, easing = ease.quadOut} = o;
   S.tw(el, {scale: [from, 1]}, at, at + dur, easing);

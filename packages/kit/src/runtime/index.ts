@@ -1,4 +1,4 @@
-export {bezier, ease, type Ease} from './ease';
+export {bezier, ease, steps, type Ease} from './ease';
 export {clamp, lerp, mixRgb, seeded, span, zoomLerp} from './math';
 export {createScene, type Scene} from './scene';
 export {

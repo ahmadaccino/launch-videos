@@ -63,6 +63,12 @@ export const bezier = (x1: number, y1: number, x2: number, y2: number): Ease => 
 };
 
 /**
+ * A move in `n` equal jumps: text typed a character at a time, a picture that updates at a lower
+ * rate than the film.
+ */
+export const steps = (n: number): Ease => (t) => Math.floor(t * n + 1e-6) / n;
+
+/**
  * The curves the films are built on. Pick by what the thing is doing, not by
  * how it looked somewhere else.
  */

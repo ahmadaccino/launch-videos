@@ -114,6 +114,15 @@ def full_path(n):
     return path
 
 
+def project_fps():
+    """The film's own frame rate ("launch.fps" in its package.json), for labelling frames of a render."""
+    try:
+        with open(os.path.join(project_dir(), 'package.json')) as fh:
+            return float(json.load(fh).get('launch', {}).get('fps') or 30)
+    except (OSError, ValueError):
+        return 30.0
+
+
 def out_frames_dir():
     """Where tools/render.sh puts the project's half-scale frames."""
     return os.path.join(project_dir(), 'out', 'frames')

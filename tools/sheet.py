@@ -3,7 +3,8 @@
 
   sheet.py ref START END STEP   --ref NAME                 frames of the reference
   sheet.py pick F1 F2 ...       --ref NAME                 chosen reference frames
-  sheet.py out START END STEP   --project DIR              frames of your render (tools/render.sh)
+  sheet.py pick F1 F2 ...       --project DIR              chosen frames of your render (no --ref)
+  sheet.py out START END STEP   --project DIR              frames of your render (tools/frames.sh first)
   sheet.py cmp F1 F2 ...        --ref NAME [--project DIR] reference above, your render below
 
   options: --cols N (6)  --tw TILE_WIDTH (320)  --out PATH (/tmp/sheet.jpg)
@@ -75,7 +76,7 @@ def main():
     ap.add_argument('--crop', default=None)
     a = ap.parse_args()
     crop = tuple(int(v) for v in a.crop.split(',')) if a.crop else None
-    fps = lv.cfg()['fps'] if lv.has_ref() else 30
+    fps = lv.cfg()['fps'] if lv.has_ref() else lv.project_fps()
 
     def fit(im):
         return im.resize((a.tw, round(a.tw * im.height / im.width)), Image.LANCZOS)
@@ -89,7 +90,7 @@ def main():
         start, end, step = a.nums
         sheet = grid([tile(n, a.mode) for n in range(start, end + 1, step)], a.cols)
     elif a.mode == 'pick':
-        sheet = grid([tile(n, 'ref') for n in a.nums], a.cols)
+        sheet = grid([tile(n, 'ref' if lv.has_ref() else 'out') for n in a.nums], a.cols)
     else:
         pairs = []
         for n in a.nums:

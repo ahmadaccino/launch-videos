@@ -29,6 +29,7 @@ export const createScene = (id: string, fps = 30) => {
   const tl = gsap.timeline({paused: true});
   const s = (frames: number) => frames / fps;
   const seeded = new Set<string>();
+  const states = new WeakSet<object>();
   const renders: Array<() => void> = [];
   let building = true;
   const flush = () => {
@@ -74,6 +75,14 @@ export const createScene = (id: string, fps = 30) => {
      * property holds the nearer end, like a clamped interpolation.
      */
     tw(target: Target, props: Record<string, Pair>, from: number, to: number, easing: Ease = ease.out) {
+      // A tween on a state value that was never declared would set it without redrawing anything.
+      if (typeof target === 'object' && states.has(target)) {
+        for (const prop of Object.keys(props)) {
+          if (!(prop in target)) {
+            throw new Error(`${id}: this state has no "${prop}". Declare it in S.state({...}) before tweening it.`);
+          }
+        }
+      }
       const a: Record<string, number | string> = {};
       const b: Record<string, number | string> = {};
       for (const prop of Object.keys(props)) {
@@ -124,6 +133,7 @@ export const createScene = (id: string, fps = 30) => {
           },
         });
       }
+      states.add(proxy);
       return proxy;
     },
     /** Draw whatever depends on state. Runs whenever a state value changes. */

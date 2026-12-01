@@ -51,6 +51,7 @@
     softWipe: () => softWipe,
     span: () => span,
     spin: () => spin,
+    steps: () => steps,
     takeover: () => takeover,
     typeOn: () => typeOn,
     whipOut: () => whipOut,
@@ -117,6 +118,7 @@
     };
     return (x) => x <= 0 ? 0 : x >= 1 ? 1 : at(solve(x), y1, y2);
   };
+  var steps = (n) => (t) => Math.floor(t * n + 0.000001) / n;
   var ease = {
     out: bezier(0.16, 1, 0.3, 1),
     soft: bezier(0.33, 1, 0.68, 1),
@@ -154,6 +156,7 @@
     const tl = gsap.timeline({ paused: true });
     const s = (frames) => frames / fps;
     const seeded = new Set;
+    const states = new WeakSet;
     const renders = [];
     let building = true;
     const flush = () => {
@@ -189,6 +192,13 @@
         return el;
       },
       tw(target, props, from, to, easing = ease.out) {
+        if (typeof target === "object" && states.has(target)) {
+          for (const prop of Object.keys(props)) {
+            if (!(prop in target)) {
+              throw new Error(`${id}: this state has no "${prop}". Declare it in S.state({...}) before tweening it.`);
+            }
+          }
+        }
         const a = {};
         const b = {};
         for (const prop of Object.keys(props)) {
@@ -232,6 +242,7 @@
             }
           });
         }
+        states.add(proxy);
         return proxy;
       },
       render(fn) {
