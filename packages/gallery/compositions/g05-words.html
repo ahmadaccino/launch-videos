@@ -1,0 +1,132 @@
+<!-- Built from src/scenes/g05-words.ts; edit the source, not this file. -->
+<template>
+  <style>
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #g05-bg { position: absolute; inset: 0; background: #f4f3f0; }
+    .g05-line { position: absolute; left: 160px; font-family: Inter, sans-serif; font-size: 76px; font-weight: 500; letter-spacing: -0.035em; color: #14130f; white-space: nowrap; }
+    .g05-line .word { display: inline-block; }
+    #g05-a { top: 150px; }
+    #g05-b { top: 330px; }
+    #g05-c { top: 510px; }
+    #g05-d { top: 690px; }
+    #g05-slot { display: inline-block; position: relative; width: 520px; height: 1.2em; vertical-align: top; color: #d9480f; }
+    #g05-slot span { position: absolute; left: 0; top: 0; }
+    .g05-tag { position: absolute; left: 160px; font-family: Inter, sans-serif; font-size: 28px; font-weight: 500; letter-spacing: 0.01em; color: #6b675d; }
+  </style>
+  <div id="root" data-composition-id="g05-words" data-width="1920" data-height="1080">
+    <div id="g05-bg"></div>
+    <div class="g05-tag" style="top:106px">wordReveal, on</div>
+    <div id="g05-a" class="g05-line"><span id="g05-a-0" class="word">Each</span> <span id="g05-a-1" class="word">word</span> <span id="g05-a-2" class="word">can</span> <span id="g05-a-3" class="word">switch</span> <span id="g05-a-4" class="word">on</span> <span id="g05-a-5" class="word">with</span> <span id="g05-a-6" class="word">the</span> <span id="g05-a-7" class="word">beat</span></div>
+    <div class="g05-tag" style="top:286px">wordReveal, slide</div>
+    <div id="g05-b" class="g05-line"><span id="g05-b-0" class="word">or</span> <span id="g05-b-1" class="word">slide</span> <span id="g05-b-2" class="word">the</span> <span id="g05-b-3" class="word">last</span> <span id="g05-b-4" class="word">few</span> <span id="g05-b-5" class="word">pixels</span> <span id="g05-b-6" class="word">and</span> <span id="g05-b-7" class="word">stop</span></div>
+    <div class="g05-tag" style="top:466px">karaoke</div>
+    <div id="g05-c" class="g05-line"><span id="g05-c-0" class="word">or</span> <span id="g05-c-1" class="word">light</span> <span id="g05-c-2" class="word">up</span> <span id="g05-c-3" class="word">as</span> <span id="g05-c-4" class="word">it</span> <span id="g05-c-5" class="word">is</span> <span id="g05-c-6" class="word">being</span> <span id="g05-c-7" class="word">said</span></div>
+    <div class="g05-tag" style="top:646px">wordSwap</div>
+    <div id="g05-d" class="g05-line">Thousands of <span id="g05-slot"><span id="g05-s0">languages</span><span id="g05-s1">frameworks</span><span id="g05-s2">runtimes</span></span></div>
+  </div>
+  <script>
+(() => {
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
+    }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
+          });
+    }
+    if (canCache)
+      cache.set(mod, to);
+    return to;
+  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // launch-kit:@launch/kit/build
+  var require_build = __commonJS(function(exports, module) {
+    var text = () => "";
+    var same = (value) => value;
+    module.exports = { bandCss: text, buildFilm: async () => {}, css: text, defineFilm: same, defineScene: same, escapeHtml: same, gradientTextCss: text, grainCss: text, html: text, lobes: text, shimmerCss: text, shimmerTextCss: text, splitChars: text, splitWords: text, streaks: text, streaksCss: text, style: text };
+  });
+
+  // src/scenes/g05-words.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
+
+  // src/scenes/g05-words.ts
+  var import_build = __toESM(require_build(), 1);
+  var ON = "Each word can switch on with the beat";
+  var SLIDE = "or slide the last few pixels and stop";
+  var SAID = "or light up as it is being said";
+  var SWAPS = ["languages", "frameworks", "runtimes"];
+  var g05Words = import_build.defineScene({
+    id: "g05-words",
+    from: 310,
+    frames: 130,
+    runtime: "src/scenes/g05-words.runtime.ts",
+    css: import_build.css`
+    #g05-bg { position: absolute; inset: 0; background: #f4f3f0; }
+    .g05-line { position: absolute; left: 160px; font-family: Inter, sans-serif; font-size: 76px; font-weight: 500; letter-spacing: -0.035em; color: #14130f; white-space: nowrap; }
+    .g05-line .word { display: inline-block; }
+    #g05-a { top: 150px; }
+    #g05-b { top: 330px; }
+    #g05-c { top: 510px; }
+    #g05-d { top: 690px; }
+    #g05-slot { display: inline-block; position: relative; width: 520px; height: 1.2em; vertical-align: top; color: #d9480f; }
+    #g05-slot span { position: absolute; left: 0; top: 0; }
+    .g05-tag { position: absolute; left: 160px; font-family: Inter, sans-serif; font-size: 28px; font-weight: 500; letter-spacing: 0.01em; color: #6b675d; }
+  `,
+    html: import_build.html`
+    <div id="g05-bg"></div>
+    <div class="g05-tag" style="top:106px">wordReveal, on</div>
+    <div id="g05-a" class="g05-line">${import_build.splitWords(ON, "g05-a")}</div>
+    <div class="g05-tag" style="top:286px">wordReveal, slide</div>
+    <div id="g05-b" class="g05-line">${import_build.splitWords(SLIDE, "g05-b")}</div>
+    <div class="g05-tag" style="top:466px">karaoke</div>
+    <div id="g05-c" class="g05-line">${import_build.splitWords(SAID, "g05-c")}</div>
+    <div class="g05-tag" style="top:646px">wordSwap</div>
+    <div id="g05-d" class="g05-line">Thousands of <span id="g05-slot">${SWAPS.map((w, i) => `<span id="g05-s${i}">${w}</span>`).join("")}</span></div>
+  `
+  });
+
+  // src/scenes/g05-words.runtime.ts
+  var S = import_kit.createScene("g05-words", 30);
+  var n = (line) => line.split(" ").length;
+  import_kit.wordReveal(S, "g05-a", n(ON), { at: 4, style: "on" });
+  import_kit.wordReveal(S, "g05-b", n(SLIDE), { at: 22, style: "slide" });
+  S.tw("#g05-c", { opacity: [0, 1] }, 40, 46, import_kit.ease.linear);
+  import_kit.karaoke(S, "g05-c", n(SAID), { at: 48, per: 5 });
+  import_kit.rise(S, "#g05-d", { at: 58, dur: 10, y: 20, blur: 8 });
+  import_kit.wordSwap(S, SWAPS.map((_, i) => `#g05-s${i}`), { at: [78, 98] });
+  S.done(130);
+})();
+
+  </script>
+</template>

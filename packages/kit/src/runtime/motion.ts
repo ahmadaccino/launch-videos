@@ -1,5 +1,5 @@
 import {ease, type Ease} from './ease';
-import {zoomLerp} from './math';
+import {seeded, zoomLerp} from './math';
 import type {Scene} from './scene';
 
 type El = string | Element;
@@ -48,6 +48,40 @@ export const typeOn = (
 ) => {
   const {at, per, fade = 3, cover = false, easing = ease.quadOut} = o;
   els.forEach((el, i) => S.tw(el, {opacity: cover ? [1, 0] : [0, 1]}, at + i * per, at + i * per + fade, easing));
+};
+
+/** Type landing from enormous: it is on screen from the first frame, far too big, and falls to size. */
+export const landFrom = (S: Scene, el: El, o: {at: number; dur?: number; from?: number; easing?: Ease}) => {
+  const {at, dur = 16, from = 2.9, easing = ease.quadOut} = o;
+  S.tw(el, {scale: [from, 1]}, at, at + dur, easing);
+  S.init(el, {opacity: 0});
+  S.at(at, el, {opacity: 1});
+};
+
+/**
+ * Leave in a hurry, accelerating. It is made to run into a cut or a takeover:
+ * the element is still visible on its last frame unless `fade` is set.
+ */
+export const whipOut = (
+  S: Scene,
+  el: El,
+  o: {at: number; dur?: number; x?: number; y?: number; blur?: number; fade?: boolean},
+) => {
+  const {at, dur = 5, x = 0, y = -36, blur = 0, fade = false} = o;
+  S.tw(el, {x: [0, x], y: [0, y]}, at, at + dur, ease.inHard);
+  if (fade) {
+    S.tw(el, {opacity: [1, 0]}, at + dur * 0.4, at + dur, ease.linear);
+  }
+  if (blur) {
+    S.tw(el, {filter: ['blur(0px)', `blur(${blur}px)`]}, at, at + dur, ease.inHard);
+  }
+};
+
+/** A landed line steps up and dims as the next one arrives under it. */
+export const dimShift = (S: Scene, el: El, o: {at: number; dur?: number; y?: number; to?: number}) => {
+  const {at, dur = 17, y = -75, to = 0.48} = o;
+  S.tw(el, {y: [0, y]}, at, at + dur, ease.quint);
+  S.tw(el, {opacity: [1, to]}, at + 1, at + 3, ease.quadOut);
 };
 
 /** A press: dip and recover. */
@@ -235,3 +269,111 @@ export const gradientDrift = (
 };
 
 export {zoomLerp};
+
+/* --------------------------------- surfaces -------------------------------- */
+
+/**
+ * Keep a plate of blurred lobes alive (markup from `lobes` in `@launch/kit/build`).
+ * Every lobe wanders on its own slow loop and turns a little, so the field
+ * never repeats on screen. `amount` is how far a lobe strays, in percent of the
+ * plate: 2 to 3 for a glow that breathes, 9 for liquid. `period` is frames a loop.
+ */
+export const lobeDrift = (
+  S: Scene,
+  plate: HTMLElement,
+  o: {from: number; to: number; amount?: number; period?: number; turn?: number},
+) => {
+  const {from, to, amount = 9, period = 165, turn = 0.3} = o;
+  const lobes = (Array.from(plate.children) as HTMLElement[]).map((el, i) => ({
+    el,
+    x: Number(el.dataset.x),
+    y: Number(el.dataset.y),
+    rotate: Number(el.dataset.rotate ?? 0),
+    // each lobe gets its own direction and reach, fixed by its place in the list
+    sx: (i % 2 ? -1 : 1) * (0.5 + 0.6 * seeded(`lobe-x-${i}`)),
+    sy: (i % 3 ? 1 : -1) * (0.5 + 0.6 * seeded(`lobe-y-${i}`)),
+  }));
+  const st = S.state({f: from});
+  S.render(() => {
+    lobes.forEach((l, i) => {
+      const a = (st.f * Math.PI * 2) / period;
+      l.el.style.left = `${l.x + Math.sin(a + i * 1.7) * amount * l.sx}%`;
+      l.el.style.top = `${l.y + Math.cos(a / 1.2 + i * 2.3) * amount * l.sy}%`;
+      l.el.style.rotate = `${l.rotate + st.f * turn * l.sx}deg`;
+    });
+  });
+  S.tw(st, {f: [from, to]}, from, to, ease.linear);
+};
+
+/**
+ * Turn a plate of light rays (markup from `streaks`): the fan rotates a tenth
+ * of a degree a frame and the plate grows a hair, so it never sits still.
+ */
+export const spin = (S: Scene, plate: HTMLElement, o: {from: number; to: number; rate?: number; grow?: number}) => {
+  const {from, to, rate = 0.1, grow = 0.0015} = o;
+  const st = S.state({f: 0});
+  S.render(() => {
+    plate.style.setProperty('--spin', `${(st.f * rate).toFixed(3)}deg`);
+    plate.style.setProperty('--grow', (1 + st.f * grow).toFixed(4));
+  });
+  S.tw(st, {f: [0, to - from]}, from, to, ease.linear);
+};
+
+/** A colour floods the frame from a point: `el` is a small dot placed at that point. */
+export const flood = (S: Scene, el: El, o: {at: number; dur?: number; size: number; easing?: Ease}) => {
+  const {at, dur = 19, size, easing = ease.travel} = o;
+  S.init(el, {xPercent: -50, yPercent: -50});
+  S.tw(el, {scale: [0, size]}, at, at + dur, easing);
+};
+
+/** Reveal through a soft-edged circle growing from a point (px, in the element's own box). */
+export const iris = (
+  S: Scene,
+  el: HTMLElement,
+  o: {at: number; dur?: number; x: number; y: number; radius: number; feather?: number; easing?: Ease},
+) => {
+  const {at, dur = 16, x, y, radius, feather = 70, easing = ease.soft} = o;
+  const st = S.state({r: 0});
+  S.render(() => {
+    const mask = `radial-gradient(circle at ${x}px ${y}px, #000 ${Math.max(0, st.r - feather).toFixed(1)}px, transparent ${st.r.toFixed(1)}px)`;
+    el.style.maskImage = mask;
+    el.style.webkitMaskImage = mask;
+  });
+  S.tw(st, {r: [0, radius + feather]}, at, at + dur, easing);
+};
+
+/**
+ * A band of light crosses the frame over a change of scene. It approaches from
+ * below, and its core goes through the frame in about a quarter of `dur`,
+ * still accelerating. `from` and `to` are the band's y in px, both off-frame.
+ * Style the band with `bandCss`.
+ */
+export const lightBand = (S: Scene, el: El, o: {at: number; dur?: number; from: number; to: number; easing?: Ease}) => {
+  const {at, dur = 36, from, to, easing = ease.inHard} = o;
+  S.tw(el, {y: [from, to]}, at, at + dur, easing);
+};
+
+/**
+ * A highlight passes once across a row or a line of text. The element's CSS
+ * comes from `shimmerCss` (an overlay) or `shimmerTextCss` (the text itself).
+ */
+export const shimmer = (S: Scene, el: HTMLElement, o: {at: number; dur?: number}) => {
+  const {at, dur = 14} = o;
+  const st = S.state({x: -20});
+  S.render(() => el.style.setProperty('--shimmer', `${st.x.toFixed(2)}%`));
+  S.tw(st, {x: [-20, 120]}, at, at + dur, ease.linear);
+};
+
+/**
+ * Grain that shimmers: the texture (`grainCss`) steps to a new place every
+ * `every` frames. 1 is film grain; 2 or 3 is calmer.
+ */
+export const grainJitter = (S: Scene, el: HTMLElement, o: {from: number; to: number; every?: number}) => {
+  const {from, to, every = 1} = o;
+  const st = S.state({f: from});
+  S.render(() => {
+    const step = Math.floor(st.f / every);
+    el.style.backgroundPosition = `${(step * 73) % 211}px ${(step * 131) % 197}px`;
+  });
+  S.tw(st, {f: [from, to]}, from, to, ease.linear);
+};

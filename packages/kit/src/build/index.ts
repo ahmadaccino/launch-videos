@@ -1,5 +1,6 @@
 import {mkdir} from 'node:fs/promises';
 import path from 'node:path';
+import * as self from './index';
 
 /** One scene: a sub-composition with its own timeline. Times are in frames. */
 export type SceneSpec = {
@@ -28,6 +29,8 @@ export type FilmSpec = {
   /** Extra markup inside the root: audio, video plates. */
   readonly media?: string;
 };
+
+export {bandCss, gradientTextCss, grainCss, lobes, shimmerCss, shimmerTextCss, streaks, streaksCss} from './surfaces';
 
 export const defineScene = (scene: SceneSpec) => scene;
 export const defineFilm = (film: FilmSpec) => film;
@@ -70,17 +73,23 @@ const indent = (text: string, spaces: number) =>
 /**
  * Scenes share one copy of the kit (assets/vendor/launch-kit.js). A scene script
  * may also import constants from its own markup file; the build-only helpers it
- * pulls in with them are replaced by inert stand-ins.
+ * pulls in with them are replaced by inert stand-ins. The stand-ins are listed
+ * from this module's own exports, so a new helper can never be missing from them.
  */
+const inertBuild = () => {
+  const identity = new Set(['defineScene', 'defineFilm', 'escapeHtml']);
+  const entries = Object.keys(self)
+    .sort()
+    .map((name) => `${name}: ${name === 'buildFilm' ? 'async () => {}' : identity.has(name) ? 'same' : 'text'}`);
+  return `const text = () => ""; const same = (value) => value; module.exports = {${entries.join(', ')}};`;
+};
 const kitFromGlobal: import('bun').BunPlugin = {
   name: 'launch-kit-global',
   setup(build) {
     build.onResolve({filter: /^@launch\/kit(\/build)?$/}, (args) => ({path: args.path, namespace: 'launch-kit'}));
     build.onLoad({filter: /.*/, namespace: 'launch-kit'}, (args) => ({
       loader: 'js',
-      contents: args.path.endsWith('/build')
-        ? 'const text = () => ""; const same = (value) => value; module.exports = {css: text, html: text, style: text, splitChars: text, splitWords: text, escapeHtml: same, defineScene: same, defineFilm: same, buildFilm: async () => {}};'
-        : 'module.exports = window.LaunchKit;',
+      contents: args.path.endsWith('/build') ? inertBuild() : 'module.exports = window.LaunchKit;',
     }));
   },
 };

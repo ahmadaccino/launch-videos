@@ -79,6 +79,12 @@ export const ease = {
   in: bezier(0.5, 0, 0.9, 0.4),
   /** One shape carrying into the next: late start, decisive landing. */
   travel: bezier(0.68, 0, 0.2, 1),
+  /** A crisp slide that stops hard: type that arrives already sharp. */
+  sharp: bezier(0.19, 1, 0.22, 1),
+  /** Leaving in a hurry: an exit that accelerates into a cut. */
+  inHard: ((t) => t * t * t * t) as Ease,
+  /** A friendly arrival: a little past the mark, then back. */
+  back: bezier(0.34, 1.38, 0.64, 1),
   /** Drift and anything that must not call attention to itself. */
   linear: ((t) => t) as Ease,
   quadOut: ((t) => 1 - (1 - t) * (1 - t)) as Ease,

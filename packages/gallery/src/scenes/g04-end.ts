@@ -7,7 +7,7 @@ import {css, defineScene, html} from '@launch/kit/build';
  */
 export const g04End = defineScene({
   id: 'g04-end',
-  from: 310,
+  from: 726,
   frames: 90,
   runtime: 'src/scenes/g04-end.runtime.ts',
   css: css`

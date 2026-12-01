@@ -1,0 +1,91 @@
+<!-- Built from src/scenes/g07-surface.ts; edit the source, not this file. -->
+<template>
+  <style>
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #g07-bg { position: absolute; inset: 0; background: #f4f3f0; }
+    .g07-tile { position: absolute; width: 860px; height: 440px; border-radius: 36px; overflow: hidden; }
+    #g07-t0 { left: 80px; top: 70px; }
+    #g07-t1 { left: 980px; top: 70px; }
+    #g07-t2 { left: 80px; top: 570px; }
+    #g07-t3 { left: 980px; top: 570px; background: linear-gradient(120deg, #7a2e0e, #d9480f 45%, #f6a15a); }
+    #g07-grain { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.8%22%20numOctaves%3D%222%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220.33%200.34%200.33%200%200%200.33%200.34%200.33%200%200%200.33%200.34%200.33%200%200%200%200%200%200%201%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3CfeFuncG%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3CfeFuncB%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E"); mix-blend-mode: overlay; opacity: 0.25; }
+    .g07-tag { position: absolute; left: 36px; bottom: 28px; font-family: Inter, sans-serif; font-size: 28px; font-weight: 500; letter-spacing: 0.01em; color: #fff; }
+  </style>
+  <div id="root" data-composition-id="g07-surface" data-width="1920" data-height="1080">
+    <div id="g07-bg"></div>
+    <div id="g07-t0" class="g07-tile">
+      <div style="position:absolute;inset:0;overflow:hidden;background:#14130f"><div id="g07-glow" data-layout-allow-overflow style="position:absolute;inset:-12%;filter:blur(70px)"><div data-layout-allow-overflow data-x="30" data-y="62" data-rotate="0" style="position:absolute;left:30%;top:62%;width:62%;height:70%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#d9480f"></div><div data-layout-allow-overflow data-x="66" data-y="40" data-rotate="0" style="position:absolute;left:66%;top:40%;width:44%;height:56%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#f6a15a"></div><div data-layout-allow-overflow data-x="80" data-y="84" data-rotate="0" style="position:absolute;left:80%;top:84%;width:50%;height:60%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#7a2e0e"></div></div></div>
+      <div class="g07-tag">lobes + lobeDrift: a glow</div>
+    </div>
+    <div id="g07-t1" class="g07-tile">
+      <div style="position:absolute;inset:0;overflow:hidden;background:#b23c0c;filter:contrast(1.25) saturate(1.15)"><div id="g07-liquid" data-layout-allow-overflow style="position:absolute;inset:-12%;filter:blur(22px)"><div data-layout-allow-overflow data-x="20" data-y="36" data-rotate="0" style="position:absolute;left:20%;top:36%;width:30%;height:34%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#f6a15a"></div><div data-layout-allow-overflow data-x="60" data-y="24" data-rotate="0" style="position:absolute;left:60%;top:24%;width:56%;height:42%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#d9480f"></div><div data-layout-allow-overflow data-x="82" data-y="70" data-rotate="0" style="position:absolute;left:82%;top:70%;width:54%;height:62%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#5a200a"></div><div data-layout-allow-overflow data-x="38" data-y="80" data-rotate="0" style="position:absolute;left:38%;top:80%;width:50%;height:32%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#e8692a"></div><div data-layout-allow-overflow data-x="8" data-y="82" data-rotate="0" style="position:absolute;left:8%;top:82%;width:36%;height:50%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#7a2e0e"></div><div data-layout-allow-overflow data-x="26" data-y="50" data-rotate="0" style="position:absolute;left:26%;top:50%;width:15%;height:18%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#fde3c8"></div><div data-layout-allow-overflow data-x="62" data-y="6" data-rotate="0" style="position:absolute;left:62%;top:6%;width:74%;height:28%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#4a1a08"></div><div data-layout-allow-overflow data-x="44" data-y="46" data-rotate="0" style="position:absolute;left:44%;top:46%;width:26%;height:34%;translate:-50% -50%;rotate:0deg;border-radius:50%;background:#8a340f"></div></div></div>
+      <div class="g07-tag">lobes, hardened: liquid</div>
+    </div>
+    <div id="g07-t2" class="g07-tile">
+      <div id="g07-rays" style="position:absolute;inset:0;overflow:hidden;background:#d9480f"><div data-layout-allow-overflow style="position:absolute;inset:-12%;background:conic-gradient(from calc(224deg + var(--spin, 0deg) * 1) at 8% 112%, #d9480f 8.2deg, #7a2e0e 11.9deg, #d9480f 20.7deg, #14130f 29.7deg, #f08c4a 39.3deg, #f4f3f0 52.3deg, #f4f3f0 61.2deg, #f6c89b 68.8deg, #f08c4a 80.6deg, #d9480f 93.1deg, #f6c89b 100.6deg, #f4f3f0 105.9deg, #14130f 118.8deg, #d9480f 129.5deg, #f6c89b 141.8deg, #f4f3f0 152.3deg, #d9480f 159.9deg, #14130f 172.8deg, #7a2e0e 177.2deg, #d9480f 187.4deg, #d9480f 190.4deg, #14130f 198.6deg, #14130f 206.7deg, #f08c4a 210.5deg, #f4f3f0 213.5deg, #7a2e0e 218.3deg, #14130f 221.6deg, #d9480f 226.3deg, #f6c89b 234.6deg, #7a2e0e 240.9deg, #f08c4a 249.2deg, #f08c4a 252.2deg, #14130f 261.1deg, #14130f 273.2deg, #f08c4a 282.9deg, #f4f3f0 290.7deg, #14130f 299.2deg, #14130f 309.1deg, #7a2e0e 320.5deg, #d9480f 333.1deg, #f08c4a 343.9deg, #d9480f 350.4deg, #f6c89b 360.0deg, #14130f 360.0deg, #d9480f 360deg);filter:blur(10px);scale:var(--grow, 1);opacity:1"></div><div data-layout-allow-overflow style="position:absolute;inset:-12%;background:conic-gradient(from calc(331deg + var(--spin, 0deg) * -0.6) at 14% 112%, #f6c89b 10.8deg, #14130f 17.9deg, #f08c4a 22.6deg, #d9480f 33.2deg, #f08c4a 38.8deg, #7a2e0e 45.0deg, #14130f 51.1deg, #f08c4a 60.5deg, #f6c89b 67.1deg, #f6c89b 77.9deg, #f6c89b 90.3deg, #14130f 99.0deg, #7a2e0e 109.5deg, #f6c89b 120.4deg, #f08c4a 126.6deg, #f6c89b 131.2deg, #7a2e0e 143.0deg, #14130f 150.6deg, #7a2e0e 155.3deg, #f6c89b 168.5deg, #f6c89b 175.1deg, #f08c4a 180.5deg, #d9480f 188.8deg, #14130f 202.3deg, #f4f3f0 208.7deg, #f6c89b 212.6deg, #7a2e0e 223.1deg, #f08c4a 228.1deg, #14130f 237.6deg, #14130f 248.6deg, #f4f3f0 254.9deg, #7a2e0e 267.1deg, #f08c4a 271.7deg, #14130f 275.6deg, #14130f 283.7deg, #14130f 292.8deg, #7a2e0e 305.4deg, #f6c89b 310.9deg, #d9480f 318.6deg, #14130f 328.2deg, #7a2e0e 333.1deg, #d9480f 338.4deg, #14130f 351.3deg, #7a2e0e 358.0deg, #d9480f 360deg);filter:blur(10px);scale:var(--grow, 1);opacity:0.55"></div></div>
+      <div class="g07-tag">streaks + spin</div>
+    </div>
+    <div id="g07-t3" class="g07-tile">
+      <div id="g07-grain"></div>
+      <div class="g07-tag">grainCss + grainJitter</div>
+    </div>
+  </div>
+  <script>
+(() => {
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
+    }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
+          });
+    }
+    if (canCache)
+      cache.set(mod, to);
+    return to;
+  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // src/scenes/g07-surface.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
+  var S = import_kit.createScene("g07-surface", 30);
+  [0, 1, 2, 3].forEach((i) => import_kit.pop(S, `#g07-t${i}`, { at: i * 3, dur: 12, from: 0.94, blur: 10 }));
+  import_kit.lobeDrift(S, S.$("#g07-glow"), { from: 0, to: 100, amount: 3 });
+  import_kit.lobeDrift(S, S.$("#g07-liquid"), { from: 0, to: 100, amount: 9 });
+  import_kit.spin(S, S.$("#g07-rays"), { from: 0, to: 100 });
+  import_kit.grainJitter(S, S.$("#g07-grain"), { from: 0, to: 100 });
+  S.done(100);
+})();
+
+  </script>
+</template>

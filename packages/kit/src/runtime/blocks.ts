@@ -9,35 +9,95 @@ import type {Scene} from './scene';
  */
 
 /**
- * A line arriving word by word. The words are `#<prefix>-0 ... #<prefix>-<n-1>`
- * (write them with `splitWords`).
- *   blur  each word sharpens in place: quick, quiet, good for body lines
- *   rise  each word comes up from below its baseline: for a line that is the event
- *   ink   each word goes from faint to full: the line is there, then is said
+ * A line arriving piece by piece. The pieces are `#<prefix>-0 ... #<prefix>-<n-1>`:
+ * words (`splitWords`) or characters (`splitChars`).
+ *   blur   each sharpens in place: quick, quiet, good for body lines and captions
+ *   rise   each comes up from below its baseline: for a line that is the event
+ *   ink    each goes from faint to full: the line is there, then is said
+ *   on     each switches on, already sharp: a beat per word
+ *   slide  each switches on and slides the last few pixels on a hard stop: crisp, technical.
+ *          `offset` is the distance (negative comes from the left); `fade` frames soften the switch
  */
 export const wordReveal = (
   S: Scene,
   prefix: string,
   count: number,
-  o: {at: number; gap?: number; dur?: number; style?: 'blur' | 'rise' | 'ink'; easing?: Ease},
+  o: {
+    at: number;
+    gap?: number;
+    dur?: number;
+    style?: 'blur' | 'rise' | 'ink' | 'on' | 'slide';
+    offset?: number;
+    fade?: number;
+    easing?: Ease;
+  },
 ) => {
-  const {at, style = 'blur', easing = ease.out} = o;
-  const gap = o.gap ?? (style === 'ink' ? 2.5 : 2);
-  const dur = o.dur ?? (style === 'rise' ? 10 : 4);
+  const {at, style = 'blur', offset = 24, fade = 0} = o;
+  const gap = o.gap ?? {blur: 2, rise: 2, ink: 2.5, on: 3, slide: 5}[style];
+  const dur = o.dur ?? {blur: 4, rise: 10, ink: 4, on: 0, slide: 12}[style];
   for (let i = 0; i < count; i++) {
     const el = `#${prefix}-${i}`;
     const from = at + i * gap;
     if (style === 'blur') {
-      S.tw(el, {opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)']}, from, from + dur, easing);
+      S.tw(el, {opacity: [0, 1], filter: ['blur(6px)', 'blur(0px)']}, from, from + dur, o.easing ?? ease.out);
       S.at(from + dur, el, {filter: 'none'});
     } else if (style === 'rise') {
-      S.tw(el, {opacity: [0, 1], yPercent: [38, 0]}, from, from + dur, easing);
-    } else {
+      S.tw(el, {opacity: [0, 1], yPercent: [38, 0]}, from, from + dur, o.easing ?? ease.out);
+    } else if (style === 'ink') {
       S.tw(el, {opacity: [0.22, 1]}, from, from + dur, ease.linear);
+    } else {
+      if (fade > 0) {
+        S.tw(el, {opacity: [0, 1]}, from, from + fade, ease.linear);
+      } else {
+        S.init(el, {opacity: 0});
+        S.at(from, el, {opacity: 1});
+      }
+      if (style === 'slide') {
+        S.tw(el, {x: [offset, 0]}, from, from + dur, o.easing ?? ease.sharp);
+      }
     }
   }
-  /** The frame the last word has landed on. */
+  /** The frame the last piece has landed on. */
   return at + (count - 1) * gap + dur;
+};
+
+/**
+ * Words light up as they are said. `times` is the frame each word is spoken on;
+ * without it they light at a steady `per` frames each. `dim` is how faint the
+ * unspoken words sit.
+ */
+export const karaoke = (
+  S: Scene,
+  prefix: string,
+  count: number,
+  o: {at: number; per?: number; times?: readonly number[]; dim?: number; dur?: number},
+) => {
+  const {at, per = 5, times, dim = 0.28, dur = 4} = o;
+  for (let i = 0; i < count; i++) {
+    const from = times ? times[i] : at + i * per;
+    S.tw(`#${prefix}-${i}`, {opacity: [dim, 1]}, from, from + dur, ease.linear);
+  }
+};
+
+/**
+ * One word of a line is replaced in place: the old one leaves upward as the
+ * next comes up from below. `options` are stacked in one slot; `at` is the
+ * frame each one after the first arrives.
+ */
+export const wordSwap = (
+  S: Scene,
+  options: readonly string[],
+  o: {at: readonly number[]; dur?: number; travel?: number},
+) => {
+  const {at, dur = 4, travel = 30} = o;
+  options.forEach((el, i) => {
+    if (i > 0) {
+      S.tw(el, {opacity: [0, 1], yPercent: [travel, 0]}, at[i - 1], at[i - 1] + dur, ease.out);
+    }
+    if (i < options.length - 1) {
+      S.tw(el, {opacity: [1, 0], yPercent: [0, -travel]}, at[i] - dur * 0.4, at[i] + dur * 0.25, ease.in);
+    }
+  });
 };
 
 /**

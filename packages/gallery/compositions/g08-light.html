@@ -1,0 +1,88 @@
+<!-- Built from src/scenes/g08-light.ts; edit the source, not this file. -->
+<template>
+  <style>
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #g08-bg { position: absolute; inset: 0; background: #f4f3f0; }
+    .g08-tag { position: absolute; font-family: Inter, sans-serif; font-size: 28px; font-weight: 500; letter-spacing: 0.01em; color: #6b675d; }
+    #g08-status { position: absolute; left: 160px; top: 150px; font-family: Inter, sans-serif; font-size: 56px; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; background:linear-gradient(90deg, #8a867a calc(var(--shimmer, -20%) - 18%), #14130f var(--shimmer, -20%), #8a867a calc(var(--shimmer, -20%) + 18%));-webkit-background-clip:text;background-clip:text;color:transparent; }
+    #g08-row { position: absolute; left: 160px; top: 300px; width: 700px; height: 96px; border-radius: 28px; background: #14130f; overflow: hidden; }
+    #g08-row-light { position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg, transparent calc(var(--shimmer, -20%) - 18%), rgba(244, 243, 240, 0.38) var(--shimmer, -20%), transparent calc(var(--shimmer, -20%) + 18%)); }
+    #g08-word { position: absolute; left: 160px; top: 520px; font-family: Inter, sans-serif; font-size: 190px; font-weight: 800; letter-spacing: -0.06em; line-height: 1; white-space: nowrap; background:linear-gradient(90deg, #14130f 0%, #d9480f 40%, #f6a15a 60%, #14130f 100%);-webkit-background-clip:text;background-clip:text;color:transparent; background-size: 220% 100%; }
+    #g08-panel { position: absolute; left: 1040px; top: 130px; width: 720px; height: 440px; border-radius: 36px; background: linear-gradient(135deg, #d9480f, #7a2e0e); }
+    #g08-panel-text { position: absolute; left: 48px; bottom: 44px; font-family: Inter, sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.03em; color: #f4f3f0; }
+    #g08-band { position:absolute;left:-10%;top:0;width:120%;height:620px;background:linear-gradient(to bottom, transparent 0%, rgba(217, 72, 15, 0.55) 32%, #fff7ee 50%, rgba(217, 72, 15, 0.55) 68%, transparent 100%);filter:blur(36px); }
+    #g08-dot { position: absolute; left: 1500px; top: 800px; width: 4px; height: 4px; border-radius: 50%; background: #14130f; }
+  </style>
+  <div id="root" data-composition-id="g08-light" data-width="1920" data-height="1080">
+    <div id="g08-bg"></div>
+    <div class="g08-tag" style="left:160px;top:100px">shimmer, through text and over a row</div>
+    <div id="g08-status">Checking thirty thousand stores</div>
+    <div id="g08-row"><div id="g08-row-light"></div></div>
+    <div class="g08-tag" style="left:160px;top:470px">gradient text</div>
+    <div id="g08-word">Gradient</div>
+    <div class="g08-tag" style="left:1040px;top:80px">iris</div>
+    <div id="g08-panel"><div id="g08-panel-text">Through a soft circle</div></div>
+    <div class="g08-tag" style="left:1040px;top:640px">lightBand, then flood</div>
+    <div id="g08-band" data-layout-allow-overflow></div>
+    <div id="g08-dot" data-layout-allow-overflow></div>
+  </div>
+  <script>
+(() => {
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
+    }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
+          });
+    }
+    if (canCache)
+      cache.set(mod, to);
+    return to;
+  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // src/scenes/g08-light.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
+  var S = import_kit.createScene("g08-light", 30);
+  import_kit.shimmer(S, S.$("#g08-status"), { at: 4 });
+  import_kit.shimmer(S, S.$("#g08-row-light"), { at: 12 });
+  S.tw("#g08-word", { backgroundPosition: ["0% 50%", "100% 50%"] }, 10, 60, import_kit.ease.inOut);
+  import_kit.iris(S, S.$("#g08-panel"), { at: 30, x: 360, y: 220, radius: 430 });
+  import_kit.lightBand(S, "#g08-band", { at: 50, from: 1200, to: -760 });
+  import_kit.flood(S, "#g08-dot", { at: 84, size: 1100 });
+  S.done(110);
+})();
+
+  </script>
+</template>

@@ -23,14 +23,22 @@
     count: () => count,
     createScene: () => createScene,
     crossfade: () => crossfade,
+    dimShift: () => dimShift,
     drawOn: () => drawOn,
     drift: () => drift,
     ease: () => ease,
     endCard: () => endCard,
+    flood: () => flood,
     gradientDrift: () => gradientDrift,
+    grainJitter: () => grainJitter,
     inlineSwap: () => inlineSwap,
+    iris: () => iris,
+    karaoke: () => karaoke,
+    landFrom: () => landFrom,
     lerp: () => lerp,
     lift: () => lift,
+    lightBand: () => lightBand,
+    lobeDrift: () => lobeDrift,
     mixRgb: () => mixRgb,
     morphPath: () => morphPath,
     pop: () => pop,
@@ -39,11 +47,15 @@
     rippleRank: () => rippleRank,
     rise: () => rise,
     seeded: () => seeded,
+    shimmer: () => shimmer,
     softWipe: () => softWipe,
     span: () => span,
+    spin: () => spin,
     takeover: () => takeover,
     typeOn: () => typeOn,
+    whipOut: () => whipOut,
     wordReveal: () => wordReveal,
+    wordSwap: () => wordSwap,
     zoomLerp: () => zoomLerp
   });
 
@@ -112,6 +124,9 @@
     whip: bezier(0.83, 0, 0.17, 1),
     in: bezier(0.5, 0, 0.9, 0.4),
     travel: bezier(0.68, 0, 0.2, 1),
+    sharp: bezier(0.19, 1, 0.22, 1),
+    inHard: (t) => t * t * t * t,
+    back: bezier(0.34, 1.38, 0.64, 1),
     linear: (t) => t,
     quadOut: (t) => 1 - (1 - t) * (1 - t),
     quint: bezier(0.22, 1, 0.36, 1),
@@ -268,6 +283,27 @@
     const { at, per, fade = 3, cover = false, easing = ease.quadOut } = o;
     els.forEach((el, i) => S.tw(el, { opacity: cover ? [1, 0] : [0, 1] }, at + i * per, at + i * per + fade, easing));
   };
+  var landFrom = (S, el, o) => {
+    const { at, dur = 16, from = 2.9, easing = ease.quadOut } = o;
+    S.tw(el, { scale: [from, 1] }, at, at + dur, easing);
+    S.init(el, { opacity: 0 });
+    S.at(at, el, { opacity: 1 });
+  };
+  var whipOut = (S, el, o) => {
+    const { at, dur = 5, x = 0, y = -36, blur = 0, fade = false } = o;
+    S.tw(el, { x: [0, x], y: [0, y] }, at, at + dur, ease.inHard);
+    if (fade) {
+      S.tw(el, { opacity: [1, 0] }, at + dur * 0.4, at + dur, ease.linear);
+    }
+    if (blur) {
+      S.tw(el, { filter: ["blur(0px)", `blur(${blur}px)`] }, at, at + dur, ease.inHard);
+    }
+  };
+  var dimShift = (S, el, o) => {
+    const { at, dur = 17, y = -75, to = 0.48 } = o;
+    S.tw(el, { y: [0, y] }, at, at + dur, ease.quint);
+    S.tw(el, { opacity: [1, to] }, at + 1, at + 3, ease.quadOut);
+  };
   var press = (S, el, o) => {
     const { at, depth = 0.92, down = 3, up = 6 } = o;
     S.keys(el, "scale", [at, at + down, at + down + up], [1, depth, 1], ease.inOut);
@@ -374,24 +410,116 @@
     });
     S.tw(st, { t: [0, 1] }, from, to, ease.linear);
   };
+  var lobeDrift = (S, plate, o) => {
+    const { from, to, amount = 9, period = 165, turn = 0.3 } = o;
+    const lobes = Array.from(plate.children).map((el, i) => ({
+      el,
+      x: Number(el.dataset.x),
+      y: Number(el.dataset.y),
+      rotate: Number(el.dataset.rotate ?? 0),
+      sx: (i % 2 ? -1 : 1) * (0.5 + 0.6 * seeded(`lobe-x-${i}`)),
+      sy: (i % 3 ? 1 : -1) * (0.5 + 0.6 * seeded(`lobe-y-${i}`))
+    }));
+    const st = S.state({ f: from });
+    S.render(() => {
+      lobes.forEach((l, i) => {
+        const a = st.f * Math.PI * 2 / period;
+        l.el.style.left = `${l.x + Math.sin(a + i * 1.7) * amount * l.sx}%`;
+        l.el.style.top = `${l.y + Math.cos(a / 1.2 + i * 2.3) * amount * l.sy}%`;
+        l.el.style.rotate = `${l.rotate + st.f * turn * l.sx}deg`;
+      });
+    });
+    S.tw(st, { f: [from, to] }, from, to, ease.linear);
+  };
+  var spin = (S, plate, o) => {
+    const { from, to, rate = 0.1, grow = 0.0015 } = o;
+    const st = S.state({ f: 0 });
+    S.render(() => {
+      plate.style.setProperty("--spin", `${(st.f * rate).toFixed(3)}deg`);
+      plate.style.setProperty("--grow", (1 + st.f * grow).toFixed(4));
+    });
+    S.tw(st, { f: [0, to - from] }, from, to, ease.linear);
+  };
+  var flood = (S, el, o) => {
+    const { at, dur = 19, size, easing = ease.travel } = o;
+    S.init(el, { xPercent: -50, yPercent: -50 });
+    S.tw(el, { scale: [0, size] }, at, at + dur, easing);
+  };
+  var iris = (S, el, o) => {
+    const { at, dur = 16, x, y, radius, feather = 70, easing = ease.soft } = o;
+    const st = S.state({ r: 0 });
+    S.render(() => {
+      const mask = `radial-gradient(circle at ${x}px ${y}px, #000 ${Math.max(0, st.r - feather).toFixed(1)}px, transparent ${st.r.toFixed(1)}px)`;
+      el.style.maskImage = mask;
+      el.style.webkitMaskImage = mask;
+    });
+    S.tw(st, { r: [0, radius + feather] }, at, at + dur, easing);
+  };
+  var lightBand = (S, el, o) => {
+    const { at, dur = 36, from, to, easing = ease.inHard } = o;
+    S.tw(el, { y: [from, to] }, at, at + dur, easing);
+  };
+  var shimmer = (S, el, o) => {
+    const { at, dur = 14 } = o;
+    const st = S.state({ x: -20 });
+    S.render(() => el.style.setProperty("--shimmer", `${st.x.toFixed(2)}%`));
+    S.tw(st, { x: [-20, 120] }, at, at + dur, ease.linear);
+  };
+  var grainJitter = (S, el, o) => {
+    const { from, to, every = 1 } = o;
+    const st = S.state({ f: from });
+    S.render(() => {
+      const step = Math.floor(st.f / every);
+      el.style.backgroundPosition = `${step * 73 % 211}px ${step * 131 % 197}px`;
+    });
+    S.tw(st, { f: [from, to] }, from, to, ease.linear);
+  };
   // ../packages/kit/src/runtime/blocks.ts
   var wordReveal = (S, prefix, count, o) => {
-    const { at, style = "blur", easing = ease.out } = o;
-    const gap = o.gap ?? (style === "ink" ? 2.5 : 2);
-    const dur = o.dur ?? (style === "rise" ? 10 : 4);
+    const { at, style = "blur", offset = 24, fade = 0 } = o;
+    const gap = o.gap ?? { blur: 2, rise: 2, ink: 2.5, on: 3, slide: 5 }[style];
+    const dur = o.dur ?? { blur: 4, rise: 10, ink: 4, on: 0, slide: 12 }[style];
     for (let i = 0;i < count; i++) {
       const el = `#${prefix}-${i}`;
       const from = at + i * gap;
       if (style === "blur") {
-        S.tw(el, { opacity: [0, 1], filter: ["blur(6px)", "blur(0px)"] }, from, from + dur, easing);
+        S.tw(el, { opacity: [0, 1], filter: ["blur(6px)", "blur(0px)"] }, from, from + dur, o.easing ?? ease.out);
         S.at(from + dur, el, { filter: "none" });
       } else if (style === "rise") {
-        S.tw(el, { opacity: [0, 1], yPercent: [38, 0] }, from, from + dur, easing);
-      } else {
+        S.tw(el, { opacity: [0, 1], yPercent: [38, 0] }, from, from + dur, o.easing ?? ease.out);
+      } else if (style === "ink") {
         S.tw(el, { opacity: [0.22, 1] }, from, from + dur, ease.linear);
+      } else {
+        if (fade > 0) {
+          S.tw(el, { opacity: [0, 1] }, from, from + fade, ease.linear);
+        } else {
+          S.init(el, { opacity: 0 });
+          S.at(from, el, { opacity: 1 });
+        }
+        if (style === "slide") {
+          S.tw(el, { x: [offset, 0] }, from, from + dur, o.easing ?? ease.sharp);
+        }
       }
     }
     return at + (count - 1) * gap + dur;
+  };
+  var karaoke = (S, prefix, count, o) => {
+    const { at, per = 5, times, dim = 0.28, dur = 4 } = o;
+    for (let i = 0;i < count; i++) {
+      const from = times ? times[i] : at + i * per;
+      S.tw(`#${prefix}-${i}`, { opacity: [dim, 1] }, from, from + dur, ease.linear);
+    }
+  };
+  var wordSwap = (S, options, o) => {
+    const { at, dur = 4, travel = 30 } = o;
+    options.forEach((el, i) => {
+      if (i > 0) {
+        S.tw(el, { opacity: [0, 1], yPercent: [travel, 0] }, at[i - 1], at[i - 1] + dur, ease.out);
+      }
+      if (i < options.length - 1) {
+        S.tw(el, { opacity: [1, 0], yPercent: [0, -travel] }, at[i] - dur * 0.4, at[i] + dur * 0.25, ease.in);
+      }
+    });
   };
   var inlineSwap = (S, slot, o) => {
     const { at, width, dur = 12, gapEm = 0.18 } = o;
