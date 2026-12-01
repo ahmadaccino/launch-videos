@@ -1,0 +1,197 @@
+<!-- Built from src/scenes/s05-end.ts; edit the source, not this file. -->
+<template>
+  <style>
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+      #s05-paper { position: absolute; inset: 0; background: #f4f3ef; }
+      #s05-dark { position: absolute; inset: 0; background: #101110; }
+      #s05-band { position:absolute;left:-10%;top:0;width:120%;height:760px;background:linear-gradient(to bottom, transparent 0%, #ff7f1b 32%, #ffffd7 50%, #ff7f1b 68%, transparent 100%);filter:blur(46px); }
+      #s05-band2 { position:absolute;left:-10%;top:0;width:120%;height:1100px;background:linear-gradient(to bottom, transparent 0%, #8b0000 32%, #ff0000 50%, #8b0000 68%, transparent 100%);filter:blur(70px); }
+      #s05-group { position: absolute; inset: 0; }
+      
+    .ln { position: absolute; color: #f4f3ef; font-family:system-ui, sans-serif;font-weight:700;font-size:100px;line-height:1;letter-spacing:-0.05em;white-space:nowrap; }
+    .ln b { font-weight: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 0.06em 0.14em 0; background-image: linear-gradient(90deg, #ff0000 0%, #ff7f1b 38%, #ffff47 72%, #ffffd7 100%); }
+
+      
+    .wl { position: absolute; color: #f4f3ef; font-family:system-ui, sans-serif;font-weight:700;font-size:100px;line-height:1;letter-spacing:-0.05em;white-space:nowrap; }
+    .wl .word { display: inline-block; }
+    .wl .lit { -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.14em; background-image: linear-gradient(90deg, #ff0000 0%, #ff7f1b 38%, #ffff47 72%, #ffffd7 100%); }
+
+      .s05-sub { position: absolute; left: 0; width: 1920px; text-align: center; font-family: system-ui, sans-serif; white-space: nowrap; opacity: 0; }
+      #s05-credit { top: 640px; font-size: 58px; font-weight: 650; letter-spacing: -0.02em; color: #f4f3ef; }
+      #s05-credit b { font-weight: inherit; background: linear-gradient(90deg, #ff0000, #ff7f1b 55%, #ffff47); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      #s05-url { top: 748px; font-size: 42px; color: #bcbcb5; }
+  </style>
+  <div id="root" data-composition-id="s05-end" data-width="1920" data-height="1080">
+    <div id="s05-paper"></div>
+    <div id="s05-dark"></div>
+    <div id="s05-band2" data-layout-allow-overflow></div>
+    <div id="s05-band" data-layout-allow-overflow></div>
+    <div id="s05-group">
+      <div id="s05-a" class="wl" data-layout-allow-overflow style="top:366px;font-size:150px;left:0;width:1920px;text-align:center"><span id="s05-a-0" class="word">The</span> <span id="s05-a-1" class="word">whole</span> <span id="s05-a-2" class="word">function</span></div>
+      <div id="s05-b" class="wl" data-layout-allow-overflow style="top:536px;font-size:150px;left:0;width:1920px;text-align:center"><span id="s05-b-0" class="word">is</span> <span id="s05-b-1" class="word lit" style="background-size:200% 100%;background-position:0% 0">102</span> <span id="s05-b-2" class="word lit" style="background-size:200% 100%;background-position:100% 0">lines</span></div>
+      <div id="s05-mark" class="ln" data-layout-allow-overflow style="top:270px;height:357px;font-size:230px;left:0;width:1920px;text-align:center"><span style="display:block;padding-top:55px">Doom on Vercel</span></div>
+      <div id="s05-credit" class="s05-sub">Linux inside a Vercel Function, built on <b>Unkernel</b></div>
+      <div id="s05-url" class="s05-sub">github.com/ahmadaccino/doom-on-vercel</div>
+    </div>
+  </div>
+  <script>
+(() => {
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
+    }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
+          });
+    }
+    if (canCache)
+      cache.set(mod, to);
+    return to;
+  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // src/scenes/s05-end.runtime.ts
+  var import_kit2 = __toESM(require_kit(), 1);
+
+  // src/lib/fx.ts
+  var import_kit = __toESM(require_kit(), 1);
+  var mulberry = (seed) => () => {
+    seed = seed + 1831565813 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  var meltDelays = (columns, seed) => {
+    const rand = mulberry(seed);
+    const y = [-Math.floor(rand() * 16)];
+    for (let i = 1;i < columns; i++) {
+      y.push(import_kit.clamp(y[i - 1] + Math.floor(rand() * 3) - 1, -15, 0));
+    }
+    return y;
+  };
+  var fallWhole = (delay, tics) => {
+    let y = delay;
+    for (let t = 0;t < tics; t++) {
+      y += y < 0 ? 1 : y < 16 ? y + 1 : 8;
+    }
+    return Math.max(0, y);
+  };
+  var meltFall = (delay, tics) => {
+    const whole = Math.floor(tics);
+    const a = fallWhole(delay, whole);
+    return a + (fallWhole(delay, whole + 1) - a) * (tics - whole);
+  };
+  var melt = (S, el, o = {}) => {
+    const { column = 12, lines = 72, seed = 1 } = o;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    const count = Math.ceil(w / column);
+    const source = document.createElement("div");
+    source.style.cssText = `position:absolute;left:0;top:0;width:${w}px;height:${h}px;`;
+    while (el.firstChild) {
+      source.appendChild(el.firstChild);
+    }
+    source.style.background = getComputedStyle(el).backgroundColor;
+    el.style.background = "transparent";
+    const delays = meltDelays(count, seed);
+    const strips = [];
+    for (let i = 0;i < count; i++) {
+      const strip = document.createElement("div");
+      strip.style.cssText = `position:absolute;left:${i * column}px;top:0;width:${column}px;height:${h}px;overflow:hidden;`;
+      const copy = source.cloneNode(true);
+      copy.style.left = `${-i * column}px`;
+      strip.appendChild(copy);
+      el.appendChild(strip);
+      strips.push(strip);
+    }
+    el.style.overflow = "hidden";
+    el.setAttribute("data-layout-ignore", "");
+    const unit = h / lines;
+    const total = 15 + 5 + Math.ceil(Math.max(0, lines - 31) / 8) + 1;
+    const st = S.state({ arrive: 1, leave: 0 });
+    let was = "";
+    S.render(() => {
+      const key = `${st.arrive}|${st.leave}`;
+      if (key === was) {
+        return;
+      }
+      was = key;
+      const toGo = (1 - st.arrive) * total;
+      const gone = st.leave * total;
+      for (let i = 0;i < count; i++) {
+        const up = st.arrive < 1 ? meltFall(delays[i], toGo) : 0;
+        const down = st.leave > 0 ? meltFall(delays[i], gone) : 0;
+        const y = Math.min(lines, down) - Math.min(lines, up);
+        strips[i].style.translate = `0 ${(y * unit).toFixed(1)}px`;
+      }
+    });
+    return {
+      total,
+      arrive(from, to, easing = import_kit.ease.linear) {
+        S.tw(st, { arrive: [0, 1] }, from, to, easing);
+        return this;
+      },
+      leave(from, to, easing = import_kit.ease.linear) {
+        S.tw(st, { leave: [0, 1] }, from, to, easing);
+        return this;
+      }
+    };
+  };
+
+  // src/scenes/s05-end.runtime.ts
+  var S = import_kit2.createScene("s05-end", 30);
+  import_kit2.lightBand(S, "#s05-band2", { at: 0, dur: 32, from: 1250, to: -1300, easing: import_kit2.ease.in });
+  import_kit2.lightBand(S, "#s05-band", { at: 2, dur: 30, from: 1200, to: -900, easing: import_kit2.ease.in });
+  var dark = S.$("#s05-dark");
+  var edge = S.state({ y: 130 });
+  S.render(() => {
+    const mask = `linear-gradient(to top, #000 ${(100 - edge.y - 26).toFixed(2)}%, transparent ${(100 - edge.y).toFixed(2)}%)`;
+    dark.style.maskImage = mask;
+    dark.style.webkitMaskImage = mask;
+  });
+  S.tw(edge, { y: [130, -30] }, 4, 32, import_kit2.ease.in);
+  import_kit2.wordReveal(S, "s05-a", 3, { at: 20, style: "blur", gap: 2, dur: 5 });
+  import_kit2.wordReveal(S, "s05-b", 3, { at: 27, style: "blur", gap: 2, dur: 5 });
+  import_kit2.lift(S, "#s05-a", { at: 78, dur: 9 });
+  import_kit2.lift(S, "#s05-b", { at: 79, dur: 9 });
+  melt(S, S.$("#s05-mark"), { seed: 35 }).arrive(86, 102);
+  for (const [id, at] of [["#s05-credit", 100], ["#s05-url", 106]]) {
+    S.tw(id, { opacity: [0, 1], y: [18, 0], filter: ["blur(8px)", "blur(0px)"] }, at, at + 14, import_kit2.ease.out);
+    S.at(at + 14, id, { filter: "none" });
+  }
+  import_kit2.drift(S, "#s05-group", { from: 86, to: 192, amount: 0.025 });
+  S.done(192);
+})();
+
+  </script>
+</template>

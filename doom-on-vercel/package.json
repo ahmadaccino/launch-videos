@@ -1,0 +1,29 @@
+{
+  "name": "doom-on-vercel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "lv dev",
+    "build": "lv build",
+    "lint": "lv lint",
+    "check": "lv check",
+    "snapshot": "lv snapshot",
+    "render": "lv render",
+    "diff": "lv diff",
+    "typecheck": "tsc --noEmit"
+  },
+  "launch": {
+    "hyperframes": "0.10.2",
+    "fps": 30,
+    "out": "out/doom-on-vercel.mp4",
+    "build": "bun src/film.ts"
+  },
+  "dependencies": {
+    "@launch/kit": "workspace:*",
+    "gsap": "3.15.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "5.9.3"
+  }
+}
