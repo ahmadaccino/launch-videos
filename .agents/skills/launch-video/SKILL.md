@@ -18,7 +18,8 @@ A launch film is an idea made into pictures, with the real product inside it.
 **Invent the film.** The world it happens in, the picture that explains the idea, the words it
 says, the frame a viewer would screenshot. None of that is in the product. All of it is made for
 the film, out of the subject (what the thing is, where it comes from, what it is like to use),
-and it is as bold as the subject can carry.
+and it is as bold as the subject can carry. From the product's design the film may take its
+typeface and its colours, and nothing more.
 
 **Keep the product true.** Every screen, control, number and claim is the real one.
 
@@ -62,9 +63,10 @@ references: that is the bar.
 
 1. **An idea you can draw.** One sentence, and one frame that says it without the sentence: the
    hero frame. It is decided first and the film is built towards it.
-2. **A world of its own.** Ground, light, material and type come from the subject: its medium,
-   its era, where it is used, what it is made of. Never from the product's stylesheet: an
-   interface's tokens style the interface. Never a dark or pale void with small things floating in it.
+2. **A world of its own.** From the product's design the film may take its typeface and its
+   colours. Nothing more: not its layout, spacing, borders, surfaces or scale. The ground, the
+   material, the light and the composition are made for the film, from the subject: its medium,
+   its era, where it is used. Never a dark or pale void with small things floating in it.
 3. **Show it happening; never label it.** An explanation becomes a picture of the thing occurring,
    at scale. Boxes with captions, tags on wires and arrows are a diagram, however the camera moves.
 4. **The film speaks.** A few authored lines, a few words each, set as type that acts: it fills

@@ -26,8 +26,9 @@ and `hero-c`: the hero frame of each storyline, with nothing moving. `bun run sn
 writes them. They are replaced by the film's scenes once a storyline is picked. A still is a
 scene whose timeline is one line: `createScene('hero-a', 30).done(60)`.
 
-`world.ts` and `product.ts` are separate on purpose: the film's look is invented for the film,
-and the product's tokens only ever style the product. (`tsa-precheck` has one `brand.ts`, because
+`world.ts` and `product.ts` are separate on purpose. The film's world may use the product's
+typeface and colours; the rest of the product's design (spacing, radii, borders, surfaces) only
+ever styles the product. (`tsa-precheck` has one `brand.ts`, because
 an America.gov film's world is America.gov's own.)
 
 A scene's timeline (`tsa-precheck/src/scenes/s04-signoff.runtime.ts`):

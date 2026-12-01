@@ -12,7 +12,7 @@ clear the bar: two of the frames on `assets/hero-wall.jpg` are from the TSA PreC
 
 ## Its world
 
-America.gov's own, with nothing added.
+America.gov's typeface and colours, with nothing added.
 
 - **Grounds:** white, navy, and a paper so slight it reads as white
   (`linear-gradient(115deg, #fff 4%, #f4f5f3)`). A change of ground is caused by a press: send

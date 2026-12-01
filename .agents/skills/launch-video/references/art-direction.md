@@ -60,7 +60,9 @@ mascot inside "Give your ... a phone", Synteq puts an icon inside "But deploying
 the frame; it is not Firecrawl's dashboard. Gemini's is light on black; it is not AI Studio's
 grey. Synteq's is paper, photographs of developers and a red flash. Some films keep one ground and
 change it once at the turn (Firecrawl, TSA, Grok Bot); some visit a dozen (Synteq, Venmo,
-Gemini). None of them takes its ground from the product's stylesheet.
+Gemini). What they take from the product's design is its colours and its type: Firecrawl's
+orange is its flame's, Venmo's blue and Synteq's red are their wordmarks', TSA's navy and serif
+are America.gov's. None of them takes anything else: not the layout, not the page.
 
 **The camera tells you what matters.** It moves in on what must be read, holds while it is read,
 and moves on to where the next action happens. A press or a cursor causes the next shot.
@@ -79,9 +81,15 @@ blur, and kept to it ([films.md](films.md), "Motion personality").
 Five things are invented for every film. They are written into each of the three storylines
 before anything is built, and none of them comes from the product's interface.
 
-### 1. The world: from the subject, not the stylesheet
+### 1. The world: the product's type and colours, then the subject
 
-The subject is the thing itself and the life around it, not its settings page. Ask:
+From the product's design the film may take two things: its **typeface** and its **colours**.
+Nothing more: not its layout, its spacing, its radii and borders, its surface greys, its shadows
+or the size it draws things at. Those were chosen for an interface read at arm's length; a film
+chooses its own for a frame (`/hyperframes` `references/look.md`, "Brand, not layout").
+
+Everything else in the world comes from the subject: the thing itself and the life around it,
+not its settings page. Ask:
 
 - What is it **made of**? Pixels, paper, sound, money, a map, a voice, a terminal, a road.
 - What **era and culture** does it come from? A 1993 DOS game, a government form, a group chat.
@@ -104,9 +112,11 @@ and lifted, light blooms, pixels step, a terminal prints.
 | ElevenLabs | Gradients with film grain, product photography | Prompt cards, pickers and nodes floating in it |
 | TSA PreCheck | America.gov's own paper, navy and serif | A composer, a ZIP field, a map, a sheet, each filling the frame |
 
-The product's tokens style the product. When a film takes them as its whole look, the result is
-the product's page with a camera on it. America.gov films look like America.gov because that
-brand is a designed world; a demo page's default dark theme is not one.
+A colour taken from the brand has to become something in the film: a plate the size of the
+frame, a flood, a numeral, the one accent. A grey that separated two panels in an interface
+becomes nothing. The diagram film took all of it: the page's ground, its three surface steps, its
+2 px borders, its radii and its small labels, and the result was the product's page with a camera
+on it.
 
 ### 2. The device: a picture, not a diagram
 
@@ -171,7 +181,7 @@ wall. The same story, with the five things invented (a direction; this version i
 
 | | As built | Directed |
 | --- | --- | --- |
-| World | The player page's dark theme: `#111111`, small Inter labels, 2 px borders | The game's own screen: a 320 x 200 grid, its palette, the red of its status bar as the accent, type on that grid. The web page appears once, small, and is left behind |
+| World | The player page's whole design: its `#111111` ground, surface steps, 2 px borders, radii and small labels | The game's own screen: its 320 x 200 grid, its palette, the red of its status bar as the accent. The page lends its typeface and nothing else; it appears once, small, and is left behind |
 | The click goes in | A tag `"f"` riding a line labelled "WebSocket" | The whole message, at the size of the frame: one letter, `"f"`. Line: "One letter goes in." |
 | The machine | Three boxes, one inside the other, each with its name and two captions | Three full frames of what each layer really runs or prints: the Durable Object's `evdev.key(29, true)`, the guest's `Linux 7.3.4+ aarch64`, the game's `DOOM_AARCH64_READY 320x200`. The camera falls through them |
 | The shot | The pistol fires in a screen inside the innermost box | The muzzle flash is the frame: the one full-frame colour event |
@@ -207,7 +217,8 @@ each answer should be one the other films would give differently.
    object carries the viewer across it?
 5. **The world.** What is it made of, and where did that come from in the subject? Which grounds,
    which one accent, and where is the accent the whole frame? Is the ground flat or alive, and
-   what causes any light? ([surfaces.md](surfaces.md))
+   what causes any light? Is anything of the product's design in it besides its typeface and
+   colours? ([surfaces.md](surfaces.md))
 6. **The voice.** The lines, in order. Is the type the size of the frame or small in a big world?
    Which word gives way to an object, and how does a line arrive? ([type.md](type.md))
 7. **What must be read, and for how long.** Each thing and its hold in frames. If it cannot be

@@ -2,9 +2,10 @@
  * The film's world: what it stands on, what it is written in, its one accent.
  * There is one per storyline until a storyline is picked, then one.
  *
- * A world comes from the subject (what it is made of, its era, where it is used, how it moves by
- * itself) and is written down in STORYLINES.md and then in SPEC.md. It does not come from the
- * product's stylesheet: those tokens are in product.ts and style the product only.
+ * From the product's design a world may take the typeface and the colours, and nothing more.
+ * The rest comes from the subject (what it is made of, its era, where it is used, how it moves
+ * by itself) and is written down in STORYLINES.md and then in SPEC.md. The product's layout,
+ * spacing, radii, borders and surfaces stay in product.ts and style the product only.
  *
  * The values below are deliberately nothing. Replace every one.
  */

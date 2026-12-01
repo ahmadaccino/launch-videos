@@ -7,7 +7,8 @@ Timings are frames at 30 fps; the 60 fps films are converted. **Build** names a 
 (`packages/kit`, shown in `packages/gallery` scenes `g02-shape`, `g07-surface`, `g08-light`), a
 recipe, or a HyperFrames registry item (names as of 0.10.2).
 
-The kit's surfaces carry no colour. Every helper takes the film's own, from the product's tokens.
+The kit's surfaces carry no colour. Every helper takes its colours from the film's world, which
+may use the brand's.
 
 ## What each film sits on
 
@@ -109,10 +110,10 @@ in the render, never in a still.
 
 ## Rules
 
-1. **The ground comes from the film's world,** which comes from the subject, not from the
-   background colour of the product's page ([art-direction.md](art-direction.md), "The world").
-   Flat is a choice that then needs scale to carry the frame; alive is a choice that needs a
-   reason in the subject.
+1. **The ground is chosen for the film.** It can be one of the brand's colours at the size of the
+   frame (Firecrawl's orange, America.gov's navy). It is never there because the product's page
+   has that background ([art-direction.md](art-direction.md), "The world"). Flat is a choice that
+   then needs scale to carry the frame; alive is a choice that needs a reason in the subject.
 2. **The ground is slower than anything on it.** Loops of 3 to 10 s, travel of 2 to 9% of the
    plate. A loop must not visibly repeat inside a shot.
 3. **Light has a cause.** A press floods, a voice moves the waveform, a join gets the band, work
